@@ -77,9 +77,15 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <div class="notice">若怀孕、产后恢复期、哺乳期、未满18岁、体重过轻、近期非自主体重下降，或有进食障碍史、月经长期紊乱、慢性病/用药等情况，请不要直接采用自动减脂目标，应先咨询医生或注册营养师。</div>
 </div></section>
 <section id="food"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="">每日食谱</button><button data-tab="food" class="active">搭配指南</button><button data-tab="aiFood" class="">拍照记餐</button><button data-tab="energy" class="">能量管理</button></nav>
-<div class="card"><h2>今天怎么吃</h2><p class="muted">以中国日常饮食为基础，不要求戒主食。热量仅为粗略估算，份量和烹调油会造成明显差异。</p>
+<div class="card"><h2>今天怎么吃</h2><p class="muted">以中国日常饮食为基础，不要求戒主食。这些仅是餐食结构示例，不预设通用热量。每份食物的实际重量、烹调油、酱汁和饮品决定计划能量，可在下方单独核对。</p>
 <div class="tabs2"><button class="active" data-food="canteen">食堂</button><button data-food="home">家常</button><button data-food="takeout">外卖/便利店</button></div>
 <div id="mealPlan"></div><button class="primary" id="openMenu">打开可换菜的每日食谱与加餐</button></div>
+<div class="card" id="planCard"><h2>全天餐食计划核对</h2><p class="muted">先安排三餐、按需加餐，再按实际预计份量添加每种食物。不会自动把计划当成已吃的食物，也不会为了匹配目标自动减量。</p>
+<div class="grid"><div class="field"><label for="planDate">计划日期</label><input id="planDate" type="date"></div><div class="field"><label for="planMeal">餐次</label><select id="planMeal"><option>早餐</option><option selected>午餐</option><option>晚餐</option><option>加餐</option></select></div></div>
+<p id="planMenuHint" class="green"></p><div class="grid"><div class="field"><label for="planDish">计划食材／油／饮品</label><select id="planDish"></select></div><div class="field"><label for="planAmount">预计实际用量（克；自定义可选毫升）</label><input id="planAmount" type="number" min="1" max="1500" step=".1" placeholder="请按实际份量填写"></div></div>
+<div id="planCustom" class="grid" hidden><div class="field"><label for="planCustomName">名称</label><input id="planCustomName" maxlength="60"></div><div class="field"><label for="planUnit">份量单位</label><select id="planUnit"><option value="g">克</option><option value="ml">毫升</option></select></div><div class="field"><label for="planDensity">每100单位标签能量</label><input id="planDensity" type="number" min="0" step=".1"></div><div class="field"><label for="planEnergyUnit">单位</label><select id="planEnergyUnit"><option value="kj">千焦</option><option value="kcal">千卡</option></select></div></div>
+<button class="primary" id="planAdd">添加到餐食计划</button><p id="planStatus" class="muted" role="status"></p><p class="muted">若食品标签已包含油脂，不重复计算；未知油量或餐厅菜品能量时，保留不确定性，不要猜成精确值。</p><div id="planRows"></div>
+<div id="planSummary" class="green" hidden><p id="planRefText"></p><div class="energyTotal"><span>预计全天计划（已添加食物）</span><b id="planTotal">—</b></div></div><p id="planFeedback" class="muted" role="status"></p><div class="option-actions"><button class="soft" id="confirmPlan">确认计划完整</button><button class="soft" id="clearPlan">清除所选日期计划</button><button class="soft" id="planEnergyLink">能量参考与筛查</button></div><p class="muted">可核对当前及未来一周的计划；热量比较仅在本人开启且适合能量指导时显示。该计划从不计入实际饮食记录。</p></div>
 <div class="card"><h2>一餐搭配法</h2><div class="green"><b>先看餐盘，不先算卡路里：</b><br>约半盘蔬菜；四分之一优质蛋白（鱼、蛋、瘦肉、豆腐）；四分之一主食（米饭、杂粮、面、薯类）。根据饥饿感、运动量和个人情况调整。</div>
 <ul><li>蛋白质轮换：鸡蛋、牛奶/酸奶、鱼虾、鸡肉、瘦肉、豆制品。</li><li>主食不必取消，优先多样化谷物、薯类和豆类。</li><li>少喝含糖饮料；油炸、浓酱菜式减少频率即可，不必贴“绝对禁食”标签。</li><li>经期不需要特殊“排毒”食物；规律吃饭、补水，按耐受选择富含铁的食物。</li></ul>
 </div></section>
@@ -135,7 +141,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <section id="smartMenu"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="active">每日食谱</button><button data-tab="food" class="">搭配指南</button><button data-tab="aiFood" class="">拍照记餐</button><button data-tab="energy" class="">能量管理</button></nav>
 <div class="card"><h2>今日三餐</h2><p class="muted">每餐独立更换，也可以直接从菜单挑选。选择自动保存在本机。以下为搭配示例，按饥饿感、活动量和具体情况增减份量。</p>
 <div class="field"><label for="menuScene">就餐场景</label><select id="menuScene"><option value="canteen">公司/学校食堂</option><option value="home">在家做饭</option><option value="takeout">外卖/便利店</option></select></div>
-<button class="primary" id="generateMenu">三餐全部换一换</button><div id="smartMenuResult"></div>
+<button class="primary" id="generateMenu">三餐全部换一换</button><button class="soft" id="smartPlanLink" style="margin-top:8px">按预计份量核对全天计划</button><div id="smartMenuResult"></div>
 <p class="muted">参考：<a href="https://dg.cnsoc.org/article/04/K7tlcs-UQh67DBC5XY1Jqw.html" target="_blank" rel="noopener noreferrer">中国居民膳食指南（2022）</a>。 「喜欢」或「少推荐」只影响口味偏好，不是过敏过滤器；手动菜单仍显示全部选择。过敏或需要特殊饮食时须自行核对配料与交叉接触风险。</p></div>
 <div class="card"><h2>七日食谱</h2><p class="muted">按当前就餐场景和个人口味编排；食谱仅为可选搭配，不是固定份量或限制饮食的计划。</p><p id="prefSummary" class="state"></p><p id="weekMenuHint" class="muted"></p><div class="option-actions"><button id="rotateWeek" class="soft">换一组七日食谱</button><button id="resetPrefs" class="soft">重置口味偏好</button></div><div id="weekMenuRows"></div><button id="applyTodayWeek" class="primary">应用今日建议</button></div>
 <div class="card"><h2>加餐小助手</h2><p>饿了就可以加餐，无需等待某个固定时刻，也无需因此减少下一顿饭。两餐间隔较长、有运动安排或正餐未吃够时，可选择合适搭配。</p>
@@ -147,7 +153,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <div class="card"><h2>我的能量管理</h2><p class="muted">健康体重管理需要饮食、运动、休息共同配合。默认使用餐盘模式，不要求计算热量。</p><label class="energyToggle"><input type="checkbox" id="energyEnabled">自愿开启温和能量参考（可随时关闭）</label>
 <div id="energyScreen" hidden><div class="notice">若未满18岁、65岁及以上、孕期/哺乳期、产后恢复、月经异常、近期非自主体重下降、慢性病/需特殊饮食或有进食障碍史，不适合本工具的减重热量参考，应先咨询专业人员。</div><label class="energyToggle"><input type="checkbox" id="energyConsent">我为18–64岁健康成年女性，近期体重资料准确，无上述情况，且本人希望进行温和体重管理。</label></div>
 <p id="energyRef" class="green" aria-live="polite"></p><p id="energyRefDetail" class="muted"></p><button class="soft" id="energyProfileLink">更新个人档案</button><p class="muted">参考<a href="https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf" target="_blank" rel="noopener noreferrer">《体重管理指导原则（2024年版）》</a>。该工具使用粗估维持能量及产品自行设定的保守调整范围，不是医疗限能量处方，也不适用于全部人群。</p></div>
-<div class="card"><h2>一餐如何搭配</h2><div class="plate"><div class="plateVeg">蔬菜</div><div class="plateProtein">蛋白质食物</div><div class="plateGrain">主食</div></div><p>一餐可从约半盘蔬菜、四分之一蛋白质食物和四分之一主食开始，按饥饿、活动量和习惯灵活调整，必要时加水果、奶类或其他食物。</p><div class="day"><b>食堂／外卖</b> · 优先搭配完整正餐，菜油多时可以将酱汁分开，不需要去掉主食。</div><div class="day"><b>在家做饭</b> · 轮换鱼、蛋、豆类、瘦肉及谷薯类，适量用油；饮料可以比较营养标签。</div><div class="day"><b>吃多或外出聚餐</b> · 下一餐仍按正常习惯进食，不跳餐、不安排补偿性运动。</div><button class="soft" id="energyMealGuide">查看可更换食谱</button></div>
+<div class="card"><h2>一餐如何搭配</h2><div class="plate"><div class="plateVeg">蔬菜</div><div class="plateProtein">蛋白质食物</div><div class="plateGrain">主食</div></div><p>一餐可从约半盘蔬菜、四分之一蛋白质食物和四分之一主食开始，按饥饿、活动量和习惯灵活调整，必要时加水果、奶类或其他食物。</p><div class="day"><b>食堂／外卖</b> · 优先搭配完整正餐，菜油多时可以将酱汁分开，不需要去掉主食。</div><div class="day"><b>在家做饭</b> · 轮换鱼、蛋、豆类、瘦肉及谷薯类，适量用油；饮料可以比较营养标签。</div><div class="day"><b>吃多或外出聚餐</b> · 下一餐仍按正常习惯进食，不跳餐、不安排补偿性运动。</div><button class="soft" id="energyMealGuide">查看可更换食谱</button><button class="soft" id="energyPlanLink">核对全天餐食计划</button></div>
 <div class="card"><h2>已记录的饮食</h2><div class="field"><label for="energyDate">日期</label><input id="energyDate" type="date"></div><p id="energyCount" class="muted"></p><button class="soft" id="energyCompleteBtn">确认这一天饮食已记录完整</button><button class="soft" id="energyLogLink">记录餐食／包装标签</button>
 <div id="energyNumbers" hidden><div class="energyTotal"><span>已记录能量（估算）</span><b id="energyTotal">—</b></div><div id="energyMealRows"></div><p id="energyFeedback" class="green" aria-live="polite"></p><p id="energyWeekly" class="muted"></p></div><p class="muted">该页面不显示剩余热量额度、不奖励低摄入。运动消耗不从食物记录中扣减；实际能量与估算有差异。</p></div>
 </section><section id="videoCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="videoCoach" class="active">跟练视频</button><button data-tab="training" class="">徒手周计划</button></nav>
@@ -170,7 +176,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 
 <button class="primary" id="askCoach">查看建议</button><div id="coachReply" class="resultbox" style="display:none"></div>
 </div></section>
-</main><footer>森日 2.4 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
+</main><footer>森日 2.4.1 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
 <script>
 (function(){
  var status=document.getElementById('bootStatus');
@@ -188,7 +194,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 </script>
 <script>// Single private, origin-scoped IndexedDB backup of the current archive.
 const DB_NAME='senri-health-local',STORE='archive',KEY='current';
-const DB_KEYS=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','backupAt','savedAt'];
+const DB_KEYS=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','backupAt','savedAt'];
 function openArchive(){
  return new Promise((resolve,reject)=>{
   if(!window.indexedDB){reject(Error('unavailable'));return}
@@ -213,7 +219,7 @@ async function boot(){
 function startApp(initialMemory,mirrorOK,db){
 
 const $=id=>document.getElementById(id);
-const storeKeys=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','backupAt','savedAt'];
+const storeKeys=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','backupAt','savedAt'];
 const memory=initialMemory;let browserSave=mirrorOK,fileHandle=null,rememberedHandle=null,writeChain=Promise.resolve(),fileError='';
 let dbState=db?'ready':'unavailable',dbWrite=Promise.resolve();
 const read=(k,d=null)=>(memory[k]==null?d:memory[k]);
@@ -225,20 +231,20 @@ function put(k,v){memory[k]=v;memory.savedAt=new Date().toISOString();persistMem
 let profile=read('profile'),logs=read('logs',[]),cycle=read('cycle');
 const meals={
 canteen:[
-['早餐','无糖豆浆 250ml＋水煮蛋 1个＋菜包 1个＋小份水果','约 350–450 kcal','没有菜包：换小馒头/玉米；豆浆选无糖。'],
-['午餐','米饭适量＋清蒸鱼/鸡腿去皮＋两份青菜或菌菇','约 500–700 kcal','没有蒸鱼：换卤牛肉、鸡肉或豆腐；少选油炸和浓汁。'],
-['晚餐','米饭小份＋番茄炒蛋/香干肉丝＋两份蔬菜','约 450–600 kcal','若只有盖饭：少饭少汁，加一份蔬菜或鸡蛋。'],
-['加餐（按需）','原味酸奶/纯牛奶＋水果','约 150–220 kcal','饥饿时再加，不必为了凑餐而吃。']],
+['早餐','无糖豆浆 250ml＋水煮蛋 1个＋菜包 1个＋小份水果','按实际份量估算','没有菜包：换小馒头/玉米；豆浆选无糖。'],
+['午餐','米饭适量＋清蒸鱼/鸡腿去皮＋两份青菜或菌菇','按实际份量估算','没有蒸鱼：换卤牛肉、鸡肉或豆腐；少选油炸和浓汁。'],
+['晚餐','适量米饭＋番茄炒蛋/香干肉丝＋两份蔬菜','按实际份量估算','若只有盖饭：按饥饱感安排饭量，酱汁另放，加一份蔬菜或鸡蛋。'],
+['加餐（按需）','原味酸奶/纯牛奶＋水果','按实际份量估算','饥饿时再加，不必为了凑餐而吃。']],
 home:[
-['早餐','燕麦牛奶＋鸡蛋＋苹果/橙子','约 350–450 kcal','也可用全麦馒头和无糖豆浆替换。'],
-['午餐','杂粮饭＋清蒸鱼/鸡肉＋西兰花＋菌菇豆腐','约 500–700 kcal','少油烹调，蛋白质食物轮换。'],
-['晚餐','番茄豆腐牛肉汤＋适量米饭＋凉拌黄瓜','约 450–600 kcal','牛肉可换虾仁、鸡蛋或豆制品。'],
-['加餐（按需）','无糖酸奶或牛奶＋水果','约 150–220 kcal','按饥饿和活动量安排。']],
+['早餐','燕麦牛奶＋鸡蛋＋苹果/橙子','按实际份量估算','也可用全麦馒头和无糖豆浆替换。'],
+['午餐','杂粮饭＋清蒸鱼/鸡肉＋西兰花＋菌菇豆腐','按实际份量估算','少油烹调，蛋白质食物轮换。'],
+['晚餐','番茄豆腐牛肉汤＋适量米饭＋凉拌黄瓜','按实际份量估算','牛肉可换虾仁、鸡蛋或豆制品。'],
+['加餐（按需）','无糖酸奶或牛奶＋水果','按实际份量估算','按饥饿和活动量安排。']],
 takeout:[
-['早餐','茶叶蛋＋无糖豆浆＋玉米/全麦三明治','约 300–450 kcal','少选甜饮料、油炸点心。'],
-['午餐','有肉/鱼/豆腐和蔬菜的简餐＋适量米饭','约 500–750 kcal','备注少油少酱，酱汁分开；不要长期只吃沙拉。'],
-['晚餐','清汤麻辣烫：瘦肉/豆腐/蛋＋多种蔬菜＋适量粉或土豆','约 450–650 kcal','少选丸子、午餐肉和油碟；汤不必喝完。'],
-['加餐（按需）','纯牛奶/无糖酸奶/水果','约 150–220 kcal','饮水优先选白水或无糖茶。']]
+['早餐','茶叶蛋＋无糖豆浆＋玉米/全麦三明治','按实际份量估算','少选甜饮料、油炸点心。'],
+['午餐','有肉/鱼/豆腐和蔬菜的简餐＋适量米饭','按实际份量估算','备注少油少酱，酱汁分开；不要长期只吃沙拉。'],
+['晚餐','清汤麻辣烫：瘦肉/豆腐/蛋＋多种蔬菜＋适量粉或土豆','按实际份量估算','少选丸子、午餐肉和油碟；汤不必喝完。'],
+['加餐（按需）','纯牛奶/无糖酸奶/水果','按实际份量估算','饮水优先选白水或无糖茶。']]
 };
 const exercises={
 strength:[
@@ -379,7 +385,7 @@ function updateOverview(){
  const v=daily.video===null?'尚未选择跟练':authorNames[videos[daily.video].a]+' · '+videos[daily.video].title+(daily.done?'（已完成）':'（计划）');
  $('todaySelection').textContent=m+(daily.added?'；加餐：'+snacks[daily.snack][0]:'')+'。'+v+'。';
 }
-function saveAndOverview(){persistChoices();updateOverview()}
+function saveAndOverview(){persistChoices();updateOverview();if($('planDate').value)renderPlan()}
 function foodOptions(list,index){return list.map((item,i)=>'<option value="'+i+'"'+(index===i?' selected':'')+'>'+item+'</option>').join('')}
 // Preferences are for recommendation only, not allergen exclusion.
 function validDishKey(k){if(typeof k!=='string')return false;const parts=k.split(':');return parts.length===3&&Object.hasOwn(menus,parts[0])&&/^[0-2]$/.test(parts[1])&&/^\d+$/.test(parts[2])&&Number(parts[2])<menus[parts[0]][Number(parts[1])].length}
@@ -506,7 +512,7 @@ function renderTrend(){
  const past=Object.keys(dailyChoices).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10)));$('habitSummary').textContent='此期间记录饮食 '+new Set(foodEntries.filter(x=>x.date<=dayKey()&&(range==='all'||x.date>=start.toISOString().slice(0,10))).map(x=>x.date)).size+' 天 · 跟练完成 '+new Set(past.filter(d=>(dailyChoices[d]&&dailyChoices[d].done)).concat(Object.keys(cleanTrainDays(read('trainingDays',{}))).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10))&&read('trainingDays',{})[d].completed&&read('trainingDays',{})[d].kind!=='rest'))).size+' 天（视频或活动完成，自行标记，同日合并）';
 }
 $('trendMetric').onchange=$('trendRange').onchange=renderTrend;
-function snapshot(){return {format:'senri-local',version:2.4,savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),backupAt:read('backupAt')}}
+function snapshot(){return {format:'senri-local',version:2.4,release:'2.4.1',savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),foodPlans:cleanFoodPlans(read('foodPlans',{})),backupAt:read('backupAt')}}
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='senri-health-'+dayKey()+'.json';a.click();put('backupAt',dayKey());renderBackupReminder();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('fileStatus').textContent='已请求下载备份，请在下载目录确认文件。'};
 function cleanBackup(raw){
  if(!raw||typeof raw!=='object'||!['profile','logs','cycle','foodEntries','dailyChoices','profileDraft'].some(k=>Object.hasOwn(raw,k)))throw Error('不是有效的森日档案。');
@@ -521,7 +527,7 @@ function cleanBackup(raw){
  const f=raw.cycle;const cy=f&&validDate(f.start)&&bounded(f.len,21,40)&&bounded(f.dur,2,10)?{start:f.start,len:f.len,dur:f.dur}:null;
  const entries=(Array.isArray(raw.foodEntries)?raw.foodEntries:[]).filter(x=>x&&validDate(x.date)&&typeof x.name==='string'&&x.name.length<100&&!/[<>&]/.test(x.name)&&bounded(x.kcal,0,30000)&&bounded(x.grams,1,1500)&&['早餐','午餐','晚餐','加餐'].includes(x.meal)).map(x=>({date:x.date,name:x.name,kcal:x.kcal,grams:x.grams,unit:x.unit==='ml'?'ml':'g',meal:x.meal}));
  const choices={};for(const [d,x] of Object.entries(raw.dailyChoices||{})){if(!validDate(d)||!x||!Object.hasOwn(menus,x.scene))continue;choices[d]={scene:x.scene,meal:[0,1,2].map(i=>Number.isInteger((x.meal&&x.meal[i]))&&x.meal[i]>=0&&x.meal[i]<menus[x.scene][i].length?x.meal[i]:i),snack:Number.isInteger(x.snack)&&snacks[x.snack]?x.snack:0,reason:Object.hasOwn(guidance,x.reason)?x.reason:'hungry',added:x.added===true,video:Number.isInteger(x.video)&&videos[x.video]?x.video:null,done:x.done===true}};
- const cycles={};for(const [d,c] of Object.entries(raw.cycleHistory||{})){if(validDate(d)&&c&&c.start===d&&bounded(c.len,21,40)&&bounded(c.dur,2,10))cycles[d]={start:d,len:c.len,dur:c.dur}}if(cy)cycles[cy.start]=cy;const checks={};for(const [d,arr] of Object.entries(raw.dailyChecks||{}))if(validDate(d)&&Array.isArray(arr))checks[d]=Array.from({length:5},(_,i)=>arr[i]===true);return {energyPrefs:cleanEnergyPrefs(raw.energyPrefs),energyDays:cleanEnergyDays(raw.energyDays),mealPrefs:cleanPrefs(raw.mealPrefs),coachPrefs:cleanCoach(raw.coachPrefs),trainingDays:cleanTrainDays(raw.trainingDays),cycleHistory:cycles,dailyChecks:checks,backupAt:validDate(raw.backupAt)?raw.backupAt:null,profile:pr,profileDraft:draft,logs:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),cycle:cy,foodEntries:entries,dailyChoicesV2:choices,savedAt:typeof raw.savedAt==='string'&&Number.isFinite(Date.parse(raw.savedAt))?raw.savedAt:new Date().toISOString()};
+ const cycles={};for(const [d,c] of Object.entries(raw.cycleHistory||{})){if(validDate(d)&&c&&c.start===d&&bounded(c.len,21,40)&&bounded(c.dur,2,10))cycles[d]={start:d,len:c.len,dur:c.dur}}if(cy)cycles[cy.start]=cy;const checks={};for(const [d,arr] of Object.entries(raw.dailyChecks||{}))if(validDate(d)&&Array.isArray(arr))checks[d]=Array.from({length:5},(_,i)=>arr[i]===true);return {foodPlans:cleanFoodPlans(raw.foodPlans),energyPrefs:cleanEnergyPrefs(raw.energyPrefs),energyDays:cleanEnergyDays(raw.energyDays),mealPrefs:cleanPrefs(raw.mealPrefs),coachPrefs:cleanCoach(raw.coachPrefs),trainingDays:cleanTrainDays(raw.trainingDays),cycleHistory:cycles,dailyChecks:checks,backupAt:validDate(raw.backupAt)?raw.backupAt:null,profile:pr,profileDraft:draft,logs:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),cycle:cy,foodEntries:entries,dailyChoicesV2:choices,savedAt:typeof raw.savedAt==='string'&&Number.isFinite(Date.parse(raw.savedAt))?raw.savedAt:new Date().toISOString()};
 }
 function applyBackup(raw){
  const clean=cleanBackup(raw);Object.assign(memory,clean);memory.savedAt=new Date().toISOString();profile=clean.profile;logs=clean.logs;cycle=clean.cycle;foodEntries=clean.foodEntries;dailyChoices=clean.dailyChoicesV2;
@@ -573,6 +579,7 @@ function energyTotal(date){return foodEntries.filter(x=>x.date===date).reduce((s
 function clearEnergyComplete(date){const days=cleanEnergyDays(read('energyDays',{}));if(days[date]){delete days[date];put('energyDays',days)}}
 function escapeFoodText(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function renderEnergy(){
+ if($('planDate').value)renderPlan();
  const pref=cleanEnergyPrefs(read('energyPrefs',{})),draft=read('profileDraft'),changed=!!(profile&&draft&&[['age','age'],['height','h'],['weight','w'],['goal','g'],['activity','activity']].some(([f,k])=>draft[f]!=null&&Number(draft[f])!==Number(profile[k]))),ref=pref.enabled&&pref.confirmed&&changed?{ok:false,reason:'档案有未提交的更改，请先保存并核对资料，再开启能量参考。'}:energyReference(profile,pref,logs),date=$('energyDate').value||dayKey(),entries=foodEntries.filter(x=>x.date===date),complete=energyComplete(date);
  $('energyEnabled').checked=pref.enabled;
  $('energyScreen').hidden=!pref.enabled;
@@ -616,6 +623,68 @@ function bindEnergy(){
  renderEnergy();
 }
 
+// Planned meals are deliberately not actual intake and are never counted in actual food logs.
+function cleanFoodPlans(raw){
+ const out={};
+ for(const [date,p] of Object.entries(raw&&typeof raw==='object'?raw:{})){
+  if(!validDate(date)||!p||typeof p!=='object')continue;
+  const items=(Array.isArray(p.items)?p.items:[]).slice(0,150).filter(r=>r&&typeof r.name==='string'&&r.name.length>0&&r.name.length<=60&&!/[<>&]/.test(r.name)&&energyMeals.includes(r.meal)&&['g','ml'].includes(r.unit)&&bounded(r.amount,1,1500)&&bounded(r.kcal,0,15000)).map(r=>({name:r.name,meal:r.meal,unit:r.unit,amount:r.amount,kcal:r.kcal}));
+  const main=['早餐','午餐','晚餐'].every(m=>items.some(r=>r.meal===m));
+  if(items.length)out[date]={items,complete:p.complete===true&&main};
+ }
+ return out;
+}
+function getPlan(date){return cleanFoodPlans(read('foodPlans',{}))[date]||{items:[],complete:false}}
+function plannedReference(){
+ const pref=cleanEnergyPrefs(read('energyPrefs',{})),draft=read('profileDraft');
+ if(pref.enabled&&pref.confirmed&&profile&&draft&&[['age','age'],['height','h'],['weight','w'],['goal','g'],['activity','activity']].some(([f,k])=>draft[f]!=null&&Number(draft[f])!==Number(profile[k])))return {ok:false,reason:'个人档案存在未提交更改，请先核对后保存。'};
+ return energyReference(profile,pref,logs);
+}
+function planDate(){return $('planDate').value||dayKey()}
+function updatePlan(date,plan){const all=cleanFoodPlans(read('foodPlans',{}));if(plan.items.length)all[date]=plan;else delete all[date];put('foodPlans',all);renderPlan()}
+function renderPlan(){
+ const date=planDate(),plan=getPlan(date),ref=plannedReference(),meal=$('planMeal').value||'午餐',idx=mealNames.indexOf(meal),groups=energyMeals;
+ $('planMenuHint').textContent=idx>=0?'当前食谱参考（并非所选日期的已保存菜单）· '+meal+'：'+menus[daily.scene][idx][daily.meal[idx]]+'。请按你预计实际取得的食物和份量填写；此处不会自动赋予菜谱热量。':'加餐与饮品按实际预计份量录入。如不饿也不必为了凑数额外吃，但有饥饿感可正常进食。';
+ $('planRows').innerHTML=groups.map(m=>{const list=plan.items.map((r,i)=>({r,i})).filter(x=>x.r.meal===m);const sum=Math.round(list.reduce((n,x)=>n+x.r.kcal,0));return '<div class="option-card"><div class="row"><h3>'+m+'</h3><span class="muted">'+(list.length?(ref.ok?sum+' kcal · 计划估算':list.length+' 项食物'):'尚未填写')+'</span></div>'+list.map(({r,i})=>'<div class="foodline"><span>'+escapeFoodText(r.name)+' '+r.amount+' '+r.unit+(ref.ok?' · '+r.kcal+' kcal':'')+'</span><button id="removePlanned'+i+'" class="soft energyDelete">删除</button></div>').join('')+'</div>'}).join('');
+ for(let i=0;i<plan.items.length;i++)$('removePlanned'+i).onclick=()=>{if(!confirm('删除这项计划食物？不影响实际饮食记录。'))return;const q=getPlan(date);q.items.splice(i,1);q.complete=false;updatePlan(date,q)};
+ const allMain=['早餐','午餐','晚餐'].every(m=>plan.items.some(r=>r.meal===m));
+ $('confirmPlan').disabled=!allMain;
+ $('confirmPlan').textContent=plan.complete?'取消完整计划标记':'确认三餐、预计加餐、油酱和饮品均已纳入';
+ $('planSummary').hidden=!ref.ok;
+ if(!ref.ok){$('planFeedback').textContent=ref.reason+' 可以记录食物份量，但不展示全天热量比较。';$('planTotal').textContent='—';return}
+ const sum=Math.round(plan.items.reduce((t,x)=>t+x.kcal,0));$('planTotal').textContent=plan.items.length?sum+' kcal':'—';
+ $('planRefText').textContent='个人温和参考：'+ref.lower+'–'+ref.upper+' kcal/日（估算，不是上限或必须达标的额度）。';
+ if(!plan.complete){$('planFeedback').textContent='目前为部分计划，请先安排正常三餐，并纳入预期加餐、饮品及油酱。未确认完整，不做全天比较。';return}
+ if(sum>ref.upper)$('planFeedback').textContent='预计计划高于温和参考。可先核对烹调油、浓酱、含糖饮料、重复计算和实际份量；需要时调整搭配，但请保留正常正餐、主食、蛋白质和必要加餐。不要将区间当成硬性限额。';
+ else if(sum<ref.lower)$('planFeedback').textContent='预计计划低于温和参考。不要把这个数值当成目标；优先补足正常餐食与按需加餐，不要进一步压低能量。';
+ else $('planFeedback').textContent='完整计划的估算值处于粗略参考范围；实际供应、油酱和饥饿感可能不同，不需要精确追随数字。';
+}
+function bindPlan(){
+ $('planDate').value=dayKey();$('planDate').max=ymdPlus(dayKey(),6);
+ $('planDate').onchange=renderPlan;$('planMeal').onchange=renderPlan;$('planDish').onchange=()=>{$('planCustom').hidden=$('planDish').value!=='custom'};
+ $('planDish').innerHTML=Object.keys(foodDB).map(k=>'<option value="'+k+'">'+foodDB[k][0]+'</option>').join('')+'<option value="oil">烹调油（单独计算）</option><option value="custom">自定义：食品标签／商家营养值</option>';
+ // Prevent ambiguity about weight: standard portions use grams; choose label units for custom.
+ $('planAdd').onclick=()=>{
+  const date=planDate(),meal=$('planMeal').value,key=$('planDish').value,amount=Number($('planAmount').value);let name,unit='g',rate;
+  if(!validDate(date)||date>ymdPlus(dayKey(),6)||!energyMeals.includes(meal)||!bounded(amount,1,1500)){$('planStatus').textContent='请选择有效日期和餐次，并填写实际预计食用量（1–1500）。';return}
+  if(key==='custom'){
+   name=$('planCustomName').value.trim();unit=$('planUnit').value;const raw=$('planDensity').value,value=Number(raw),kind=$('planEnergyUnit').value;
+   if(!name||name.length>60||/[<>&]/.test(name)||!['g','ml'].includes(unit)||!['kcal','kj'].includes(kind)||raw===''||!bounded(value,0,kind==='kj'?4184:1000)){$('planStatus').textContent='请填写名称及包装每100单位的真实能量数值。';return}
+   rate=value*(kind==='kj'?1/4.184:1)/100;
+  }else if(key==='oil'){name='额外烹调油';rate=9}
+  else if(Object.prototype.hasOwnProperty.call(foodDB,key)){name=foodDB[key][0];rate=foodDB[key][1]}
+  else{$('planStatus').textContent='请选择食物。';return}
+  const p=getPlan(date);if(p.items.length>=150){$('planStatus').textContent='此日期已达到记录上限。';return}
+  p.items.push({name,meal,amount,unit,kcal:Math.round(rate*amount)});p.complete=false;updatePlan(date,p);$('planAmount').value='';$('planStatus').textContent='已添加到计划；没有计入实际饮食记录。';
+ };
+ $('confirmPlan').onclick=()=>{const date=planDate(),q=getPlan(date);if(!['早餐','午餐','晚餐'].every(m=>q.items.some(r=>r.meal===m)))return;if(q.complete)q.complete=false;else{if(!confirm('确认这一天三餐、计划加餐、饮品和额外油酱均已按预计份量纳入？计划并非要求实际完全照吃。'))return;q.complete=true}updatePlan(date,q)};
+ $('clearPlan').onclick=()=>{if(confirm('清除所选日期的计划？实际饮食记录及其他日期不受影响。'))updatePlan(planDate(),{items:[],complete:false})};
+ $('planEnergyLink').onclick=()=>openSection('energy');
+ $('energyPlanLink').onclick=()=>{openSection('food');$('planCard').scrollIntoView({block:'start'})};
+ $('smartPlanLink').onclick=$('energyPlanLink').onclick;
+ renderPlan();
+}
+
 function renderReview(){const d=$('reviewDate').value||dayKey(),r=dailyChoices[d],checks=read('dailyChecks',{})[d]||[];const mealsText=r&&menus[r.scene]?menus[r.scene].map((m,i)=>mealNames[i]+'：'+m[r.meal[i]]).join('；'):'无已保存的食谱选择';const snackText=(r&&r.added)&&snacks[r.snack]?'；加餐安排：'+snacks[r.snack][0]:'';const videoText=(r&&r.video!=null)&&videos[r.video]?'；跟练：'+authorNames[videos[r.video].a]+' '+videos[r.video].title+(r.done?'（自行标记完成）':'（计划）'):'；无跟练记录';$('reviewResult').textContent=mealsText+snackText+videoText+'；小目标 '+checks.filter(Boolean).length+'/5。食谱是安排，不一定代表实际摄入。'+(cleanTrainDays(read('trainingDays',{}))[d]&&cleanTrainDays(read('trainingDays',{}))[d].completed?' 活动记录：'+trainingRecordText(cleanTrainDays(read('trainingDays',{}))[d])+' '+cleanTrainDays(read('trainingDays',{}))[d].minutes+' 分钟。':'')}
 function renderCycleHistory(){
  const rows=Object.values(read('cycleHistory',{}));if(cycle&&!rows.some(x=>x.start===cycle.start))rows.push(cycle);
@@ -627,7 +696,7 @@ $('requestPersistent').onclick=async()=>{try{if(!(navigator.storage&&navigator.s
 if(!window.showSaveFilePicker)$('fileTools').hidden=true;
 $('reviewDate').value=dayKey();$('reviewDate').onchange=renderReview;renderReview();
 $('logDate').onchange=()=>{const existing=logs.find(x=>x.date===$('logDate').value)||{};for(const [k,id] of [['weight','logWeight'],['waist','logWaist'],['hip','logHip'],['steps','logSteps'],['minutes','logMinutes']])$(id).value=(existing[k]==null?'':existing[k]);};
-updateSaveStatus();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();bindCoach();renderTrainingCoach();bindEnergy();initFile();persistMemory();
+updateSaveStatus();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();bindCoach();renderTrainingCoach();bindEnergy();bindPlan();initFile();persistMemory();
 const openedDay=dayKey();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayKey()!==openedDay)location.reload()});
 if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorker&&location.hostname==='localhost'){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineStatus').textContent='离线缓存已准备；视频仍需联网。'}).catch(()=>{$('offlineStatus').textContent='离线缓存未成功，请联网使用。'});
@@ -636,5 +705,5 @@ if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorke
 
 
 }
-boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.4 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
+boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.4.1 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
 </script></body></html>
