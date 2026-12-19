@@ -67,7 +67,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <div class="field"><label>年龄（岁）</label><input id="age" type="number" min="18" max="75" placeholder="请输入"></div>
 <div class="field"><label>身高（cm）</label><input id="height" type="number" placeholder="请输入"></div>
 <div class="field"><label>当前体重（kg）</label><input id="weight" type="number" step=".1" placeholder="请输入"></div>
-<div class="field"><label>目标体重（可选，kg）</label><input id="goal" type="number" step=".1" placeholder="可留空"></div><div class="field"><label for="goalWeeks">期望达成时间（周，可选）</label><input id="goalWeeks" type="number" min="1" max="104" step="1" inputmode="numeric" placeholder="例如 24"><small>用于阶段可行性评估，不是必须完成的期限。</small></div>
+<div class="field"><label>目标体重（可选，kg）</label><input id="goal" type="number" step=".1" placeholder="可留空"></div><div class="field"><label for="goalWeeks">期望达成时间（周，可选）</label><input id="goalWeeks" type="number" min="1" max="104" step="1" inputmode="numeric" placeholder="例如 24"><small>用于阶段评估与（可选）目标热量规划；不是必须完成的期限。</small></div>
 <div class="field"><label>日常活动水平</label><select id="activity"><option value="1.2">久坐为主</option><option value="1.375">轻活动，每周运动1–3天</option><option value="1.55">中等活动，每周运动3–5天</option></select></div>
 <div class="field"><label>主要饮食场景</label><select id="foodScene"><option value="canteen">公司/学校食堂</option><option value="home">在家做饭</option><option value="takeout">外卖/便利店较多</option><option value="mixed">混合场景</option></select></div>
 <div class="field"><label>运动基础</label><select id="fitness"><option value="beginner">新手/久未运动</option><option value="some">有一些运动基础</option></select></div>
@@ -137,20 +137,24 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <div class="card"><h3>估算准确性提示</h3><p class="muted">照片很难准确判断隐藏油脂、酱汁、食物厚度和实际重量。建议使用餐盘尺寸、包装营养标签或厨房秤校正；同一份食物的热量可能有明显差异。此功能不是营养诊断。常见食物数据参考 <a href="https://www.studenthealth.gov.hk/tc_chi/resources/resources_bl/files/caloric_value_common_food.pdf" target="_blank" rel="noopener">香港卫生署常吃食物热量表</a> 与 <a href="https://www.chp.gov.hk/files/pdf/exn_nutp_058b.pdf" target="_blank" rel="noopener">热量知多少</a>；中国家常菜、包装品牌未逐项实测，明确标为估算，配方及制作差异很大。</p></div>
 </section>
 <section id="smartMenu"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="active">每日食谱</button><button data-tab="food" class="">搭配指南</button><button data-tab="aiFood" class="">快速记餐</button><button data-tab="energy" class="">能量管理</button></nav>
-<div class="card"><h2>今天吃什么、吃多少</h2><p class="muted">直接查看三餐搭配、常用份量和各项估算热量。不完全照食谱吃时，可勾选实际吃过的任意食物并指定记入哪一餐。吃不惯就换一餐。估算仅供参考，并非摄入上限。示例份量并非个体化处方，请根据实际饥饱感、活动量及个人需求灵活调整；饿了正常加餐。</p>
+<div class="card"><h2>今天吃什么、吃多少</h2><p class="muted">直接查看三餐搭配、常用份量和各项估算热量。不完全照食谱吃时，可勾选实际吃过的任意食物并指定记入哪一餐。吃不惯就换一餐。估算仅供参考；温和模式下并非摄入上限，目标模式下上限按目标与期限估算。示例份量并非个体化处方，请根据实际饥饱感、活动量及个人需求灵活调整；饿了正常加餐。</p>
 <div class="field"><label for="menuScene">就餐场景</label><select id="menuScene"><option value="canteen">公司/学校食堂</option><option value="home">在家做饭</option><option value="takeout">外卖/便利店</option></select></div>
 <div class="card reference-card"><h3>我的每日能量参考</h3><b class="reference-title" id="dailyReferenceValue">尚未生成</b><p id="menuEnergyStatus" class="muted" role="status"></p><p id="matchStatus" class="green" role="status"></p><button class="primary" id="autoReady">按个人参考生成今日食谱</button><button class="soft" id="readyEnergy">评估个人目标与能量</button></div><button class="soft" id="generateMenu">三餐全部换一换（普通食谱）</button><div id="smartMenuResult"></div><div id="readySummary" class="green"></div><div id="actualToday" class="actual-today" aria-live="polite"></div><button class="primary" id="logWholeDay">按今日食谱一键记餐</button><p class="state" id="importMealStatus" role="status"></p><p class="muted">仅记录确认实际吃过的餐食（含已安排的加餐）；整餐导入时已有记录的餐次自动跳过；想继续补记某些食物时，可直接勾选食物和实际食用量。</p><button class="soft" id="saveReady">仅保存食谱计划</button><p class="state" id="readyStatus"></p><button class="soft" id="smartPlanLink">查看已保存计划（可选）</button><button class="soft" id="goQuickLog">查看、补充今日实际饮食</button>
 <p class="muted">参考：<a href="https://dg.cnsoc.org/article/04/K7tlcs-UQh67DBC5XY1Jqw.html" target="_blank" rel="noopener noreferrer">中国居民膳食指南（2022）</a>。 「喜欢」或「少推荐」只影响口味偏好，不是过敏过滤器；手动菜单仍显示全部选择。过敏或需要特殊饮食时须自行核对配料与交叉接触风险。</p></div>
-<div class="card"><h2>七日食谱</h2><p class="muted">符合个人能量参考时，逐日筛选完整三餐和可选加餐；否则展示普通均衡搭配。实际饿了仍可按需进餐。</p><p id="prefSummary" class="state"></p><p id="weekMenuHint" class="muted"></p><div class="option-actions"><button id="rotateWeek" class="soft">换一组七日食谱</button><button id="resetPrefs" class="soft">重置口味偏好</button></div><div id="weekMenuRows"></div><button id="applyTodayWeek" class="primary">应用今日建议</button></div>
+<div class="card"><h2>七日食谱</h2><p class="muted">温和模式按个人参考逐日筛选完整三餐和可选加餐；目标模式按每日上限缩放三餐份量、不加预设加餐；其余情况展示普通均衡搭配。实际饿了仍可按需进餐；目标模式下加餐另计。</p><p id="prefSummary" class="state"></p><p id="weekMenuHint" class="muted"></p><div class="option-actions"><button id="rotateWeek" class="soft">换一组七日食谱</button><button id="resetPrefs" class="soft">重置口味偏好</button></div><div id="weekMenuRows"></div><button id="applyTodayWeek" class="primary">应用今日建议</button></div>
 <div class="card"><h2>加餐小助手</h2><p>饿了就可以加餐，无需等待某个固定时刻，也无需因此减少下一顿饭。两餐间隔较长、有运动安排或正餐未吃够时，可选择合适搭配。</p>
 <div class="field"><label for="snackReason">现在的情况</label><select id="snackReason"><option value="hungry">两餐之间有些饿</option><option value="long">距离下一餐还有较长时间</option><option value="before">运动前有饥饿感</option><option value="after">运动后饿了，正餐还没到</option><option value="not">暂时不饿，仅看看选项</option></select></div>
 <p id="snackAdvice" class="green"></p><button class="soft" id="snackSuggest">按当前情况推荐</button><div id="snackCard"></div><button class="soft" id="snackToggle">加入今日安排</button><button class="soft" id="logSnackMeal">已吃这份加餐，记入</button><p id="snackState" class="state" role="status"></p>
 <p class="muted">加餐安排可以反复调整；只有确认实际吃过后才计入记录。若同一天有其他加餐，可在「快速记餐」里补充。</p>
 </div></section>
 <section id="energy"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu">每日食谱</button><button data-tab="food">搭配指南</button><button data-tab="aiFood">快速记餐</button><button data-tab="energy" class="active">能量管理</button></nav>
-<div class="card"><h2>我的能量管理</h2><p class="muted">健康体重管理需要饮食、运动、休息共同配合。默认使用餐盘模式，不要求计算热量。</p><label class="energyToggle"><input type="checkbox" id="energyEnabled">自愿开启温和能量参考（可随时关闭）</label>
-<div id="energyScreen" hidden><div class="notice">若未满18岁、65岁及以上、孕期/哺乳期、产后恢复、月经异常、近期非自主体重下降、慢性病/需特殊饮食或有进食障碍史，不适合本工具的减重热量参考，应先咨询专业人员。</div><label class="energyToggle"><input type="checkbox" id="energyConsent">我为18–64岁健康成年女性，近期体重资料准确，无上述情况，且本人希望进行温和体重管理。</label></div>
-<p id="energyRef" class="green" aria-live="polite"></p><p id="energyRefDetail" class="muted"></p><div id="goalReviewPanel" class="green"></div><button class="soft" id="energyProfileLink">更新个人档案</button><p class="muted">参考<a href="https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf" target="_blank" rel="noopener noreferrer">《体重管理指导原则（2024年版）》</a>。该工具使用粗估维持能量及产品自行设定的保守调整范围，不是医疗限能量处方，也不适用于全部人群。目标时间只用于阶段可行性检查，不直接从期限推算热量缺口。参考 <a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/" target="_blank" rel="noopener">CDC 健康体重管理</a> 与 <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" target="_blank" rel="noopener">NIDDK 个体化体重规划说明</a>。</p></div>
+<div class="card"><h2>我的能量管理</h2><p class="muted">健康体重管理需要饮食、运动、休息共同配合。默认使用餐盘模式，不要求计算热量。</p><label class="energyToggle"><input type="checkbox" id="energyEnabled">自愿开启能量参考（可随时关闭）</label>
+<div id="energyScreen" hidden><div class="notice">若未满18岁、65岁及以上、孕期/哺乳期、产后恢复、月经异常、近期非自主体重下降、慢性病/需特殊饮食或有进食障碍史，不适合本工具的减重热量参考，应先咨询专业人员。</div><label class="energyToggle"><input type="checkbox" id="energyConsent">我为18–64岁健康成年女性，近期体重资料准确，无上述情况，且本人希望使用能量参考规划体重管理。</label>
+<label class="energyToggle"><input type="checkbox" id="energyTargetMode">按目标体重与期望时间估算每日热量上限（目标模式）</label>
+<p class="muted">目标模式会用粗估维持能量、目标差额和剩余时间计算每日摄入上限，并为三餐推荐缩放份量。安全边界：女性每日不低于 1200 kcal、每日缺口不超过 1000 kcal；期限过紧时不会给出更低的上限，而会显示按上限预计的进度和建议时间。仅适用于已确认的健康成年人。</p>
+<div id="targetPlanPanel" hidden><div class="energyTotal"><span>目标模式 · 每日摄入上限</span><b id="targetPlanCap">—</b></div><p id="targetPlanValue" class="green" aria-live="polite"></p><p id="targetPlanDetail" class="muted"></p></div>
+</div>
+<p id="energyRef" class="green" aria-live="polite"></p><p id="energyRefDetail" class="muted"></p><div id="goalReviewPanel" class="green"></div><button class="soft" id="energyProfileLink">更新个人档案</button><p class="muted">参考<a href="https://www.nhc.gov.cn/wjw/ylyjs/202412/b3d40e0141834897808ce6c9dce76a60/files/1736390749000_59785.pdf" target="_blank" rel="noopener noreferrer">《体重管理指导原则（2024年版）》</a>。该工具使用粗估维持能量；温和模式使用保守调整范围，目标模式按目标与期限估算上限并受安全边界限制，二者都不是医疗限能量处方，也不适用于全部人群。参考 <a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/" target="_blank" rel="noopener">CDC 健康体重管理</a> 与 <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" target="_blank" rel="noopener">NIDDK 个体化体重规划说明</a>。</p></div>
 <div class="card"><h2>一餐如何搭配</h2><div class="plate"><div class="plateVeg">蔬菜</div><div class="plateProtein">蛋白质食物</div><div class="plateGrain">主食</div></div><p>一餐可从约半盘蔬菜、四分之一蛋白质食物和四分之一主食开始，按饥饿、活动量和习惯灵活调整，必要时加水果、奶类或其他食物。</p><div class="day"><b>食堂／外卖</b> · 优先搭配完整正餐，菜油多时可以将酱汁分开，不需要去掉主食。</div><div class="day"><b>在家做饭</b> · 轮换鱼、蛋、豆类、瘦肉及谷薯类，适量用油；饮料可以比较营养标签。</div><div class="day"><b>吃多或外出聚餐</b> · 下一餐仍按正常习惯进食，不跳餐、不安排补偿性运动。</div><button class="soft" id="energyMealGuide">查看可更换食谱</button><button class="soft" id="energyPlanLink">核对全天餐食计划</button></div>
 <div class="card"><h2>已记录的饮食</h2><div class="field"><label for="energyDate">日期</label><input id="energyDate" type="date"></div><p id="energyCount" class="muted"></p><button class="soft" id="energyCompleteBtn">确认这一天饮食已记录完整</button><button class="soft" id="energyLogLink">记录餐食／包装标签</button>
 <div id="energyNumbers" hidden><div class="energyTotal"><span>已记录能量（估算）</span><b id="energyTotal">—</b></div><div id="energyMealRows"></div><p id="energyFeedback" class="green" aria-live="polite"></p><p id="energyWeekly" class="muted"></p></div><p class="muted">该页面不显示剩余热量额度、不奖励低摄入。运动消耗不从食物记录中扣减；实际能量与估算有差异。</p></div>
@@ -174,7 +178,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 
 <button class="primary" id="askCoach">查看建议</button><div id="coachReply" class="resultbox" style="display:none"></div>
 </div></section>
-</main><footer>森日 2.6.1 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
+</main><footer>森日 2.7.0 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
 <script>
 (function(){
  var status=document.getElementById('bootStatus');
@@ -284,7 +288,7 @@ let protein=Math.round(w*1.3);
 const goalStart=gw>0&&g>0?(profile&&profile.g===g&&Number(profile.goalWeeks||0)===gw&&validDate(profile.goalStart)&&profile.goalStart<=dayKey()?profile.goalStart:dayKey()):null;
 profile={age,h,w,g,goalWeeks:gw,goalStart,bmi:bmi.toFixed(1),bmr:Math.round(bmr),tdee,kcal,protein,activity:a,foodScene:$('foodScene').value,fitness:$('fitness').value,focus:$('focus').value};
 put('profile',profile);put('profileDraft',profileForm());if(!dailyChoices[dayKey()]&&menus[profile.foodScene]){daily.scene=profile.foodScene;genSmartMenu();updateOverview()}
-$('planResult').innerHTML=`<div class="green"><b>你的起步参考已生成</b><div class="metrics" style="margin-top:9px"><div class="metric"><b>${profile.bmi}</b><span>BMI</span></div><div class="metric"><b>${profile.bmr}</b><span>基础代谢估算 kcal</span></div><div class="metric"><b>${profile.tdee}</b><span>维持需求估算 kcal</span></div></div><p>维持需求只是按当前身体与活动估算的能量消耗，并不等于应吃的减重热量；具体温和参考见能量管理。</p><p>蛋白质参考约 ${protein}g/天（按当前体重约1.3g/kg估算）。如有肾脏疾病等情况需由专业人员调整。以体重周平均、腰围、力量表现和精力状态综合评估，2–4周后再调整。</p></div>`;
+$('planResult').innerHTML=`<div class="green"><b>你的起步参考已生成</b><div class="metrics" style="margin-top:9px"><div class="metric"><b>${profile.bmi}</b><span>BMI</span></div><div class="metric"><b>${profile.bmr}</b><span>基础代谢估算 kcal</span></div><div class="metric"><b>${profile.tdee}</b><span>维持需求估算 kcal</span></div></div><p>维持需求只是按当前身体与活动估算的能量消耗，并不等于应吃的减重热量；具体能量参考或目标模式见能量管理。</p><p>蛋白质参考约 ${protein}g/天（按当前体重约1.3g/kg估算）。如有肾脏疾病等情况需由专业人员调整。以体重周平均、腰围、力量表现和精力状态综合评估，2–4周后再调整。</p></div>`;
 updateToday();weekly();showMeals(profile.foodScene==='home'?'home':profile.foodScene==='takeout'?'takeout':'canteen');renderEnergy();maybeAutoToday();$('profileStatus').textContent=browserSave?'个人档案已保存。':'档案已更新，但浏览器拒绝本机保存，请导出备份或连接档案文件。';
 }
 $('makePlan').onclick=makePlan;$('fitness').onchange=weekly;
@@ -413,7 +417,7 @@ function referenceWeekChoices(scene,date,p,ref){
   const best=chooseReadyMenu(scene,ref,p,previous,p.rotation);
   if(!best)return {...row,matched:false,snack:null};
   previous.push(best.meal);
-  return {date:row.date,meal:best.meal,snack:best.snack,total:best.total,matched:true};
+  return {date:row.date,meal:best.meal,snack:best.snack,total:best.total,scale:best.scale||1,matched:true};
  });
 }
 function renderWeekMenu(){
@@ -421,10 +425,18 @@ function renderWeekMenu(){
  const ref=plannedReference(),rows=referenceWeekChoices(scene,dayKey(),p,ref),pool=[0,1,2].map(i=>dishPool(scene,i,p).length);
  $('prefSummary').textContent='喜欢 '+p.liked.length+' 项 · 少推荐 '+p.less.length+' 项。换菜和七日计划尽量避开「少推荐」。';
  $('weekMenuHint').textContent=pool.some(n=>n===0)?'某一餐没有可推荐的选择，请取消部分「少推荐」或更换场景。':pool.some(n=>n<7)?'受偏好限制，部分菜谱需要重复；不必刻意追求每天不同。':'每餐七日分别提供不同搭配，建议按实际供应灵活替换。';
- if(ref.ok)$('weekMenuHint').textContent='个人参考匹配 '+rows.filter(r=>r.matched).length+' / 7 天。没有匹配的日期只显示普通搭配，不硬减份量。';
- $('weekMenuRows').innerHTML=rows.map((r,i)=>'<details class="plan-day" '+(i===0?'open':'')+'><summary><b>'+r.date.slice(5)+'</b> · '+(i===0?'今天':'第 '+(i+1)+' 天')+'</summary>'+r.meal.map((n,m)=>n==null?'<p><b>'+mealNames[m]+'</b> 暂无合适推荐</p>':'<details class="week-meal"><summary>'+mealNames[m]+' · '+menus[scene][m][n]+' · 约 '+itemKcalSum(recipeItems(scene,m,n))+' kcal</summary>'+displayPortions(recipeItems(scene,m,n))+'</details>').join('')+(r.matched?'<p class="green">当日完整搭配约 '+r.total+' kcal · 匹配个人参考</p>'+(r.snack!==null?'<details class="week-meal"><summary>建议加餐 · '+snacks[r.snack][0]+' · 约 '+itemKcalSum(snackItems25(r.snack))+' kcal</summary>'+displayPortions(snackItems25(r.snack))+'</details>':'<p class="muted">未预设加餐，仍可按饥饿感添加。</p>'):r.meal.every(n=>n!==null)?'<p class="muted">普通搭配示例：三餐约 '+r.meal.reduce((total,n,m)=>total+itemKcalSum(recipeItems(scene,m,n)),0)+' kcal，未含加餐；非个人能量方案。</p>':'')+'</details>').join('');
+ if(ref.ok)$('weekMenuHint').textContent=ref.mode==='target'
+  ? '目标模式：每日上限 '+ref.upper+' kcal，已为 '+rows.filter(r=>r.matched).length+' / 7 天生成三餐搭配并缩放份量；未预设加餐，加餐另计并请计入上限。'
+  : '个人参考匹配 '+rows.filter(r=>r.matched).length+' / 7 天。没有匹配的日期只显示普通搭配，不硬减份量。';
+ $('weekMenuRows').innerHTML=rows.map((r,i)=>{
+  const scale=r.matched?(r.scale||1):1;
+  const dayNote=r.matched
+   ? '<p class="green">当日完整搭配约 '+r.total+' kcal · '+(ref.mode==='target'?'≤ 每日上限（标准份量的 '+Math.round(scale*100)+'%）':'匹配个人参考')+'</p>'+(r.snack!==null?'<details class="week-meal"><summary>建议加餐 · '+snacks[r.snack][0]+' · 约 '+itemKcalSum(snackItems25(r.snack))+' kcal</summary>'+displayPortions(snackItems25(r.snack))+'</details>':'<p class="muted">未预设加餐，仍可按饥饿感添加。</p>')
+   : r.meal.every(n=>n!==null)?'<p class="muted">普通搭配示例：三餐约 '+r.meal.reduce((total,n,m)=>total+itemKcalSum(recipeItems(scene,m,n)),0)+' kcal，未含加餐；非个人能量方案。</p>':'';
+  return '<details class="plan-day" '+(i===0?'open':'')+'><summary><b>'+r.date.slice(5)+'</b> · '+(i===0?'今天':'第 '+(i+1)+' 天')+'</summary>'+r.meal.map((n,m)=>n==null?'<p><b>'+mealNames[m]+'</b> 暂无合适推荐</p>':'<details class="week-meal"><summary>'+mealNames[m]+' · '+menus[scene][m][n]+' · 约 '+itemKcalSum(recipeItems(scene,m,n,scale))+' kcal</summary>'+displayPortions(recipeItems(scene,m,n,scale))+'</details>').join('')+dayNote+'</details>';
+ }).join('');
  $('applyTodayWeek').disabled=rows[0].meal.some(n=>n===null);
- $('applyTodayWeek').onclick=()=>{const row=referenceWeekChoices(daily.scene,dayKey(),cleanPrefs(read('mealPrefs',{})),plannedReference())[0];if(row.meal.some(n=>n===null))return;if(!confirm('使用七日食谱中的今日搭配？现有实际饮食记录不受影响。'))return;daily.meal=row.meal.slice();if(row.matched){daily.added=row.snack!==null;if(row.snack!==null)daily.snack=row.snack;}genSmartMenu();renderSnack();saveAndOverview();$('weekMenuHint').textContent=row.matched?'已应用今日匹配搭配。':'已应用普通均衡搭配。'};
+ $('applyTodayWeek').onclick=()=>{const currentRef=plannedReference(),row=referenceWeekChoices(daily.scene,dayKey(),cleanPrefs(read('mealPrefs',{})),currentRef)[0];if(row.meal.some(n=>n===null))return;if(!confirm('使用七日食谱中的今日搭配？现有实际饮食记录不受影响。'))return;daily.meal=row.meal.slice();if(row.matched){daily.added=row.snack!==null;if(row.snack!==null)daily.snack=row.snack;}genSmartMenu();renderSnack();saveAndOverview();$('weekMenuHint').textContent=row.matched?(currentRef.mode==='target'?'已应用目标模式今日搭配；份量已按每日上限缩放。':'已应用今日匹配搭配。'):'已应用普通均衡搭配。'};
  $('rotateWeek').onclick=()=>{const now=cleanPrefs(read('mealPrefs',{}));now.rotation=(now.rotation+1)%100000;put('mealPrefs',now);renderWeekMenu()};
  $('resetPrefs').onclick=()=>{if(confirm('清除喜欢和少推荐偏好？已保存饮食记录不受影响。')){put('mealPrefs',{liked:[],less:[],rotation:0});genSmartMenu();renderWeekMenu()}};
 }
@@ -486,9 +498,9 @@ function bindFood25(){
  $('quickLog').onclick=()=>{$('estimateFood').onclick();if(currentEstimate)$('addFoodLog').onclick()};
  filterFood();
 }
-function recipeItems(scene,meal,id){
+function recipeItems(scene,meal,id,scale=1){
  const recipe=recipe25[scene][meal][id];return recipe.map(([key,multiple])=>{
-  const f=foodMeta[key],amount=Math.round(f.portion*multiple);return {key,name:f.name,meal:mealNames[meal],amount,unit:f.unit,kcal:Math.round(amount*f.rate/100),multiple,house:f.house};
+  const f=foodMeta[key],m=multiple*scale,amount=Math.round(f.portion*m);return {key,name:f.name,meal:mealNames[meal],amount,unit:f.unit,kcal:Math.round(amount*f.rate/100),multiple:m,house:f.house,scaled:Math.abs(scale-1)>1e-9};
  });
 }
 const snackRecipe25=[['yogurt','fruit'],['milk','bread'],['banana','yogurt'],['fruit','nuts'],['corn','egg'],['bread','egg'],['soy','mantou'],['sweetpot','milk'],['yogurt','oatdry'],['fruit','soy'],['bread','drytofu'],['riceball','milk']];
@@ -496,17 +508,31 @@ function snackItems25(snack=daily.snack){
  return snackRecipe25[snack].map(key=>{const f=foodMeta[key];return {key,name:f.name,meal:'加餐',amount:f.portion,unit:f.unit,kcal:Math.round(f.portion*f.rate/100),multiple:1,house:f.house}});
 }
 function itemKcalSum(items){return items.reduce((n,r)=>n+Number(r.kcal),0)}
+function fitMenuScale(scene,mealIds,cap){
+ const base=[0,1,2].reduce((sum,i)=>sum+itemKcalSum(recipeItems(scene,i,mealIds[i],1)),0);
+ if(!(base>cap))return 1;
+ let scale=cap/base;
+ for(let i=0;i<40;i++){
+  const total=[0,1,2].reduce((sum,m)=>sum+itemKcalSum(recipeItems(scene,m,mealIds[m],scale)),0);
+  if(total<=cap)return scale;
+  scale*=.995;
+ }
+ return scale;
+}
+function targetMenuScale(scene,mealIds,ref){
+ return ref&&ref.ok&&ref.mode==='target'?fitMenuScale(scene,mealIds,ref.cap):1;
+}
 function displayPortions(items,slot=null){
  return '<ul class="portion-list">'+items.map((r,j)=>{
   const id='sel'+slot+'_'+j,active=slot!==null;
-  return '<li class="'+(active?'select-food-row':'')+'"><span class="portion-name">'+(active?'<label class="food-pick-label"><input type="checkbox" id="'+id+'" aria-label="选择'+r.name+'"><span>'+r.name+'</span></label>':r.name)+'</span><span class="portion-info"><b>'+(r.multiple===1?r.house:r.house+' × '+r.multiple)+'</b><small>约 '+r.amount+' '+(r.unit==='ml'?'毫升':'克')+'</small><strong class="portion-energy">约 '+r.kcal+' kcal</strong></span>'+(active?'<div class="pick-amount" id="qtybox'+slot+'_'+j+'" hidden><label for="qty'+slot+'_'+j+'">实际食用量（'+(r.unit==='ml'?'毫升':'克')+'）</label><input type="number" min="1" max="1500" step="0.1" inputmode="decimal" id="qty'+slot+'_'+j+'" value="'+r.amount+'"><span id="qtykcal'+slot+'_'+j+'">约 '+r.kcal+' kcal</span></div>':'')+'</li>'
+  return '<li class="'+(active?'select-food-row':'')+'"><span class="portion-name">'+(active?'<label class="food-pick-label"><input type="checkbox" id="'+id+'" aria-label="选择'+r.name+'"><span>'+r.name+'</span></label>':r.name)+'</span><span class="portion-info"><b>'+(r.scaled?'标准份 × '+Math.round(r.multiple*100)/100:(r.multiple===1?r.house:r.house+' × '+r.multiple))+'</b><small>约 '+r.amount+' '+(r.unit==='ml'?'毫升':'克')+'</small><strong class="portion-energy">约 '+r.kcal+' kcal</strong></span>'+(active?'<div class="pick-amount" id="qtybox'+slot+'_'+j+'" hidden><label for="qty'+slot+'_'+j+'">实际食用量（'+(r.unit==='ml'?'毫升':'克')+'）</label><input type="number" min="1" max="1500" step="0.1" inputmode="decimal" id="qty'+slot+'_'+j+'" value="'+r.amount+'"><span id="qtykcal'+slot+'_'+j+'">约 '+r.kcal+' kcal</span></div>':'')+'</li>'
  }).join('')+'</ul>';
 }
 function selectedControls(slot,source){
  return '<div class="selected-controls"><label for="destMeal'+slot+'">所选食物记入</label><select id="destMeal'+slot+'">'+['早餐','午餐','晚餐','加餐'].map(m=>'<option'+(m===source?' selected':'')+'>'+m+'</option>').join('')+'</select><button class="soft" id="logSelected'+slot+'" disabled>勾选实际吃过的食物</button><small id="selectedHint'+slot+'" aria-live="polite"></small></div>';
 }
-function mealPortionMarkup(i){
- const list=recipeItems(daily.scene,i,daily.meal[i]),sum=itemKcalSum(list);
+function mealPortionMarkup(i,scale=1){
+ const list=recipeItems(daily.scene,i,daily.meal[i],scale),sum=itemKcalSum(list);
  return '<div class="recipe-portions">'+displayPortions(list,i)+'<div class="meal-subtotal"><span>本餐估算小计</span><b>约 '+sum+' kcal</b></div>'+selectedControls(i,mealNames[i])+'<p class="muted">实际份量和油酱会影响热量；额外油为分摊烹调用量。</p></div>';
 }
 function selectedItems(slot,items){
@@ -554,7 +580,8 @@ function logSelectedItems(slot,items,source){
  $('selectedHint'+slot).textContent='已成功记录，可继续选其他实际吃过的食物。';
 }
 function todayMenuGroups(){
- const main=mealNames.map((meal,i)=>({meal,items:recipeItems(daily.scene,i,daily.meal[i])}));
+ const ref=plannedReference(),scale=targetMenuScale(daily.scene,daily.meal,ref);
+ const main=mealNames.map((meal,i)=>({meal,items:recipeItems(daily.scene,i,daily.meal[i],scale)}));
  if(daily.added)main.push({meal:'加餐',items:snackItems25()});
  return main;
 }
@@ -573,18 +600,23 @@ function renderActualToday(){
 }
 function renderSmartTotals(){
  const ref=plannedReference(),groups=todayMenuGroups(),total=groups.reduce((n,g)=>n+itemKcalSum(g.items),0);
- $('dailyReferenceValue').textContent=ref.ok?ref.lower+'–'+ref.upper+' kcal/日':'尚未生成个人能量参考';
- $('menuEnergyStatus').textContent=ref.ok?'维持能量粗估约 '+ref.maint+' kcal/日。上方区间是本工具为适用成年用户提供的温和调整参考，不是硬性限额或保证期限的处方。':ref.reason;
+ $('dailyReferenceValue').textContent=ref.ok?(ref.mode==='target'?ref.upper+' kcal/日（上限）':ref.lower+'–'+ref.upper+' kcal/日'):'尚未生成个人能量参考';
+ $('menuEnergyStatus').textContent=ref.ok?(ref.mode==='target'?'维持能量粗估约 '+ref.maint+' kcal/日。按目标与期限估算每日摄入上限约 '+ref.upper+' kcal/日（粗估）。':'维持能量粗估约 '+ref.maint+' kcal/日。上方区间是本工具为适用成年用户提供的温和调整参考，不是硬性限额或保证期限的处方。'):ref.reason;
  const fits=ref.ok&&total>=ref.lower&&total<=ref.upper;
- $('matchStatus').textContent=ref.ok?(fits?'当前食谱合计约 '+total+' kcal · 与个人参考匹配（估算）。':'当前食谱合计约 '+total+' kcal · 尚未匹配。可按个人参考生成完整搭配；不需要减少已经吃过的餐食。'):'以下是普通食谱示例，不是个人减重方案。';
+ $('matchStatus').textContent=ref.ok?(fits?(ref.mode==='target'?'当前食谱合计约 '+total+' kcal · 在每日上限内（份量已按上限换算）。':'当前食谱合计约 '+total+' kcal · 与个人参考匹配（估算）。'):(ref.mode==='target'?(total>ref.upper?'当前食谱合计约 '+total+' kcal · 高于每日上限。加餐或手动调整后请重新核对；不要为了追赶数字跳过正餐。':'当前食谱合计约 '+total+' kcal · 低于建议范围；不要刻意继续压低摄入，可按需补充正常餐食。'):'当前食谱合计约 '+total+' kcal · 尚未匹配。可按个人参考生成完整搭配；不需要减少已经吃过的餐食。')):'以下是普通食谱示例，不是个人减重方案。';
  $('autoReady').disabled=!ref.ok;
  $('readySummary').hidden=false;
  const detail=groups.map(g=>'<div class="meal-subtotal"><span>'+g.meal+'</span><b>约 '+itemKcalSum(g.items)+' kcal</b></div>').join('');
- $('readySummary').innerHTML='<div class="actual-today-label">当前食谱估算合计</div><b class="actual-today-total">约 '+total+' kcal</b>'+detail+'<p class="muted">含三餐'+(daily.added?'及已安排加餐':'，未安排的加餐不计入')+'；实际份量与烹调油酱可能不同。这是计划估算，并非摄入处方或上限。</p>'+(ref.ok?'<p class="muted">个人温和参考：'+ref.lower+'–'+ref.upper+' kcal（非硬上限）。'+(total<ref.lower?'这组示例可能不足，请按需要补充正常餐食及加餐，不要把低估值当成目标。':total>ref.upper?'当前食谱合计高于温和参考；如希望查看更接近参考的搭配，可点击自动选餐。不要为了追赶数字跳过正餐。':'当前搭配接近参考，但无需精确追随数字。')+'</p>':'');
+ const readyNote=ref.ok
+  ? (ref.mode==='target'
+     ? '<p class="muted">目标模式：每日摄入上限约 '+ref.upper+' kcal（估算）。份量按上限缩放；无需精确追随数字，实际消耗与食物估算会影响结果。'+(total>ref.upper?' 当前高于上限，可回顾饮品、油酱、加餐与份量。':' 当前在上限内或接近上限。')+'</p>'
+     : '<p class="muted">个人温和参考：'+ref.lower+'–'+ref.upper+' kcal（非硬上限）。'+(total<ref.lower?'这组示例可能不足，请按需要补充正常餐食及加餐，不要把低估值当成目标。':total>ref.upper?'当前食谱合计高于温和参考；如希望查看更接近参考的搭配，可点击自动选餐。不要为了追赶数字跳过正餐。':'当前搭配接近参考，但无需精确追随数字。')+'</p>')
+  : '';
+ $('readySummary').innerHTML='<div class="actual-today-label">当前食谱估算合计</div><b class="actual-today-total">约 '+total+' kcal</b>'+detail+'<p class="muted">含三餐'+(daily.added?'及已安排加餐':'，未安排的加餐不计入')+'；实际份量与烹调油酱可能不同。'+(ref.mode==='target'?'目标模式按每日上限缩放份量，估算基于粗估；不是医疗处方。':'这是计划估算，并非摄入处方或上限。')+'</p>'+readyNote;
  renderActualToday();
 }
 function saveReadyPlan(){
- const date=dayKey(),items=mealNames.flatMap((m,i)=>recipeItems(daily.scene,i,daily.meal[i])).concat(daily.added?snackItems25():[]).map(({name,meal,amount,unit,kcal})=>({name,meal,amount,unit,kcal}));
+ const date=dayKey(),ref=plannedReference(),scale=targetMenuScale(daily.scene,daily.meal,ref),items=mealNames.flatMap((m,i)=>recipeItems(daily.scene,i,daily.meal[i],scale)).concat(daily.added?snackItems25():[]).map(({name,meal,amount,unit,kcal})=>({name,meal,amount,unit,kcal}));
  const old=getPlan(date);if(old.items.length&&!confirm('以当前食谱替换今天已保存的餐食计划？实际饮食记录不变。'))return;
  updatePlan(date,{items,complete:false});$('readyStatus').textContent='已保存今日建议计划（未确认完整）。实际吃过的食物请另记，不会重复计入。';
 }
@@ -606,14 +638,38 @@ function importMenuGroups(groups){
  $('foodHistoryDate').value=date;$('energyDate').value=date;renderFoodEntries();renderEnergy();renderTrend();
  $('importMealStatus').textContent='已记录 '+fresh.map(g=>g.meal).join('、')+'，共 '+items.length+' 项，约 '+itemKcalSum(items)+' kcal。'+(skipped.length?'已保留并跳过已有记录的'+skipped.map(g=>g.meal).join('、')+'。':'')+' 今日已记录合计约 '+Math.round(energyTotal(date))+' kcal。未记录的额外饮品或食物可补充。';
 }
-function logMenuMeal(i){importMenuGroups([{meal:mealNames[i],items:recipeItems(daily.scene,i,daily.meal[i])}])}
+function logMenuMeal(i){const ref=plannedReference(),scale=targetMenuScale(daily.scene,daily.meal,ref);importMenuGroups([{meal:mealNames[i],items:recipeItems(daily.scene,i,daily.meal[i],scale)}])}
 function logWholeDay(){importMenuGroups(todayMenuGroups())}
 function logSnackMeal(){importMenuGroups([{meal:'加餐',items:snackItems25()}])}
 
-// Pick balanced, pre-portioned examples only after the existing health opt-in.
-// Never reduce individual portions or suppress meals to make a numerical match.
+// Gentle mode picks balanced, pre-portioned examples without changing portions.
+// Target mode (separate below) scales the three meals uniformly to the daily cap.
+function chooseTargetMenu(scene,ref,p,previous=[],rotation=0){
+ const pool=[0,1,2].map(i=>dishPool(scene,i,p));
+ if(pool.some(x=>!x.length))return null;
+ const meals=pool.map((ids,i)=>ids.map(id=>({id,kcal:itemKcalSum(recipeItems(scene,i,id,1)),like:p.liked.includes(dishKey(scene,i,id))?1:0})));
+ const candidates=[];
+ for(const a of meals[0])for(const b of meals[1])for(const c of meals[2]){
+  const ids=[a.id,b.id,c.id],base=a.kcal+b.kcal+c.kcal;
+  if(base>ref.cap/0.6)continue;
+  let scale=1;
+  if(base>ref.cap)scale=fitMenuScale(scene,ids,ref.cap);
+  else if(base<ref.lower)continue;
+  if(scale<0.595)continue;
+  const total=[0,1,2].reduce((sum,i)=>sum+itemKcalSum(recipeItems(scene,i,ids[i],scale)),0);
+  if(total>ref.cap||total<ref.lower)continue;
+  const changed=ids.filter((n,i)=>n!==daily.meal[i]).length;
+  const repeats=previous.reduce((n,m)=>n+ids.filter((id,i)=>id===m[i]).length,0);
+  const score=-20*(a.like+b.like+c.like)-changed*4+repeats*12+(base>ref.cap?(0.75-scale)*80:0);
+  candidates.push({meal:ids,snack:null,total,scale,within:true,score,matched:true});
+ }
+ if(!candidates.length)return null;
+ candidates.sort((a,b)=>a.score-b.score);
+ return rotation>0?candidates[rotation%Math.min(candidates.length,8)]:candidates[0];
+}
 function chooseReadyMenu(scene,ref,p,previous=[],rotation=0){
  if(!ref.ok)return null;
+ if(ref.mode==='target')return chooseTargetMenu(scene,ref,p,previous,rotation);
  const pool=[0,1,2].map(i=>dishPool(scene,i,p));
  if(pool.some(x=>!x.length))return null;
  const meals=pool.map((ids,i)=>ids.map(id=>({id,kcal:recipeItems(scene,i,id).reduce((a,r)=>a+r.kcal,0),like:p.liked.includes(dishKey(scene,i,id))?1:0})));
@@ -635,17 +691,19 @@ function recommendReadyMenu(){
  const ref=plannedReference();
  if(!ref.ok){$('readyStatus').textContent=ref.reason+' 仍可直接使用均衡食谱和份量示例。';return}
  const best=chooseReadyMenu(daily.scene,ref,cleanPrefs(read('mealPrefs',{})));
- if(!best){$('readyStatus').textContent='当前场景和口味选项无法可靠匹配个人参考；请按正常饥饱感进餐，不要为凑数字减量。可切换场景或咨询营养师。';return}
+ if(!best){$('readyStatus').textContent=ref.mode==='target'?'当前场景和口味选项无法在每日上限内安全缩放三餐；请切换场景或取消部分「少推荐」。不要为凑数字过度减少正餐，可咨询营养师。':'当前场景和口味选项无法可靠匹配个人参考；请按正常饥饱感进餐，不要为凑数字减量。可切换场景或咨询营养师。';return}
  daily.meal=best.meal;daily.added=best.snack!==null;if(best.snack!==null)daily.snack=best.snack;
  genSmartMenu();renderSnack();saveAndOverview();
- $('readyStatus').textContent=(best.within?'已选择估算值较接近个人温和参考的完整搭配。':'已选择接近维持需求的完整搭配，不强行压低能量。')+(daily.added?' 含建议加餐。':' 加餐仍可按饥饿感选择。')+' 份量是参考示例，不是限制；不必精确追随数值。';
+ $('readyStatus').textContent=ref.mode==='target'
+  ? '已按目标模式每日上限 '+ref.upper+' kcal 生成三餐搭配（约 '+best.total+' kcal，份量约为标准份量的 '+Math.round((best.scale||1)*100)+'%）。未含预设加餐；加餐另计，请相应调整份量或重新核对上限。'
+  : (best.within?'已选择估算值较接近个人温和参考的完整搭配。':'已选择接近维持需求的完整搭配，不强行压低能量。')+(daily.added?' 含建议加餐。':' 加餐仍可按饥饿感选择。')+' 份量是参考示例，不是限制；不必精确追随数值。';
 }
 
 function genSmartMenu(){
  $('menuScene').value=daily.scene;
- const p=cleanPrefs(read('mealPrefs',{}));
- $('smartMenuResult').innerHTML=menus[daily.scene].map((list,i)=>{const key=dishKey(daily.scene,i,daily.meal[i]),liked=p.liked.includes(key),less=p.less.includes(key);return '<div class="option-card"><h3>'+mealNames[i]+'</h3><p>'+list[daily.meal[i]]+'</p><p class="tagline">'+(i===0?'主食＋蛋白质食物，可搭配果蔬':'搭配主食、蛋白质和蔬菜，按饱腹感调整')+'</p>'+mealPortionMarkup(i)+'<button class="soft meal-log-button" id="logMenu'+i+'">已按这份吃完，记入</button><div class="option-actions"><select aria-label="'+mealNames[i]+'备选食谱" id="mealChoice'+i+'">'+foodOptions(list,daily.meal[i])+'</select><button class="soft" id="swap'+i+'">换一换</button></div><div class="pref-actions"><button class="soft '+(liked?'selected':'')+'" id="likeDish'+i+'">'+(liked?'已喜欢':'喜欢')+'</button><button class="soft '+(less?'selected':'')+'" id="lessDish'+i+'">'+(less?'已少推荐':'少推荐')+'</button></div></div>'}).join('');
- for(let i=0;i<3;i++){bindSelected(i,recipeItems(daily.scene,i,daily.meal[i]),mealNames[i]);$('logMenu'+i).onclick=()=>logMenuMeal(i);$('mealChoice'+i).onchange=e=>{daily.meal[i]=Number(e.target.value);genSmartMenu();saveAndOverview()};$('swap'+i).onclick=()=>{daily.meal[i]=rotateDish(daily.scene,i,daily.meal[i]);genSmartMenu();saveAndOverview()};$('likeDish'+i).onclick=()=>setDishPref(i,'liked');$('lessDish'+i).onclick=()=>setDishPref(i,'less')}
+ const p=cleanPrefs(read('mealPrefs',{})),ref=plannedReference(),scale=targetMenuScale(daily.scene,daily.meal,ref);
+ $('smartMenuResult').innerHTML=menus[daily.scene].map((list,i)=>{const key=dishKey(daily.scene,i,daily.meal[i]),liked=p.liked.includes(key),less=p.less.includes(key);return '<div class="option-card"><h3>'+mealNames[i]+'</h3><p>'+list[daily.meal[i]]+'</p><p class="tagline">'+(i===0?'主食＋蛋白质食物，可搭配果蔬':'搭配主食、蛋白质和蔬菜，按饱腹感调整')+'</p>'+mealPortionMarkup(i,scale)+'<button class="soft meal-log-button" id="logMenu'+i+'">已按这份吃完，记入</button><div class="option-actions"><select aria-label="'+mealNames[i]+'备选食谱" id="mealChoice'+i+'">'+foodOptions(list,daily.meal[i])+'</select><button class="soft" id="swap'+i+'">换一换</button></div><div class="pref-actions"><button class="soft '+(liked?'selected':'')+'" id="likeDish'+i+'">'+(liked?'已喜欢':'喜欢')+'</button><button class="soft '+(less?'selected':'')+'" id="lessDish'+i+'">'+(less?'已少推荐':'少推荐')+'</button></div></div>'}).join('');
+ for(let i=0;i<3;i++){bindSelected(i,recipeItems(daily.scene,i,daily.meal[i],scale),mealNames[i]);$('logMenu'+i).onclick=()=>logMenuMeal(i);$('mealChoice'+i).onchange=e=>{daily.meal[i]=Number(e.target.value);genSmartMenu();saveAndOverview()};$('swap'+i).onclick=()=>{daily.meal[i]=rotateDish(daily.scene,i,daily.meal[i]);genSmartMenu();saveAndOverview()};$('likeDish'+i).onclick=()=>setDishPref(i,'liked');$('lessDish'+i).onclick=()=>setDishPref(i,'less')}
  renderWeekMenu();renderSmartTotals();
 }
 $('menuScene').onchange=e=>{daily.scene=e.target.value;daily.meal=[0,1,2].map(i=>{const a=dishPool(daily.scene,i);return a.length?a[0]:0});genSmartMenu();saveAndOverview()};
@@ -706,7 +764,7 @@ function renderTrend(){
  const past=Object.keys(dailyChoices).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10)));$('habitSummary').textContent='此期间记录饮食 '+new Set(foodEntries.filter(x=>x.date<=dayKey()&&(range==='all'||x.date>=start.toISOString().slice(0,10))).map(x=>x.date)).size+' 天 · 跟练完成 '+new Set(past.filter(d=>(dailyChoices[d]&&dailyChoices[d].done)).concat(Object.keys(cleanTrainDays(read('trainingDays',{}))).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10))&&read('trainingDays',{})[d].completed&&read('trainingDays',{})[d].kind!=='rest'))).size+' 天（视频或活动完成，自行标记，同日合并）';
 }
 $('trendMetric').onchange=$('trendRange').onchange=renderTrend;
-function snapshot(){return {format:'senri-local',version:2.4,release:'2.6.1',savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),foodPlans:cleanFoodPlans(read('foodPlans',{})),backupAt:read('backupAt')}}
+function snapshot(){return {format:'senri-local',version:2.4,release:'2.7.0',savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),foodPlans:cleanFoodPlans(read('foodPlans',{})),backupAt:read('backupAt')}}
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='senri-health-'+dayKey()+'.json';a.click();put('backupAt',dayKey());renderBackupReminder();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('fileStatus').textContent='已请求下载备份，请在下载目录确认文件。'};
 function cleanBackup(raw){
  if(!raw||typeof raw!=='object'||!['profile','logs','cycle','foodEntries','dailyChoices','profileDraft'].some(k=>Object.hasOwn(raw,k)))throw Error('不是有效的森日档案。');
@@ -748,7 +806,7 @@ $('clear').onclick=async()=>{if(!confirm('确定清空当前浏览器保存的�
 
 // Optional numeric guidance for a narrowly screened group of healthy adults.
 // It is deliberately conservative, not a medical prescription or hard calorie cap.
-function cleanEnergyPrefs(raw){const r=raw&&typeof raw==='object'?raw:{};return {enabled:r.enabled===true,confirmed:r.confirmed===true}}
+function cleanEnergyPrefs(raw){const r=raw&&typeof raw==='object'?raw:{};return {enabled:r.enabled===true,confirmed:r.confirmed===true,mode:r.mode==='target'?'target':'gentle'}}
 function cleanEnergyDays(raw){const out={};for(const [d,x] of Object.entries(raw&&typeof raw==='object'?raw:{})){if(validDate(d)&&x&&x.complete===true)out[d]={complete:true}}return out}
 function assessGoal(p){
  if(!p||!Number.isFinite(p.w)||!Number.isFinite(p.h))return {ok:false,reason:'先完善个人档案。'};
@@ -768,8 +826,61 @@ function assessGoal(p){
  if(remaining<28||requestedFractionPerWeek>0.005)return {ok:false,deadline,reason:heading+' 目标幅度与剩余时间不适合自动能量指导。建议延长计划时间或由医生/营养师评估；不要为赶期限减少正餐。'};
  return {ok:true,deadline,reason:heading+' 可作为阶段性方向，每2–4周结合真实体重趋势、精力和身体状态复核。并非按期达成保证，也不因期限缩短而下调摄入。'};
 }
+// Target mode: deadline-driven intake cap with hard safety boundaries.
+// The floor (1200 kcal/day) and daily deficit cap (1000 kcal/day) are app guardrails,
+// not a universal medical prescription. Deadline math is an estimate, not a guarantee.
+const TARGET_FLOOR=1200,TARGET_MAX_DEFICIT=1000,TARGET_KCAL_PER_KG=7700;
+function targetPlan(p){
+ if(!p||!Number.isFinite(p.age)||!Number.isFinite(p.h)||!Number.isFinite(p.w)||p.age<18||p.age>64||p.h<120||p.h>220||p.w<30||p.w>250)return {ok:false,reason:'请完善并核对当前个人档案。本模块仅面向18–64岁的健康成年女性。'};
+ const bmi=p.w/(p.h/100)**2;
+ if(bmi<18.5)return {ok:false,reason:'当前 BMI 低于 18.5，不适合设定减重热量目标。'};
+ if(bmi>=32.5)return {ok:false,reason:'当前情况更适合由医生或营养师进行全面评估，本工具不自动生成限能量方案。'};
+ const g=Number(p.g||0),weeks=Number(p.goalWeeks||0);
+ if(!g)return {ok:false,reason:'目标模式需要填写目标体重。'};
+ if(g>=p.w)return {ok:false,reason:'目标已达到或不需要降低体重，建议维持健康体重，不自动制定减重能量上限。'};
+ if(g/(p.h/100)**2<18.5)return {ok:false,reason:'目标体重低于健康体重筛查范围（BMI 18.5），不提供减重热量上限。'};
+ if(!Number.isInteger(weeks)||weeks<1||weeks>104)return {ok:false,reason:'期望时间无效：请填写 1–104 周的整数。'};
+ const start=validDate(p.goalStart)&&p.goalStart<=dayKey()?p.goalStart:dayKey();
+ const deadline=ymdPlus(start,weeks*7);
+ const remaining=Math.max(0,Math.round((Date.parse(deadline)-Date.parse(dayKey()))/86400000));
+ if(!remaining)return {ok:false,deadline,reason:'期望时间已到，请回顾真实趋势并重新设定阶段目标；不要通过进一步限制摄入追赶期限。'};
+ const factor=[1.2,1.375,1.55].includes(Number(p.activity))?Number(p.activity):1.2;
+ const basal=10*p.w+6.25*p.h-5*p.age-161,maint=basal*factor;
+ if(!Number.isFinite(maint)||maint<=TARGET_FLOOR)return {ok:false,reason:'当前维持能量粗估不高于安全下限，无法给出减重热量上限。建议维持均衡饮食并咨询营养师或医生。'};
+ const totalDeficit=Math.max(0,p.w-g)*TARGET_KCAL_PER_KG;
+ const requiredDeficit=totalDeficit/remaining;
+ const rawIntake=maint-requiredDeficit;
+ const cap=Math.max(TARGET_FLOOR,Math.floor((maint-Math.min(requiredDeficit,TARGET_MAX_DEFICIT))/10)*10);
+ const feasible=rawIntake>=TARGET_FLOOR&&requiredDeficit<=TARGET_MAX_DEFICIT+1e-6;
+ const deficitUsed=Math.max(0,maint-cap);
+ const expectedLoss=Math.min(p.w-g,deficitUsed*remaining/TARGET_KCAL_PER_KG);
+ const weeksNeeded=deficitUsed>0?(p.w-g)/(deficitUsed*7/TARGET_KCAL_PER_KG):Infinity;
+ const lower=Math.floor(cap*.9/10)*10;
+ const maintRounded=Math.round(maint/10)*10;
+ const parts=[];
+ parts.push('预计维持能量约 '+maintRounded+' kcal/日。按当前活动量，在 '+weeks+' 周内减 '+(p.w-g).toFixed(1)+' kg 需要每天约 '+Math.round(requiredDeficit)+' kcal 缺口（约 '+Math.round(rawIntake)+' kcal/日）。');
+ if(feasible){
+  parts.push('目标模式每日摄入上限设为 '+cap+' kcal/日（粗估）。上限不是必须精确达到的额度，按饥饿感、活动和身体状态安排。');
+  parts.push('每 2–4 周结合体重趋势、围度、精力和月经状态复核；若体重没有趋势性变化或出现不适，应暂停并咨询专业人员。');
+ }else{
+  const why=[];
+  if(rawIntake<TARGET_FLOOR)why.push('该期限要求的摄入低于 '+TARGET_FLOOR+' kcal/日安全下限');
+  if(requiredDeficit>TARGET_MAX_DEFICIT+1e-6)why.push('所需缺口超过 '+TARGET_MAX_DEFICIT+' kcal/日');
+  parts.push((why.length?why.join('，')+'，':'')+'因此不能按这个期限给出更低的上限；已将每日摄入上限设为安全边界内的 '+cap+' kcal/日。');
+  parts.push('按此上限，'+remaining+' 天后预计约减 '+Math.round(expectedLoss*10)/10+' kg（约到 '+Math.round((p.w-expectedLoss)*10)/10+' kg），达到目标约需 '+Math.round(weeksNeeded*10)/10+' 周。');
+  if(factor<1.55){
+   const altMaint=basal*1.55,altDeficit=Math.max(1,altMaint-TARGET_FLOOR);
+   const altWeeks=(p.w-g)/(altDeficit*7/TARGET_KCAL_PER_KG);
+   parts.push('若把日常活动提高到“中等活动（每周运动 3–5 天）”，在 '+TARGET_FLOOR+' kcal/日下限下，达标约需 '+Math.round(altWeeks*10)/10+' 周。');
+  }
+  parts.push('建议把期望时间改为约 '+Math.ceil(weeksNeeded)+' 周（按当前活动量），或与医生/注册营养师讨论目标；不要用跳餐或极端节食追赶期限。');
+ }
+ if(bmi<24)parts.push('当前 BMI 处于正常范围（低于 24），减重应更谨慎，建议结合腰围、体能和专业人员意见设定目标。');
+ return {ok:true,mode:'target',maint:maintRounded,lower,upper:cap,cap,feasible,requiredDeficit:Math.round(requiredDeficit),rawIntake:Math.round(rawIntake),deadline,remaining,expectedLoss:Math.round(expectedLoss*10)/10,weeksNeeded:Math.round(weeksNeeded*10)/10,reason:parts.join(' ')};
+}
 function energyReference(p,pref,arr){
  if(!pref.enabled||!pref.confirmed)return {ok:false,reason:'餐盘模式：无需计算热量。仅在适合且本人愿意时开启能量参考。'};
+ if(pref.mode==='target')return targetPlan(p);
  if(!p||!Number.isFinite(p.age)||!Number.isFinite(p.h)||!Number.isFinite(p.w)||p.age<18||p.age>64||p.h<120||p.h>220||p.w<30||p.w>250)return {ok:false,reason:'请完善并核对当前个人档案。本模块仅面向18–64岁的健康成年女性。'};
  const bmi=p.w/(p.h/100)**2;
  if(bmi<24)return {ok:false,reason:'按中国成人BMI筛查标准，目前不自动提供减重能量范围；改善体态可着重规律饮食、力量训练和睡眠。'};
@@ -797,9 +908,31 @@ function renderEnergy(){
  $('energyEnabled').checked=pref.enabled;
  $('energyScreen').hidden=!pref.enabled;
  $('energyConsent').checked=pref.confirmed;
- $('energyRef').textContent=ref.ok?'估计维持能量约 '+ref.maint+' kcal/日。温和调整参考 '+ref.lower+'–'+ref.upper+' kcal/日（粗估区间，非硬性上限）。':ref.reason;
- $('goalReviewPanel').textContent=assessGoal(profile).reason;$('profileGoalReview').textContent=assessGoal(profile).reason;
- $('energyRefDetail').textContent=ref.ok?'仅供当前自愿筛选合适的成年人参考；估算会有误差，不需要每天刚好落在区间。若感到饥饿、乏力或月经异常，不要继续减少食物，应停止限制并咨询专业人员。':'用餐盘和饥饿感安排规律三餐，按需要加餐。';
+ $('energyTargetMode').checked=pref.mode==='target';
+ const targetShown=pref.enabled&&pref.mode==='target';
+ $('targetPlanPanel').hidden=!targetShown;
+ if(targetShown){
+  if(!pref.confirmed){
+   $('targetPlanCap').textContent='—';
+   $('targetPlanValue').textContent='请先勾选上方适用范围确认。';
+   $('targetPlanDetail').textContent='目标模式只有在本人确认适用范围并愿意使用时才会计算。';
+  }else{
+   $('targetPlanCap').textContent=ref.ok?ref.upper+' kcal/日':'—';
+   $('targetPlanValue').textContent=ref.ok?(ref.feasible?'预计可按此期限完成':'按当前期限无法在安全边界内完成'):'无法生成目标模式';
+   $('targetPlanDetail').textContent=ref.reason||'';
+  }
+ }else{$('targetPlanCap').textContent='—';$('targetPlanValue').textContent='';$('targetPlanDetail').textContent='';}
+ $('energyRef').hidden=targetShown;$('goalReviewPanel').hidden=targetShown;
+ if(targetShown){
+  $('energyRef').textContent='';$('goalReviewPanel').textContent='';
+  $('profileGoalReview').textContent=pref.confirmed?(ref.reason||''):'';
+  $('energyRefDetail').textContent='目标模式为粗估，不替代医生或注册营养师；如出现头晕、明显乏力、月经异常或暴食冲动，应停止限制并咨询专业人员。';
+ }else{
+  $('energyRef').textContent=ref.ok?'估计维持能量约 '+ref.maint+' kcal/日。温和调整参考 '+ref.lower+'–'+ref.upper+' kcal/日（粗估区间，非硬性上限）。':ref.reason;
+  $('goalReviewPanel').textContent=assessGoal(profile).reason;
+  $('profileGoalReview').textContent=assessGoal(profile).reason;
+  $('energyRefDetail').textContent=ref.ok?'仅供当前自愿筛选合适的成年人参考；估算会有误差，不需要每天刚好落在区间。若感到饥饿、乏力或月经异常，不要继续减少食物，应停止限制并咨询专业人员。':'用餐盘和饥饿感安排规律三餐，按需要加餐。';
+ }
  $('energyNumbers').hidden=!ref.ok;
  $('energyCompleteBtn').disabled=entries.length===0;
  $('energyCompleteBtn').textContent=complete?'取消完整记录标记':'确认这一天饮食已记录完整';
@@ -810,9 +943,9 @@ function renderEnergy(){
   $('energyMealRows').innerHTML=energyMeals.map(m=>{const group=entries.filter(x=>x.meal===m);return '<div class="foodline"><span>'+m+' · '+group.length+' 项</span><b>'+(group.length?Math.round(group.reduce((sum,x)=>sum+Number(x.kcal),0))+' kcal':'尚未记录')+'</b></div>'}).join('');
   let msg='这些仅是已记录的估算，不代表全部实际摄入。补齐饮品、油酱、加餐等后再确认完整；不显示剩余热量额度。';
   if(complete&&entries.length){
-   if(total<ref.lower)msg='确认的记录低于温和参考区间。不要继续减少食物，也不要将低摄入当成成绩；请保证正常三餐，饿了按需加餐。如持续偏低或身体不适，请停止限制并咨询专业人员。';
-   else if(total>ref.upper)msg='确认的记录高于粗估参考。这只是一天的数据，不需要跳过下一餐或增加补偿性运动。可以回顾饮品、油酱及份量，并维持规律正餐。';
-   else msg='本日记录落在粗估参考区间。无需追求精准数字；还需结合饱腹感、精力、均衡饮食和长期趋势。';
+   if(total<ref.lower)msg=ref.mode==='target'?'确认的记录低于建议范围。不要继续减少食物，也不要将低摄入当成成绩；请保证正常三餐，饿了按需加餐。如持续偏低或身体不适，请停止限制并咨询专业人员。':'确认的记录低于温和参考区间。不要继续减少食物，也不要将低摄入当成成绩；请保证正常三餐，饿了按需加餐。如持续偏低或身体不适，请停止限制并咨询专业人员。';
+   else if(total>ref.upper)msg=ref.mode==='target'?'确认的记录高于每日估算上限。这只是一天的数据，不需要跳过下一餐或增加补偿性运动；可回顾饮品、油酱、加餐与份量，下一餐恢复正常。':'确认的记录高于粗估参考。这只是一天的数据，不需要跳过下一餐或增加补偿性运动。可以回顾饮品、油酱及份量，并维持规律正餐。';
+   else msg=ref.mode==='target'?'本日记录在建议范围内。无需追求精准数字；仍需关注饱腹感、精力、均衡饮食和长期趋势。':'本日记录落在粗估参考区间。无需追求精准数字；还需结合饱腹感、精力、均衡饮食和长期趋势。';
   }
   $('energyFeedback').textContent=msg;
   const days=Object.keys(cleanEnergyDays(read('energyDays',{}))).filter(d=>d<=dayKey()&&Date.parse(dayKey())-Date.parse(d)<=6*86400000&&foodEntries.some(x=>x.date===d));
@@ -821,8 +954,9 @@ function renderEnergy(){
 }
 function bindEnergy(){
  $('energyDate').value=dayKey();$('energyDate').onchange=renderEnergy;
- $('energyEnabled').onchange=()=>{const enabled=$('energyEnabled').checked;put('energyPrefs',{enabled,confirmed:false});renderEnergy();genSmartMenu()};
+ $('energyEnabled').onchange=()=>{const enabled=$('energyEnabled').checked,old=cleanEnergyPrefs(read('energyPrefs',{}));put('energyPrefs',{enabled,confirmed:false,mode:old.mode});renderEnergy();genSmartMenu()};
  $('energyConsent').onchange=()=>{const p=cleanEnergyPrefs(read('energyPrefs',{}));p.confirmed=$('energyConsent').checked;put('energyPrefs',p);renderEnergy();genSmartMenu();maybeAutoToday()};
+ $('energyTargetMode').onchange=()=>{const p=cleanEnergyPrefs(read('energyPrefs',{}));p.mode=$('energyTargetMode').checked?'target':'gentle';put('energyPrefs',p);renderEnergy();genSmartMenu();maybeAutoToday()};
  $('energyCompleteBtn').onclick=()=>{const date=$('energyDate').value||dayKey();if(!validDate(date)||date>dayKey()||!foodEntries.some(x=>x.date===date))return;const days=cleanEnergyDays(read('energyDays',{}));if(days[date])delete days[date];else{if(!confirm('仅表示这一天的饮食、饮品、烹调油和加餐都已经尽量记全，不代表需要控制到某个数值。确认？'))return;days[date]={complete:true}}put('energyDays',days);renderEnergy()};
  $('energyLogLink').onclick=()=>openSection('aiFood');
  $('energyProfileLink').onclick=()=>openSection('setup');
@@ -867,10 +1001,10 @@ function renderPlan(){
  $('planSummary').hidden=!ref.ok;
  if(!ref.ok){$('planFeedback').textContent=ref.reason+' 可以记录食物份量，但不展示全天热量比较。';$('planTotal').textContent='—';return}
  const sum=Math.round(plan.items.reduce((t,x)=>t+x.kcal,0));$('planTotal').textContent=plan.items.length?sum+' kcal':'—';
- $('planRefText').textContent='个人温和参考：'+ref.lower+'–'+ref.upper+' kcal/日（估算，不是上限或必须达标的额度）。';
+ $('planRefText').textContent=ref.mode==='target'?'目标模式每日摄入上限：'+ref.upper+' kcal/日（建议约 '+ref.lower+'–'+ref.upper+'；估算，不是必须精确达到的额度）。':'个人温和参考：'+ref.lower+'–'+ref.upper+' kcal/日（估算，不是上限或必须达标的额度）。';
  if(!plan.complete){$('planFeedback').textContent='目前为部分计划，请先安排正常三餐，并纳入预期加餐、饮品及油酱。未确认完整，不做全天比较。';return}
- if(sum>ref.upper)$('planFeedback').textContent='预计计划高于温和参考。可先核对烹调油、浓酱、含糖饮料、重复计算和实际份量；需要时调整搭配，但请保留正常正餐、主食、蛋白质和必要加餐。不要将区间当成硬性限额。';
- else if(sum<ref.lower)$('planFeedback').textContent='预计计划低于温和参考。不要把这个数值当成目标；优先补足正常餐食与按需加餐，不要进一步压低能量。';
+ if(sum>ref.upper)$('planFeedback').textContent=ref.mode==='target'?'预计计划高于目标模式的每日估算上限。可先核对烹调油、浓酱、含糖饮料、重复计算和实际份量；需要时调整搭配，但请保留正常正餐、主食、蛋白质和必要加餐。不要将上限当成必须精确追随的数字。':'预计计划高于温和参考。可先核对烹调油、浓酱、含糖饮料、重复计算和实际份量；需要时调整搭配，但请保留正常正餐、主食、蛋白质和必要加餐。不要将区间当成硬性限额。';
+ else if(sum<ref.lower)$('planFeedback').textContent=ref.mode==='target'?'预计计划低于目标模式建议范围。不要把这个数值当成目标；优先补足正常餐食与按需加餐，不要进一步压低能量。':'预计计划低于温和参考。不要把这个数值当成目标；优先补足正常餐食与按需加餐，不要进一步压低能量。';
  else $('planFeedback').textContent='完整计划的估算值处于粗略参考范围；实际供应、油酱和饥饿感可能不同，不需要精确追随数字。';
 }
 function bindPlan(){
@@ -919,5 +1053,5 @@ if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorke
 
 
 }
-boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.6.1 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
+ boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.7.0 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
 </script></body></html>
