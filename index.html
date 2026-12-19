@@ -1,17 +1,462 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-    <title>森日连接测试</title>
-</head>
-<body style="background:#eef5ec;text-align:center;
-             padding:40px;font-family:sans-serif;">
-    <h1 style="color:#52765f;">森日 SENRI</h1>
-    <h2>连接成功！</h2>
-    <p>GitHub Pages 网页访问正常。</p>
-    <p>国内手机网络测试通过。</p>
-</body>
-</html>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' blob: data:; worker-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f5ef"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>森日｜女性体态与健康管理</title>
+<style>
+:root{--bg:#f4f5ef;--paper:#fff;--ink:#26362f;--muted:#748078;--green:#52765f;--green2:#e8f0e8;--pink:#f5e9e8;--rose:#a75f67;--gold:#a8793c;--line:#e5e9e1;--shadow:0 8px 28px #233b2b0b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+header{padding:24px 18px 20px;background:linear-gradient(135deg,#e6eee5,#f6eeeb)}header .eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}h1{font-size:26px;line-height:1.25;margin:7px 0}header p{margin:0;color:var(--muted);font-size:13px}
+main{max-width:780px;margin:auto;padding:14px 14px 90px}.nav{display:flex;gap:7px;overflow:auto;padding:3px 0 13px;scrollbar-width:none}.nav button{border:1px solid var(--line);border-radius:24px;background:#fff;padding:9px 13px;white-space:nowrap;color:var(--ink);font-size:13px}.nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+section{display:none}section.active{display:block}.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:0 0 4px}.muted{color:var(--muted);font-size:12px}.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;font-size:12px;color:var(--muted);margin:0 0 4px}.field input,.field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font-size:15px}
+button.primary{width:100%;padding:12px 15px;border:0;border-radius:12px;background:var(--green);color:white;font-weight:700;margin-top:10px}button.soft{padding:9px 12px;border:0;border-radius:10px;background:var(--green2);color:var(--green);font-weight:650}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:12px;background:#f7f8f4;border-radius:13px}.metric b{display:block;font-size:21px;line-height:1.3}.metric span{font-size:11px;color:var(--muted)}
+.notice{background:#fff5e9;border-left:3px solid var(--gold);border-radius:9px;padding:10px 12px;font-size:12px;margin:10px 0}.pink{background:var(--pink);padding:11px;border-radius:12px;font-size:13px}.green{background:var(--green2);padding:11px;border-radius:12px;font-size:13px}
+.row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.pill{font-size:11px;border-radius:20px;padding:3px 8px;background:var(--green2);color:var(--green);white-space:nowrap}
+.item{padding:12px 0;border-top:1px solid var(--line)}.item:first-of-type{border-top:0}.item p{margin:4px 0}.kcal{color:var(--green);font-weight:700;white-space:nowrap}.day{padding:10px 0;border-bottom:1px solid var(--line)}.day:last-child{border:0}.day strong{display:inline-block;min-width:42px}.checks label{display:block;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}.checks input{accent-color:var(--green);margin-right:8px}
+.exercise{border:1px solid var(--line);border-radius:13px;padding:12px;margin:9px 0}.exercise .dose{font-size:12px;color:var(--green);font-weight:700}.exercise p{font-size:13px;margin:5px 0}
+.tabs2{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:9px}.tabs2 button{border:1px solid var(--line);border-radius:20px;background:white;padding:8px 12px;font-size:12px}.tabs2 button.active{background:var(--green);color:white}
+.chart{width:100%;height:150px;border-radius:12px;background:#fafbf8}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
+footer{position:fixed;bottom:0;left:0;right:0;text-align:center;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+@media(min-width:600px){.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.exercise a{color:#3f765b;font-weight:650;font-size:13px;text-decoration:none}
+.exercise a:hover{text-decoration:underline}
+#foodEstimate{margin:12px 0}
+.resultbox{background:#e8f0e8;padding:12px;border-radius:12px;margin:10px 0}
+.resultbox b.big{font-size:24px;color:#3f765b}
+.foodline{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #dce6dc;font-size:13px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+textarea{resize:vertical}input[type=checkbox]{accent-color:#52765f} .resultbox{white-space:pre-wrap} .option-card{background:#f8faf6;border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}.option-card h3{font-size:17px}.option-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.option-actions select{max-width:100%;flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;padding:9px;background:#fff;color:var(--ink)}.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.links a,.video-link{display:inline-block;background:var(--green);border-radius:10px;padding:9px 13px;color:#fff!important;text-decoration:none;font-size:13px}.video-link:focus,button:focus-visible,select:focus-visible{outline:2px solid #234a37;outline-offset:2px}.state{font-size:13px;color:var(--green);margin:8px 0}.video-list .exercise{background:#fafbf8}.soft.selected{background:var(--green);color:white}button{cursor:pointer}.tagline{font-size:12px;color:var(--muted);margin:5px 0 8px}
+/* Mobile-first shell: fixed primary bar, contextual pages, generous targets. */
+:root{--bg:#f6f7f1;--green:#426951;--muted:#58695e;--line:#e2e8de}
+body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max(16px,calc((100vw - 748px)/2)) 18px;background:linear-gradient(115deg,#e0eadb,#f0f2e9)}header h1{font-size:29px;letter-spacing:2px}header p{font-size:12px}main{padding:14px 14px 12px}.card{padding:16px;border-radius:18px;overflow-wrap:anywhere}button,.field select,.field input{min-height:44px}.field input,.field select,.option-actions select,select{font-size:16px;min-width:0;max-width:100%}.option-actions select{min-width:0;width:100%}.option-actions button{flex-shrink:0}.subnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.subnav button{flex:1;background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px;color:var(--green);font-weight:600;min-width:86px}.subnav button.active{background:var(--green);color:white}.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px max(8px,env(safe-area-inset-left)) calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 20px #26362f0c;overflow:visible}.bottom-nav button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;border:none;border-radius:12px;min-height:52px;padding:4px 0;font-size:12px;color:var(--muted)}.bottom-nav span{font-size:23px;line-height:1.1}.bottom-nav button.active{background:var(--green2);color:var(--green);font-weight:700}.row{flex-wrap:wrap;gap:8px}.metric b{font-size:20px}.checks label{min-height:44px;display:flex;align-items:center;gap:9px}.checks input{width:19px;height:19px;flex-shrink:0}.foodline{overflow-wrap:anywhere}.foodline b{flex-shrink:0}footer{position:static;background:transparent;padding:8px 16px calc(90px + env(safe-area-inset-bottom));font-size:11px;border:0}.notice{color:#654b2b}summary{cursor:pointer;margin-top:12px;min-height:44px;padding:10px 0}.card h2{letter-spacing:.2px}button:disabled{opacity:.55;cursor:default}#coachQuestion{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:white}
+@media(min-width:700px){.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(780px,100%);border-radius:16px 16px 0 0}}
+@media(max-width:390px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.field label{font-size:12px}.field input,.field select{padding:8px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.option-actions select{flex-basis:100%}.card{padding:13px}.subnav button{min-width:76px}}
+</style></head>
+<body>
+<header><div class="eyebrow">SENRI</div><h1>森日</h1><p>体态与健康管理 · 本机保存，无需登录</p><p id="bootStatus" role="status" style="margin-top:7px;color:#52765f">正在读取本地档案…</p><noscript><p style="color:#8c532c">浏览器未启用 JavaScript，森日只能显示静态内容。请启用 JavaScript 或换用其他浏览器。</p></noscript></header>
+<main>
+<nav class="nav bottom-nav" aria-label="主要导航">
+<button class="active" data-tab="today"><span aria-hidden="true">⌂</span>首页</button>
+<button data-tab="smartMenu"><span aria-hidden="true">♧</span>饮食</button>
+<button data-tab="videoCoach"><span aria-hidden="true">◎</span>运动</button>
+<button data-tab="record"><span aria-hidden="true">▥</span>记录</button>
+<button data-tab="setup"><span aria-hidden="true">○</span>我的</button></nav>
+<section id="today" class="active">
+<div class="card"><div class="row"><h2>我的健康档案</h2><span class="pill" id="profileBadge">正在读取</span></div><p id="homeSaveStatus" role="status" class="muted"></p><p id="offlineStatus" class="muted" aria-live="polite">正在检查离线支持…</p><div class="option-actions"><button class="soft" id="homeProfile">个人档案</button><button class="soft" id="homeBackup">数据与备份</button><button class="soft" id="homeRecord" data-tab="record">今日记录</button></div></div>
+<div class="card">
+<div class="row"><div><h2 id="greeting">今天，照顾好自己</h2></div><span class="pill" id="phaseBadge">先建立习惯</span></div>
+<p class="muted" id="todayMsg">完善个人方案后，森日会为你生成饮食与运动建议。</p>
+<div class="metrics" id="dailyMetrics">
+<div class="metric"><b>—</b><span>能量参考</span></div><div class="metric"><b>—</b><span>蛋白质参考</span></div><div class="metric"><b>20–30分</b><span>日常活动起步</span></div><div class="metric"><b>2–3天</b><span>每周力量训练</span></div>
+</div>
+</div>
+<div class="card"><h2>今天的安排</h2><div id="todaySelection" class="muted"></div><div class="option-actions"><button class="soft" id="todayMenu">换菜与加餐</button><button class="soft" id="todayVideo">选择跟练</button></div></div><div class="card"><div class="row"><h2>今日小目标</h2><span id="checkProgress" class="pill"></span></div><div class="checks" id="dailyChecks">
+<label><input type="checkbox">每餐安排蛋白质食物</label><label><input type="checkbox">午餐和晚餐吃到蔬菜</label><label><input type="checkbox">完成今天的轻量活动</label><label><input type="checkbox">久坐时起身活动几分钟</label><label><input type="checkbox">给自己留出充足睡眠时间</label>
+</div><p class="muted">不需要每天满分。持续做到大部分，比短期极端努力更重要。</p></div>
+<div class="card"><h2>森日的体态原则</h2><div class="green">体态改善 = 渐进力量训练 + 日常活动 + 合理饮食 + 睡眠恢复。局部动作不能定点消除脂肪；腰腹、臀腿或手臂的变化需要整体长期管理。</div></div>
+</section>
+<section id="setup"><nav class="subnav" aria-label="本页导航"><button data-tab="setup" class="active">个人档案</button><button data-tab="cycle" class="">周期记录</button><button data-tab="aiCoach" class="">健康问答</button></nav>
+<div class="card"><h2>个人档案</h2><p class="muted">一般健康成年女性使用。信息只保存在当前浏览器，不会自动上传。</p>
+<div class="grid">
+<div class="field"><label>年龄（岁）</label><input id="age" type="number" min="18" max="75" placeholder="请输入"></div>
+<div class="field"><label>身高（cm）</label><input id="height" type="number" placeholder="请输入"></div>
+<div class="field"><label>当前体重（kg）</label><input id="weight" type="number" step=".1" placeholder="请输入"></div>
+<div class="field"><label>目标体重（可选，kg）</label><input id="goal" type="number" step=".1" placeholder="可留空"></div>
+<div class="field"><label>日常活动水平</label><select id="activity"><option value="1.2">久坐为主</option><option value="1.375">轻活动，每周运动1–3天</option><option value="1.55">中等活动，每周运动3–5天</option></select></div>
+<div class="field"><label>主要饮食场景</label><select id="foodScene"><option value="canteen">公司/学校食堂</option><option value="home">在家做饭</option><option value="takeout">外卖/便利店较多</option><option value="mixed">混合场景</option></select></div>
+<div class="field"><label>运动基础</label><select id="fitness"><option value="beginner">新手/久未运动</option><option value="some">有一些运动基础</option></select></div>
+<div class="field"><label>主要目标</label><select id="focus"><option value="body">改善体型与体态</option><option value="strength">增强力量与体能</option><option value="waist">改善腰围与整体体脂</option><option value="maintain">健康维持与塑形</option></select></div>
+</div>
+<button class="primary" id="makePlan">保存档案并生成方案</button><p class="state" id="profileStatus" role="status"></p><div id="planResult"></div>
+<div class="notice">若怀孕、产后恢复期、哺乳期、未满18岁、体重过轻、近期非自主体重下降，或有进食障碍史、月经长期紊乱、慢性病/用药等情况，请不要直接采用自动减脂目标，应先咨询医生或注册营养师。</div>
+</div></section>
+<section id="food"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="">每日食谱</button><button data-tab="food" class="active">搭配指南</button><button data-tab="aiFood" class="">拍照记餐</button></nav>
+<div class="card"><h2>今天怎么吃</h2><p class="muted">以中国日常饮食为基础，不要求戒主食。热量仅为粗略估算，份量和烹调油会造成明显差异。</p>
+<div class="tabs2"><button class="active" data-food="canteen">食堂</button><button data-food="home">家常</button><button data-food="takeout">外卖/便利店</button></div>
+<div id="mealPlan"></div><button class="primary" id="openMenu">打开可换菜的每日食谱与加餐</button></div>
+<div class="card"><h2>一餐搭配法</h2><div class="green"><b>先看餐盘，不先算卡路里：</b><br>约半盘蔬菜；四分之一优质蛋白（鱼、蛋、瘦肉、豆腐）；四分之一主食（米饭、杂粮、面、薯类）。根据饥饿感、运动量和个人情况调整。</div>
+<ul><li>蛋白质轮换：鸡蛋、牛奶/酸奶、鱼虾、鸡肉、瘦肉、豆制品。</li><li>主食不必取消，优先多样化谷物、薯类和豆类。</li><li>少喝含糖饮料；油炸、浓酱菜式减少频率即可，不必贴“绝对禁食”标签。</li><li>经期不需要特殊“排毒”食物；规律吃饭、补水，按耐受选择富含铁的食物。</li></ul>
+</div></section>
+<section id="training"><nav class="subnav" aria-label="本页导航"><button data-tab="videoCoach" class="">跟练视频</button><button data-tab="training" class="active">徒手周计划</button></nav>
+<div class="card"><h2>新手居家训练周计划</h2><p class="muted">不需要器械，可用稳固椅子和瑜伽垫。先练动作质量，每组保留还能再做2–3次的余力。</p><div id="weeklyPlan"></div><button class="primary" id="openVideos">选择今天的跟练视频</button></div>
+<div class="card"><h2>今日训练动作库</h2><div class="tabs2"><button class="active" data-work="strength">全身力量</button><button data-work="posture">体态与活动度</button><button data-work="recovery">轻量恢复</button></div><div id="exerciseList"></div></div>
+<div class="card"><h2>安全提醒</h2><p class="muted">运动时出现胸痛、晕厥感、明显异常气促或急性疼痛，应立即停止并寻求医疗帮助。产后腹直肌分离、盆底症状、漏尿、盆腔坠胀或持续腰痛，应先接受专业评估，再选择训练。</p></div>
+</section>
+<section id="cycle"><nav class="subnav" aria-label="本页导航"><button data-tab="setup" class="">个人档案</button><button data-tab="cycle" class="active">周期记录</button><button data-tab="aiCoach" class="">健康问答</button></nav>
+<div class="card"><h2>月经周期记录</h2><p class="muted">记录实际月经开始日期，帮助回顾周期规律。排卵日和黄体期只能估算，不能用于避孕或诊断。</p>
+<div class="grid"><div class="field"><label>最近一次月经开始日</label><input id="periodStart" type="date"></div><div class="field"><label>近几次周期平均长度（天）</label><input id="cycleLen" type="number" min="21" max="40" placeholder="请输入"></div><div class="field"><label>经期通常持续（天）</label><input id="periodLen" type="number" min="2" max="10" value="5"></div></div>
+<button class="primary" id="saveCycle">保存周期信息</button><div id="cycleResult"></div><div id="cycleHistory"></div>
+<div class="notice">周期长度会自然波动，单靠日历无法准确确认排卵。若用于备孕，可咨询专业人员；若用于避孕，不能依赖此预测。若周期持续明显不规律、经量异常、剧痛或经期影响生活，请就医评估。</div>
+</div>
+<div class="card"><h2>训练如何随身体状态调整</h2>
+<div class="day"><strong>经期</strong> 按疼痛、疲劳和个人感受调整。状态好可轻量训练；不适时散步或休息。</div>
+<div class="day"><strong>经后</strong> 精力允许时逐步恢复常规训练，循序增加次数或组数。</div>
+<div class="day"><strong>排卵前后</strong> 不必强行提高训练强度；按当天状态训练，注意热身与动作控制。</div>
+<div class="day"><strong>黄体期</strong> 若疲劳、睡眠或食欲变化，可降低训练量、保证规律进食和恢复。</div>
+<p class="muted">目前不应把所有女性套进固定的“周期训练法”。个体感受和实际表现优先于日历阶段。</p>
+</div></section>
+<section id="record"><nav class="subnav" aria-label="本页导航"><button data-tab="record" class="active">身体与趋势</button><button data-tab="cycle" class="">周期记录</button></nav>
+<div class="card"><h2>记录身体变化</h2><p class="muted">体重只是一个指标。建议在相似条件下记录，观察多周趋势；腰围可每2–4周测一次。</p>
+<div class="grid"><div class="field"><label>日期</label><input id="logDate" type="date"></div><div class="field"><label>体重（kg）</label><input id="logWeight" type="number" step=".1" placeholder="例如 57.8"></div><div class="field"><label>腰围（cm）</label><input id="logWaist" type="number" step=".1" placeholder="可选"></div><div class="field"><label>臀围（cm）</label><input id="logHip" type="number" step=".1" placeholder="可选"></div><div class="field"><label>步数</label><input id="logSteps" type="number" placeholder="可选"></div><div class="field"><label>训练分钟</label><input id="logMinutes" type="number" placeholder="可选"></div></div>
+<button class="primary" id="saveLog">保存记录</button><p id="recordStatus" class="state" role="status"></p><div id="history"></div>
+</div>
+<div class="card"><h2>长期变化</h2><div class="grid"><div class="field"><label>查看指标</label><select id="trendMetric"><option value="weight">体重 (kg)</option><option value="waist">腰围 (cm)</option><option value="hip">臀围 (cm)</option><option value="steps">步数</option><option value="minutes">训练分钟</option></select></div><div class="field"><label>时间范围</label><select id="trendRange"><option value="30">近30天</option><option value="7">近7天</option><option value="90">近90天</option><option value="all">全部记录</option></select></div></div><div id="trendSummary" class="green" style="margin-top:10px"></div><canvas id="trendChart" role="img" aria-label="所选指标随日期的变化" width="720" height="280" style="display:block;width:100%;height:auto;margin-top:10px"></canvas><p class="muted">仅绘制已记录的数据，不填补缺失日期。短期波动不等于体脂变化。</p><div id="habitSummary" class="state"></div></div>
+<div class="card"><h2>每日安排回顾</h2><div class="field"><label for="reviewDate">查看日期</label><input id="reviewDate" type="date"></div><div id="reviewResult" class="green" style="margin-top:10px"></div></div><div class="card" id="backupCard"><h2>长期档案与备份</h2><p id="backupStatus" role="status" class="green"></p><p>请一直使用同一个网址及浏览器。数据存储在手机本机；清除网站数据、隐私模式、换网址或换设备都可能造成记录丢失。建议每周导出备份。</p><div class="option-actions"><button class="soft" id="export">导出完整备份</button><button class="soft" id="importButton">导入备份</button><input type="file" id="importFile" accept=".json,application/json" hidden></div><div id="backupReminder" class="notice" role="status"></div><button class="soft" id="requestPersistent">请求浏览器保留数据</button><p id="persistStatus" class="muted"></p><details id="fileTools"><summary>电脑可选：自动保存至本地档案文件</summary><p class="muted">支持时，可选择一个新建 JSON 文件，之后每次更新档案会在获授权期间自动写入。再次打开浏览器可能要求重新授权；无需联网。其他浏览器可以手动导出和导入。不要与他人共享包含健康资料的备份。</p><div class="option-actions"><button class="soft" id="createFile">新建自动保存档案</button><button class="soft" id="openFile">打开已有档案并续写</button><button class="soft" id="reconnectFile" hidden>恢复文件授权</button><button class="soft" id="disconnectFile" hidden>断开档案文件</button></div></details><p id="fileStatus" class="state" role="status"></p><button class="soft" id="clear">清空本机记录</button></div>
+</section>
+
+<section id="aiFood"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="">每日食谱</button><button data-tab="food" class="">搭配指南</button><button data-tab="aiFood" class="active">拍照记餐</button></nav>
+<div class="card"><h2>📷 拍照辅助记餐</h2>
+<div class="green">照片仅在本机预览，不保存或上传。请对照餐盘，手动选择每种食物和重量。</div>
+
+
+<div class="field"><label>拍摄或选择餐食照片</label><input id="foodPhoto" type="file" accept="image/*" ></div>
+<img id="foodPreview" alt="餐食照片预览" style="display:none;width:100%;max-height:260px;object-fit:contain;border-radius:12px;margin-top:10px;background:#f5f5f5">
+<div class="grid" style="margin-top:12px">
+<div class="field"><label>食物 / 菜品</label><select id="foodItem">
+<option value="rice">米饭（熟）</option><option value="brownrice">杂粮饭（熟）</option><option value="chicken">鸡胸肉（熟）</option><option value="fish">清蒸鱼肉</option><option value="pork">瘦猪肉（熟）</option><option value="egg">鸡蛋</option><option value="tofu">北豆腐</option><option value="broccoli">西兰花</option><option value="greens">炒青菜</option><option value="tomatoegg">番茄炒蛋</option><option value="noodles">面条（熟）</option><option value="dumpling">猪肉水饺</option><option value="bao">菜包</option><option value="milk">纯牛奶</option><option value="yogurt">无糖酸奶</option><option value="fruit">常见水果</option><option value="potato">土豆（熟）</option>
+</select></div>
+<div class="field"><label>可食重量（克）</label><input id="foodGrams" type="number" min="1" max="1500" value="150"></div>
+<div class="field"><label>烹调油 / 酱汁</label><select id="foodOil"><option value="0">清蒸/水煮/少油</option><option value="45">普通炒制（估计+45 kcal）</option><option value="90">油较多/浓酱（估计+90 kcal）</option></select></div>
+<div class="field"><label>用餐时间</label><select id="foodMeal"><option>早餐</option><option selected>午餐</option><option>晚餐</option><option>加餐</option></select></div>
+</div>
+<button class="primary" id="estimateFood">估算热量</button>
+<div id="foodEstimate"></div>
+<button class="soft" id="addFoodLog" style="display:none">加入今日饮食记录</button><div class="field" style="margin-top:12px"><label for="foodHistoryDate">查看日期</label><input id="foodHistoryDate" type="date"></div><div id="foodLogToday"></div>
+</div>
+<div class="card"><h3>估算准确性提示</h3><p class="muted">照片很难准确判断隐藏油脂、酱汁、食物厚度和实际重量。建议使用餐盘尺寸、包装营养标签或厨房秤校正；同一份食物的热量可能有明显差异。此功能不是营养诊断。</p></div>
+</section>
+<section id="smartMenu"><nav class="subnav" aria-label="本页导航"><button data-tab="smartMenu" class="active">每日食谱</button><button data-tab="food" class="">搭配指南</button><button data-tab="aiFood" class="">拍照记餐</button></nav>
+<div class="card"><h2>今日三餐</h2><p class="muted">每餐独立更换，也可以直接从菜单挑选。选择自动保存在本机。以下为搭配示例，按饥饿感、活动量和具体情况增减份量。</p>
+<div class="field"><label for="menuScene">就餐场景</label><select id="menuScene"><option value="canteen">公司/学校食堂</option><option value="home">在家做饭</option><option value="takeout">外卖/便利店</option></select></div>
+<button class="primary" id="generateMenu">三餐全部换一换</button><div id="smartMenuResult"></div>
+<p class="muted">过敏或需要特殊饮食时，请自行核对配料及交叉接触风险；食谱并非医疗营养处方。</p></div>
+<div class="card"><h2>加餐小助手</h2><p>饿了就可以加餐，无需等待某个固定时刻，也无需因此减少下一顿饭。两餐间隔较长、有运动安排或正餐未吃够时，可选择合适搭配。</p>
+<div class="field"><label for="snackReason">现在的情况</label><select id="snackReason"><option value="hungry">两餐之间有些饿</option><option value="long">距离下一餐还有较长时间</option><option value="before">运动前有饥饿感</option><option value="after">运动后饿了，正餐还没到</option><option value="not">暂时不饿，仅看看选项</option></select></div>
+<p id="snackAdvice" class="green"></p><div id="snackCard"></div><button class="soft" id="snackToggle">加入今日安排</button><p id="snackState" class="state" role="status"></p>
+<p class="muted">加餐安排可以反复调整；实际食物可在「拍照记餐」里选择加餐类别记录。安排本身不会计入摄入记录。</p>
+</div></section>
+<section id="videoCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="videoCoach" class="active">跟练视频</button><button data-tab="training" class="">徒手周计划</button></nav>
+<div class="card"><h2>居家跟练视频</h2><p class="muted">提供帕梅拉与韩小四AprilHan等创作者原平台视频入口。根据当天状态选择，可暂停、缩短时长或使用本地徒手动作替代。低冲击也可能较累。</p>
+<div class="grid"><div class="field"><label for="videoAuthor">教练</label><select id="videoAuthor"><option value="all">全部</option><option value="pam">帕梅拉 Pamela Reif</option><option value="han">韩小四 AprilHan</option><option value="official">公益健身</option></select></div><div class="field"><label for="videoType">训练类型</label><select id="videoType"><option value="all">全部</option><option value="strength">全身力量/控制</option><option value="cardio">站立活动/有氧</option><option value="mobility">拉伸/恢复</option></select></div></div>
+<div class="field"><label for="videoTime">可用时间</label><select id="videoTime"><option value="all">不限</option><option value="15">15分钟以内</option><option value="30">30分钟以内</option></select></div><div id="todayVideoSelection" class="green" style="margin-top:12px"></div>
+<div id="videoList" class="video-list"></div>
+<div class="notice">视频标题中若含局部瘦身、短期见效等说法，不代表森日认同。先热身，保持能正常说话的强度；不适时休息，胸痛、晕厥感或异常气促时停止并求助。经期和慢性病等情况按个人状态及专业建议调整。视频需联网，可能受到平台登录、广告或地区限制。</div></div>
+</section>
+<section id="aiCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="setup" class="">个人档案</button><button data-tab="cycle" class="">周期记录</button><button data-tab="aiCoach" class="active">健康问答</button></nav>
+<div class="card"><h2>本地常见问题</h2><p>从预设主题查看建议。</p><select id="coachQuestion"><option>食堂怎么吃</option><option>怎么开始运动</option><option>经期如何调整</option></select>
+
+
+
+<button class="primary" id="askCoach">查看建议</button><div id="coachReply" class="resultbox" style="display:none"></div>
+</div></section>
+</main><footer>森日 2.2.1 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
+<script>
+(function(){
+ var status=document.getElementById('bootStatus');
+ function fail(msg){if(status){status.textContent=msg;status.style.color='#8c532c'}}
+ window.addEventListener('error',function(e){if(e.error||e.message)fail('网页已加载，但脚本启动失败。请更新浏览器，或打开网页底部的连接诊断 检查。原档案未主动清除。')});
+ window.addEventListener('unhandledrejection',function(){fail('网页已加载，但初始化未完成。请刷新；若仍失败，打开网页底部的连接诊断。')});
+ if(typeof Promise==='undefined')fail('当前浏览器版本过旧，请使用更新的浏览器。');
+ if(!Object.hasOwn)Object.hasOwn=function(o,k){return Object.prototype.hasOwnProperty.call(o,k)};
+ if(!Object.fromEntries)Object.fromEntries=function(entries){var result={};entries.forEach(function(pair){Object.defineProperty(result,pair[0],{value:pair[1],writable:true,enumerable:true,configurable:true})});return result};
+ if(!Object.entries)Object.entries=function(obj){return Object.keys(obj).map(function(k){return [k,obj[k]]})};
+ if(!Object.values)Object.values=function(obj){return Object.keys(obj).map(function(k){return obj[k]})};
+ if(!Array.prototype.includes)Array.prototype.includes=function(v){return this.indexOf(v)!==-1};
+ setTimeout(function(){if(status&&status.textContent==='正在读取本地档案…')fail('网页已到达，但本地档案读取超时。请刷新，不要清除网站数据。')},8000);
+})();
+</script>
+<script>// Single private, origin-scoped IndexedDB backup of the current archive.
+const DB_NAME='senri-health-local',STORE='archive',KEY='current';
+const DB_KEYS=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','backupAt','savedAt'];
+function openArchive(){
+ return new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(Error('unavailable'));return}
+  const q=indexedDB.open(DB_NAME,1);
+  q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE)};
+  q.onerror=()=>reject(q.error);q.onblocked=()=>reject(Error('blocked'));q.onsuccess=()=>resolve(q.result);
+ });
+}
+function dbGet(db){return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readonly'),q=tx.objectStore(STORE).get(KEY);tx.oncomplete=()=>res(q.result);tx.onabort=tx.onerror=()=>rej(tx.error)})}
+function dbPut(db,data){return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(data,KEY);tx.oncomplete=()=>res();tx.onabort=tx.onerror=()=>rej(tx.error)})}
+async function boot(){
+ let data={},mirrorOK=true,db=null;
+ try{for(const k of DB_KEYS){const v=localStorage.getItem('senri_'+k);if(v!==null)try{data[k]=JSON.parse(v)}catch(e){}}localStorage.setItem('senri_storage_probe','1');localStorage.removeItem('senri_storage_probe')}catch(e){mirrorOK=false}
+ try{
+  db=await Promise.race([openArchive(),new Promise((_,rej)=>setTimeout(()=>rej(Error('timeout')),2200))]);
+  const found=await Promise.race([dbGet(db),new Promise((_,rej)=>setTimeout(()=>rej(Error('timeout')),2200))]);
+  if(found&&typeof found==='object'&&(!Object.keys(data).length||Date.parse(found.savedAt||0)>=Date.parse(data.savedAt||0)))data=Object.fromEntries(DB_KEYS.filter(k=>Object.hasOwn(found,k)).map(k=>[k,found[k]]));
+ }catch(e){db=null}
+ return {data,mirrorOK,db};
+}
+
+function startApp(initialMemory,mirrorOK,db){
+
+const $=id=>document.getElementById(id);
+const storeKeys=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','backupAt','savedAt'];
+const memory=initialMemory;let browserSave=mirrorOK,fileHandle=null,rememberedHandle=null,writeChain=Promise.resolve(),fileError='';
+let dbState=db?'ready':'unavailable',dbWrite=Promise.resolve();
+const read=(k,d=null)=>(memory[k]==null?d:memory[k]);
+function persistMemory(){
+ try{for(const k of storeKeys){if(memory[k]===undefined)localStorage.removeItem('senri_'+k);else localStorage.setItem('senri_'+k,JSON.stringify(memory[k]))}browserSave=true}catch(e){browserSave=false}
+ if(db){dbState='saving';const copy=JSON.parse(JSON.stringify(memory));dbWrite=dbWrite.catch(()=>{}).then(()=>dbPut(db,copy)).then(()=>{dbState='ready';updateSaveStatus()}).catch(()=>{dbState='error';updateSaveStatus()})}
+}
+function put(k,v){memory[k]=v;memory.savedAt=new Date().toISOString();persistMemory();updateSaveStatus();queueFileWrite()}
+let profile=read('profile'),logs=read('logs',[]),cycle=read('cycle');
+const meals={
+canteen:[
+['早餐','无糖豆浆 250ml＋水煮蛋 1个＋菜包 1个＋小份水果','约 350–450 kcal','没有菜包：换小馒头/玉米；豆浆选无糖。'],
+['午餐','米饭适量＋清蒸鱼/鸡腿去皮＋两份青菜或菌菇','约 500–700 kcal','没有蒸鱼：换卤牛肉、鸡肉或豆腐；少选油炸和浓汁。'],
+['晚餐','米饭小份＋番茄炒蛋/香干肉丝＋两份蔬菜','约 450–600 kcal','若只有盖饭：少饭少汁，加一份蔬菜或鸡蛋。'],
+['加餐（按需）','原味酸奶/纯牛奶＋水果','约 150–220 kcal','饥饿时再加，不必为了凑餐而吃。']],
+home:[
+['早餐','燕麦牛奶＋鸡蛋＋苹果/橙子','约 350–450 kcal','也可用全麦馒头和无糖豆浆替换。'],
+['午餐','杂粮饭＋清蒸鱼/鸡肉＋西兰花＋菌菇豆腐','约 500–700 kcal','少油烹调，蛋白质食物轮换。'],
+['晚餐','番茄豆腐牛肉汤＋适量米饭＋凉拌黄瓜','约 450–600 kcal','牛肉可换虾仁、鸡蛋或豆制品。'],
+['加餐（按需）','无糖酸奶或牛奶＋水果','约 150–220 kcal','按饥饿和活动量安排。']],
+takeout:[
+['早餐','茶叶蛋＋无糖豆浆＋玉米/全麦三明治','约 300–450 kcal','少选甜饮料、油炸点心。'],
+['午餐','有肉/鱼/豆腐和蔬菜的简餐＋适量米饭','约 500–750 kcal','备注少油少酱，酱汁分开；不要长期只吃沙拉。'],
+['晚餐','清汤麻辣烫：瘦肉/豆腐/蛋＋多种蔬菜＋适量粉或土豆','约 450–650 kcal','少选丸子、午餐肉和油碟；汤不必喝完。'],
+['加餐（按需）','纯牛奶/无糖酸奶/水果','约 150–220 kcal','饮水优先选白水或无糖茶。']]
+};
+const exercises={
+strength:[
+['椅子深蹲','8–10次 × 2组','臀部向后找椅子，膝盖朝脚尖方向；坐下轻触后站起。'],
+['墙壁俯卧撑','8–12次 × 2组','身体保持一条线，胸部靠近墙面再推回。'],
+['臀桥','10–12次 × 2组','仰卧屈膝，收紧臀部抬髋，不要过度挺腰。'],
+['鸟狗式','每侧6–8次 × 2组','四点跪姿，对侧手脚伸展，骨盆保持稳定。'],
+['提踵','12–15次 × 2组','扶稳椅背，缓慢踮脚和落下。']],
+posture:[
+['下巴轻收','8次，每次保持3秒','头部向上延展，轻轻后移下巴，不低头含胸。'],
+['胸椎伸展','6–8次','坐姿双手抱头，轻柔打开上背，不强压颈部。'],
+['墙天使（简化）','6–8次','背靠墙，手臂在舒适范围上下滑动，不强求贴墙。'],
+['髋屈肌动态拉伸','每侧20秒','半跪或站姿小幅前移髋部，避免腰部过度前挺。'],
+['猫牛式','8次','四点跪姿缓慢活动脊柱，配合呼吸。']],
+recovery:[
+['轻松步行','10–20分钟','能自然交谈的轻松速度。'],
+['腹式呼吸','2分钟','鼻吸口呼，放松肩颈，不憋气。'],
+['全身轻柔活动','5分钟','肩绕环、踝泵、髋部活动，动作无痛即可。']]
+};
+function switchTab(id){const primary={smartMenu:'smartMenu',food:'smartMenu',aiFood:'smartMenu',videoCoach:'videoCoach',training:'videoCoach',record:'record',cycle:'record',setup:'setup',aiCoach:'setup',today:'today'};document.querySelectorAll('.bottom-nav button').forEach(b=>{const active=b.dataset.tab===primary[id];b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id))}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{switchTab(b.dataset.tab);window.scrollTo(0,0)});
+function showMeals(mode='canteen'){$('mealPlan').innerHTML=meals[mode].map(m=>`<div class="item"><div class="row"><h3>${m[0]}</h3><span class="kcal">${m[2]}</span></div><p>${m[1]}</p><p class="muted">灵活替换：${m[3]}</p></div>`).join('')}
+document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-food]').forEach(x=>x.classList.toggle('active',x===b));showMeals(b.dataset.food)});
+function showExercises(mode='strength'){$('exerciseList').innerHTML=exercises[mode].map(e=>`<div class="exercise"><div class="row"><h3>${e[0]}</h3><span class="dose">${e[1]}</span></div><p>${e[2]}</p></div>`).join('')}
+document.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-work]').forEach(x=>x.classList.toggle('active',x===b));showExercises(b.dataset.work)});
+function weekly(){let novice=$('fitness').value==='beginner';let a=novice?[
+['周一','全身力量 A · 15–20分钟'],['周二','轻松步行 15–25分钟'],['周三','体态活动度 · 8–12分钟'],['周四','全身力量 B · 15–20分钟'],['周五','休息或轻松散步'],['周六','步行 20–30分钟＋拉伸'],['周日','休息与恢复']
+]:[['周一','全身力量 A · 20–30分钟'],['周二','快走 25–35分钟'],['周三','全身力量 B · 20–30分钟'],['周四','轻松活动/拉伸'],['周五','全身力量 A · 20–30分钟'],['周六','步行/骑行 30分钟'],['周日','休息']];
+$('weeklyPlan').innerHTML=a.map(x=>`<div class="day"><strong>${x[0]}</strong>${x[1]}</div>`).join('')+'<p class="muted">力量训练组间休息约60–90秒。逐渐增加动作次数、组数或难度，一次只增加一个变量。</p>'}
+function makePlan(){
+let age=+$('age').value,h=+$('height').value,w=+$('weight').value,g=+$('goal').value,a=+$('activity').value;
+if(age<18||age>75||h<120||h>220||w<30||w>250||!Number.isFinite(w)){ $('planResult').innerHTML='<div class="notice">请检查年龄、身高和体重输入。</div>';return}
+let bmi=w/(h/100)**2,bmr=10*w+6.25*h-5*age-161,tdee=Math.round(bmr*a);
+if(bmi<18.5|| (g>0&&g/(h/100)**2<18.5)){$('planResult').innerHTML=`<div class="notice">当前 BMI 约 ${bmi.toFixed(1)}，或目标体重低于 BMI 18.5 对应范围。不建议继续设定减重热量目标。可将重点放在力量、体能和维持健康体重，并咨询专业人员。</div>`;return}
+let kcal=Math.round(tdee/50)*50;
+let protein=Math.round(w*1.3);
+profile={age,h,w,g,bmi:bmi.toFixed(1),bmr:Math.round(bmr),tdee,kcal,protein,activity:a,foodScene:$('foodScene').value,fitness:$('fitness').value,focus:$('focus').value};
+put('profile',profile);put('profileDraft',profileForm());if(!dailyChoices[dayKey()]&&menus[profile.foodScene]){daily.scene=profile.foodScene;genSmartMenu();updateOverview()}
+$('planResult').innerHTML=`<div class="green"><b>你的起步参考已生成</b><div class="metrics" style="margin-top:9px"><div class="metric"><b>${profile.bmi}</b><span>BMI</span></div><div class="metric"><b>${profile.bmr}</b><span>基础代谢估算 kcal</span></div><div class="metric"><b>${profile.tdee}</b><span>维持热量估算 kcal</span></div><div class="metric"><b>${profile.kcal}</b><span>维持热量粗估 kcal/天</span></div></div><p>蛋白质参考约 ${protein}g/天（按当前体重约1.3g/kg估算）。如有肾脏疾病等情况需由专业人员调整。以体重周平均、腰围、力量表现和精力状态综合评估，2–4周后再调整。</p></div>`;
+updateToday();weekly();showMeals(profile.foodScene==='home'?'home':profile.foodScene==='takeout'?'takeout':'canteen');$('profileStatus').textContent=browserSave?'个人档案已保存。':'档案已更新，但浏览器拒绝本机保存，请导出备份或连接档案文件。';
+}
+$('makePlan').onclick=makePlan;$('fitness').onchange=weekly;
+function updateToday(){if(!profile)return;$('dailyMetrics').innerHTML=`<div class="metric"><b>${Math.round(profile.tdee/50)*50}</b><span>维持热量粗估 kcal/天</span></div><div class="metric"><b>${profile.protein}g</b><span>蛋白质参考</span></div><div class="metric"><b>20–30分</b><span>日常活动起步</span></div><div class="metric"><b>2–3天</b><span>每周力量训练</span></div>`;$('todayMsg').textContent=`BMI ${profile.bmi}。今天优先完成一份均衡正餐、一次适合自己的活动和充足恢复；不需要追求每天体重下降。`}
+function saveCycle(){let start=$('periodStart').value,len=+$('cycleLen').value,dur=+$('periodLen').value;if(!validDate(start)||start>dayKey()||len<21||len>40||dur<2||dur>10){$('cycleResult').innerHTML='<div class="notice">请填写有效日期、周期长度（21–40天）和经期持续天数（2–10天）。</div>';return}
+cycle={start,len,dur};const h=read('cycleHistory',{});h[start]={start,len,dur};put('cycleHistory',h);cycle=Object.values(h).sort((a,b)=>b.start.localeCompare(a.start))[0];put('cycle',cycle);showCycle();renderCycleHistory()}
+function showCycle(){if(!cycle)return;$('periodStart').value=cycle.start;$('cycleLen').value=cycle.len;$('periodLen').value=cycle.dur;let d=new Date(cycle.start+'T12:00:00');let next=new Date(d);next.setDate(next.getDate()+cycle.len);let ov=new Date(next);ov.setDate(ov.getDate()-14);let fmt=x=>x.toLocaleDateString('zh-CN',{year:'numeric',month:'long',day:'numeric'});$('cycleResult').innerHTML=`<div class="pink"><b>日历估算（不是实测排卵）</b><p>下次月经可能开始：${fmt(next)}</p><p>排卵日期粗略估计：${fmt(ov)}</p><p>黄体期通常约为排卵后至下次月经前，个体存在差异。</p></div>`;let day=Math.round((Date.parse(new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10))-Date.parse(cycle.start))/86400000);$('phaseBadge').textContent=day>=0&&day<cycle.len?`周期第 ${day+1} 天`:'周期待更新';if(day>=cycle.len)$('cycleResult').insertAdjacentHTML('beforeend','<p class="muted">估算日期已过，请按实际月经日期更新；不要自动推定新的周期。</p>')}
+$('saveCycle').onclick=saveCycle;
+function saveLog(){
+ const date=$('logDate').value||dayKey();if(!validDate(date)||date>dayKey()){$('recordStatus').textContent='请选择有效的过去或今日日期。';return}
+ const row={...(logs.find(x=>x.date===date)||{}),date};
+ const spec=[['weight','logWeight',20,350],['waist','logWaist',30,300],['hip','logHip',30,300],['steps','logSteps',0,200000],['minutes','logMinutes',0,1440]];
+ let changed=false;
+ for(const [key,id,min,max] of spec){const raw=$ (id).value;if(raw==='')continue;const val=Number(raw);if(!Number.isFinite(val)||val<min||val>max){$('recordStatus').textContent='请核对输入数值。';return}row[key]=val;changed=true}
+ if(!changed){$('recordStatus').textContent='至少填写一项记录。';return}
+ logs=logs.filter(x=>x.date!==date);logs.push(row);logs.sort((a,b)=>a.date.localeCompare(b.date));put('logs',logs);renderHistory();renderTrend();$('recordStatus').textContent='已保存 '+date+' 的记录；未填写的旧项目仍保留。'+(browserSave?'':' 请确认文件同步成功或导出备份。');
+}
+$('saveLog').onclick=saveLog;
+function renderHistory(){$('history').innerHTML='<h3 style="margin-top:15px">全部记录（'+logs.length+' 天，最近20条如下）</h3>'+logs.slice(-20).reverse().map(x=>`<div class="day"><b>${x.date}</b><p>${x.weight!=null?x.weight+' kg':''} ${x.waist!=null?'· 腰 '+x.waist+' cm':''} ${x.hip!=null?'· 臀 '+x.hip+' cm':''} ${x.steps!=null?'· '+x.steps+' 步':''} ${x.minutes!=null?'· 运动 '+x.minutes+' 分钟':''}</p></div>`).join('')}
+$('logDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);showMeals();showExercises();weekly();renderHistory();if(profile){fillProfile(profile);updateToday();weekly();}if(cycle)showCycle();
+
+// --- Photo-assisted meal estimate (offline reference database; not visual AI) ---
+const foodDB={rice:['米饭（熟）',1.16],brownrice:['杂粮饭（熟）',1.12],chicken:['鸡胸肉（熟）',1.65],fish:['清蒸鱼肉',1.25],pork:['瘦猪肉（熟）',1.7],egg:['鸡蛋',1.43],tofu:['北豆腐',0.95],broccoli:['西兰花',0.35],greens:['炒青菜（不含额外油）',0.35],tomatoegg:['番茄炒蛋（基础估算）',1.05],noodles:['面条（熟）',1.38],dumpling:['猪肉水饺',2.1],bao:['菜包',2.0],milk:['纯牛奶',0.62],yogurt:['无糖酸奶',0.65],fruit:['常见水果',0.55],potato:['土豆（熟）',0.87]};
+let currentEstimate=null,foodEntries=read('foodEntries',[]);
+
+$('estimateFood').onclick=()=>{let key=$('foodItem').value,g=+$('foodGrams').value,oil=+$('foodOil').value;if(!g||g<1||g>1500){currentEstimate=null;$('addFoodLog').style.display='none';$('foodEstimate').innerHTML='<div class="notice">请输入1–1500克之间的可食重量。</div>';return}let f=foodDB[key],kcal=Math.round(f[1]*g+oil);currentEstimate={name:f[0],grams:g,kcal,meal:$('foodMeal').value,date:new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)};$('foodEstimate').innerHTML=`<div class="resultbox"><div class="muted">${currentEstimate.meal} · ${f[0]} · ${g}g</div><b class="big">${kcal} kcal</b><div class="muted">估算组成：食物约 ${Math.round(f[1]*g)} kcal；烹调附加估算 ${oil} kcal。请按实际份量修正。</div></div>`;$('addFoodLog').style.display='inline-block'};
+$('addFoodLog').onclick=()=>{if(!currentEstimate)return;foodEntries.push(currentEstimate);put('foodEntries',foodEntries);$('foodEstimate').insertAdjacentHTML('beforeend','<p class="muted">已加入本机今日饮食记录。</p>');currentEstimate=null;$('addFoodLog').style.display='none';$('foodHistoryDate').value=dayKey();renderFoodEntries();renderTrend()};
+function renderFoodEntries(){let today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10),date=$('foodHistoryDate').value||today,arr=foodEntries.filter(x=>x.date===date);$('foodLogToday').innerHTML=arr.length?'<h3 style="margin-top:14px">今日已记录约 '+arr.reduce((n,x)=>n+Number(x.kcal),0)+' kcal</h3>'+arr.map(x=>`<div class="foodline"><span>${x.meal} · ${x.name}（${x.grams}g）</span><b>${x.kcal} kcal</b></div>`).join(''):'<p class="muted">所选日期没有饮食记录。</p>'}
+$('foodHistoryDate').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);$('foodHistoryDate').onchange=renderFoodEntries;renderFoodEntries();
+const dayKey=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const mealNames=['早餐','午餐','晚餐'];
+const menus={
+canteen:[
+['玉米＋鸡蛋＋无糖豆浆＋水果','燕麦粥＋鸡蛋＋纯牛奶','菜包＋鸡蛋＋无糖豆浆＋水果','全麦馒头＋茶叶蛋＋牛奶','小米粥＋包子＋原味酸奶','汤面＋鸡蛋＋青菜'],
+['米饭＋清蒸鱼＋西兰花＋香菇','杂粮饭＋去皮鸡腿＋凉拌黄瓜＋青菜','米饭＋卤牛肉＋番茄＋菠菜','米饭＋家常豆腐＋蒸蛋＋两份蔬菜','面条＋鸡丝＋油菜＋菌菇','米饭＋虾仁炒蛋＋青菜'],
+['米饭＋番茄炒蛋＋清炒时蔬','杂粮饭＋香菇鸡肉＋青菜','米饭＋冬瓜豆腐＋瘦肉＋时蔬','红薯＋蒸蛋＋炒西兰花','米饭＋清蒸鱼＋凉拌黄瓜','杂粮饭＋香干肉丝＋青菜']],
+home:[
+['燕麦牛奶粥＋鸡蛋＋水果','玉米＋鸡蛋＋豆浆','全麦吐司＋鸡蛋＋番茄＋牛奶','红薯＋原味酸奶＋鸡蛋＋水果','杂粮粥＋豆腐蒸蛋＋蔬菜','全麦鸡蛋三明治＋牛奶'],
+['杂粮饭＋清蒸鲈鱼＋蒜蓉西兰花','米饭＋香菇鸡肉＋炒油麦菜','番茄牛腩＋米饭＋凉拌黄瓜','豆腐虾仁＋杂粮饭＋青菜','瘦肉蔬菜荞麦面＋鸡蛋','米饭＋番茄炒蛋＋香菇豆腐＋青菜'],
+['米饭＋番茄豆腐牛肉汤＋青菜','杂粮饭＋蒸鸡腿＋西兰花','红薯＋虾仁蒸蛋＋蔬菜','米饭＋清蒸鱼＋番茄＋菠菜','玉米＋豆腐菌菇汤＋鸡蛋＋青菜','米饭＋彩椒鸡丁＋清炒小白菜']],
+takeout:[
+['便利店茶叶蛋＋玉米＋无糖豆浆','全麦鸡蛋三明治＋牛奶＋水果','燕麦杯＋原味酸奶＋鸡蛋','饭团＋茶叶蛋＋纯牛奶','菜包＋豆浆＋鸡蛋','即食燕麦＋牛奶＋香蕉＋鸡蛋'],
+['鸡腿饭＋加一份时蔬（酱汁另放）','清蒸鱼简餐＋米饭＋两份蔬菜','牛肉饭＋西兰花＋番茄','豆腐鸡蛋简餐＋米饭＋蔬菜','青菜鸡肉汤面＋鸡蛋','清汤麻辣烫：豆腐、瘦肉、蔬菜和粉面'],
+['番茄牛肉盖饭＋青菜','烤鸡简餐＋米饭＋时蔬','清汤米线＋鸡蛋＋鸡肉＋青菜','便利店饭团＋鸡蛋＋豆腐沙拉','蒸鱼套餐＋米饭＋蔬菜','豆腐瘦肉汤＋主食＋蔬菜']]
+};
+const snacks=[
+['原味酸奶＋一份水果','日常或运动后'],['纯牛奶或无糖豆浆＋全麦面包','两餐间隔长时'],['香蕉＋原味酸奶','运动前后按耐受选择'],['水果＋一小把原味坚果','普通日常加餐'],['玉米＋水煮蛋','需要更顶饱时'],['全麦吐司＋鸡蛋','正餐未吃够或间隔长时'],['无糖豆浆＋小馒头','便利店或食堂易买'],['红薯＋牛奶','有活动安排后可选']
+];
+const videos=[
+{a:'pam',type:'strength',min:10,title:'全身基础 · 无跳跃',url:'https://www.bilibili.com/video/BV1Ky4y1p7ZF/',desc:'优先尝试；可暂停并减少重复次数。'},
+{a:'pam',type:'strength',min:12,title:'慢速全身普拉提',url:'https://www.bilibili.com/video/BV1UD4y1B7m8/',desc:'以核心控制为主，有腕部或腰部不适时调整。'},
+{a:'pam',type:'strength',min:15,title:'初级全身无器械',url:'https://www.bilibili.com/video/BV11T4y1c78p/',desc:'如果10分钟课程适应良好，再尝试。'},
+{a:'pam',type:'strength',min:15,title:'低冲击全身普拉提',url:'https://www.bilibili.com/video/BV1Wm4y1U72s/',desc:'地板动作，按能力缩短时长。'},
+{a:'han',type:'cardio',min:12,title:'站立全身活动 · 无跑跳',url:'https://www.bilibili.com/video/BV1PU4y1479Z/',desc:'适合短时间活动，按当天体感降低速度。'},
+{a:'han',type:'cardio',min:30,title:'站立有氧 · 无跑跳',url:'https://www.bilibili.com/video/BV1jF411e7KS/',desc:'时间较长，可先跟练5–10分钟；逐步增加。'},
+{a:'han',type:'mobility',min:null,title:'站立腿部拉伸与放松',url:'https://www.bilibili.com/video/BV1Lh411m7Th/',desc:'泡沫轴部分可跳过，控制在舒适范围。'},
+{a:'official',type:'mobility',min:null,title:'国家体育总局科学健身指导',url:'https://www.sport.gov.cn/n4/n24228533/n24228609/c24262078/content.html',desc:'公益训练、热身与放松资源。'}
+];
+const authorNames={pam:'帕梅拉',han:'韩小四',official:'公益资源'};
+let dailyChoices=read('dailyChoicesV2',{});
+if(!dailyChoices||typeof dailyChoices!=='object'||Array.isArray(dailyChoices))dailyChoices={};
+let defaultScene=menus[(profile&&profile.foodScene)]?profile.foodScene:'canteen';
+let daily=dailyChoices[dayKey()];
+if(!daily||!menus[daily.scene])daily={scene:defaultScene,meal:[0,1,2].map((_,i)=>(new Date().getDay()+i)%6),snack:0,reason:'hungry',added:false,video:null,done:false};
+daily.meal=[0,1,2].map(i=>Number.isInteger((daily.meal&&daily.meal[i]))&&daily.meal[i]>=0&&daily.meal[i]<6?daily.meal[i]:i);
+daily.snack=Number.isInteger(daily.snack)&&snacks[daily.snack]?daily.snack:0;
+daily.video=Number.isInteger(daily.video)&&videos[daily.video]?daily.video:null;
+function persistChoices(){dailyChoices[dayKey()]=daily;put('dailyChoicesV2',dailyChoices);renderTrend();renderReview()}
+function updateOverview(){
+ const m=menus[daily.scene].map((x,i)=>mealNames[i]+'：'+x[daily.meal[i]]).join('；');
+ const v=daily.video===null?'尚未选择跟练':authorNames[videos[daily.video].a]+' · '+videos[daily.video].title+(daily.done?'（已完成）':'（计划）');
+ $('todaySelection').textContent=m+(daily.added?'；加餐：'+snacks[daily.snack][0]:'')+'。'+v+'。';
+}
+function saveAndOverview(){persistChoices();updateOverview()}
+function foodOptions(list,index){return list.map((item,i)=>'<option value="'+i+'"'+(index===i?' selected':'')+'>'+item+'</option>').join('')}
+function genSmartMenu(){
+ $('menuScene').value=daily.scene;
+ $('smartMenuResult').innerHTML=menus[daily.scene].map((list,i)=>'<div class="option-card"><h3>'+mealNames[i]+'</h3><p>'+list[daily.meal[i]]+'</p><p class="tagline">'+(i===0?'主食＋蛋白质食物，可搭配果蔬':'搭配主食、蛋白质和多种蔬菜，按饱腹感调整')+'</p><div class="option-actions"><select aria-label="'+mealNames[i]+'备选食谱" id="mealChoice'+i+'">'+foodOptions(list,daily.meal[i])+'</select><button class="soft" id="swap'+i+'">换一换</button></div></div>').join('');
+ for(let i=0;i<3;i++){$('mealChoice'+i).onchange=e=>{daily.meal[i]=Number(e.target.value);genSmartMenu();saveAndOverview()};$('swap'+i).onclick=()=>{daily.meal[i]=(daily.meal[i]+1)%menus[daily.scene][i].length;genSmartMenu();saveAndOverview()}}
+}
+$('menuScene').onchange=e=>{daily.scene=e.target.value;daily.meal=[0,0,0];genSmartMenu();saveAndOverview()};
+$('generateMenu').onclick=()=>{daily.meal=daily.meal.map(i=>(i+1)%6);genSmartMenu();saveAndOverview()};
+const guidance={hungry:'可以现在吃一份喜欢的加餐。如果吃完仍饿，也可以增加适量食物。',long:'如果下一餐时间较晚，主食搭配奶、蛋或豆制品会更方便补充能量。',before:'若运动前饿，可选容易消化的主食或水果；留出自己舒服的消化时间。',after:'若近期没有正餐，可选主食或水果搭配奶、蛋或豆制品，补充水分。',not:'暂时不饿可以先保存喜欢的选项，有需要时再吃。'};
+if(!guidance[daily.reason])daily.reason='hungry';
+function renderSnack(){
+ $('snackReason').value=daily.reason;$('snackAdvice').textContent=guidance[daily.reason];
+ $('snackCard').innerHTML='<div class="option-card"><h3>'+snacks[daily.snack][0]+'</h3><p class="muted">'+snacks[daily.snack][1]+'</p><div class="option-actions"><select aria-label="加餐选择" id="snackPick">'+foodOptions(snacks.map(s=>s[0]),daily.snack)+'</select><button class="soft" id="snackSwap">换个加餐</button></div></div>';
+ $('snackPick').onchange=e=>{daily.snack=Number(e.target.value);renderSnack();saveAndOverview()};
+ $('snackSwap').onclick=()=>{daily.snack=(daily.snack+1)%snacks.length;renderSnack();saveAndOverview()};
+ $('snackToggle').textContent=daily.added?'从今日安排移除':'加入今日安排';
+ $('snackState').textContent=daily.added?'已加入：'+snacks[daily.snack][0]:'尚未加入今日安排';
+}
+$('snackReason').onchange=e=>{daily.reason=e.target.value;renderSnack();saveAndOverview()};$('snackToggle').onclick=()=>{daily.added=!daily.added;renderSnack();saveAndOverview()};
+function renderVideos(){
+ const author=$('videoAuthor').value||'all',type=$('videoType').value||'all',time=$('videoTime').value||'all';
+ const list=videos.map((v,i)=>({v,i})).filter(({v})=>(author==='all'||v.a===author)&&(type==='all'||v.type===type)&&(time==='all'||(v.min!==null&&v.min<=Number(time))));
+ $('videoList').innerHTML=list.map(({v,i})=>'<div class="exercise"><div class="row"><h3>'+authorNames[v.a]+' · '+v.title+'</h3><span class="pill">'+(v.min===null?'时长见原页':v.min+'分钟')+'</span></div><p>'+v.desc+'</p><div class="links"><a class="video-link" href="'+v.url+'" target="_blank" rel="noopener noreferrer">打开原视频 ↗</a><button class="soft '+(daily.video===i?'selected':'')+'" id="videoPick'+i+'">'+(daily.video===i?'已选为今天跟练':'设为今天跟练')+'</button></div></div>').join('')||'<p>当前条件没有匹配课程，可调整筛选。</p>';
+ for(const {i} of list)$('videoPick'+i).onclick=()=>{if(daily.video!==i){daily.video=i;daily.done=false}renderVideos();saveAndOverview()};
+ $('todayVideoSelection').innerHTML=daily.video===null?'今天还没有选择视频。': '<b>今日跟练：</b>'+authorNames[videos[daily.video].a]+' · '+videos[daily.video].title+'<div class="option-actions"><button class="soft" id="videoComplete">'+(daily.done?'取消完成标记':'标记已完成')+'</button><button class="soft" id="videoRemove">移除计划</button></div>';
+ if(daily.video!==null){$('videoComplete').onclick=()=>{daily.done=!daily.done;renderVideos();saveAndOverview()};$('videoRemove').onclick=()=>{daily.video=null;daily.done=false;renderVideos();saveAndOverview()}}
+}
+for(const id of ['videoAuthor','videoType','videoTime'])$(id).onchange=renderVideos;
+function openSection(id){switchTab(id);window.scrollTo(0,0)}
+$('openMenu').onclick=$('todayMenu').onclick=()=>openSection('smartMenu');
+$('openVideos').onclick=$('todayVideo').onclick=()=>openSection('videoCoach');
+genSmartMenu();renderSnack();renderVideos();updateOverview();
+
+function localCoach(q){let s='先保证规律进餐和适量活动，不用通过挨饿或补偿性运动处理一餐吃多。';if(/食堂|午餐|晚餐|吃/.test(q))s='食堂点餐可按“适量主食＋一掌心蛋白质食物＋两份蔬菜”组合。优先鱼、蛋、瘦肉、豆腐；菜品偏油时减少汤汁，按饥饿感调整主食。';if(/运动|训练|锻炼/.test(q))s='新手可先热身5分钟，再做椅子坐站、墙壁俯卧撑、臀桥和鸟狗式，每个动作1–2组，动作稳定且无痛为准。结束后轻松活动。';if(/经期|月经/.test(q))s='按当天疼痛、疲劳和精力调整。轻微不适可散步或做舒缓活动；明显疼痛、头晕或异常出血时停止训练并寻求医疗建议。';return s+' 如有疾病、怀孕/产后、饮食障碍史或月经长期紊乱，请咨询专业人员。'}
+$('askCoach').onclick=()=>{$('coachReply').style.display='block';$('coachReply').textContent=localCoach($('coachQuestion').value)};
+$('foodPhoto').onchange=e=>{const im=$('foodPreview'),file=e.target.files[0];if(im.src)URL.revokeObjectURL(im.src);im.style.display='none';if(file){im.src=URL.createObjectURL(file);im.style.display='block'}};
+function profileForm(){return Object.fromEntries(['age','height','weight','goal','activity','foodScene','fitness','focus'].map(k=>[k,$(k).value]))}
+function fillProfile(p){const m={age:'age',height:'h',weight:'w',goal:'g',activity:'activity',foodScene:'foodScene',fitness:'fitness',focus:'focus'};for(const [k,v] of Object.entries(m))if(p[v]!=null)$(k).value=p[v]|| (k==='goal'?'':p[v]);}
+function fillDraft(p){if(p)for(const k of Object.keys(profileForm()))if(p[k]!=null)$(k).value=p[k]}
+function updateSaveStatus(){
+ const tail=memory.savedAt?' · 最近更新 '+new Date(memory.savedAt).toLocaleString('zh-CN'):'';
+ const msg=(dbState==='saving'?'正在写入本地数据库…':dbState==='ready'?'本地数据库可用，记录保存在此设备。':browserSave?'浏览器本地保存可用（备用模式）。':'本机保存不可用，请立即导出备份。')+tail;
+ $('homeSaveStatus').textContent=msg+(fileHandle?' 已连接本地档案文件。':'');
+ $('backupStatus').textContent=msg;$('profileBadge').textContent=profile?'档案已加载':'尚未生成个人方案';
+}
+for(const id of Object.keys(profileForm()))$(id).addEventListener('input',()=>{put('profileDraft',profileForm());$('profileStatus').textContent=browserSave?'输入已自动保存，点击保存档案可更新方案。':'请输入后导出备份，或连接本地档案文件。'});
+fillDraft(read('profileDraft'));if(profile)$('profileStatus').textContent='已恢复此前保存的个人档案。';
+$('homeProfile').onclick=()=>openSection('setup');$('homeBackup').onclick=()=>{openSection('record');$('backupCard').scrollIntoView({block:'start'})};
+function validDate(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d}
+function bounded(x,min,max){return typeof x==='number'&&Number.isFinite(x)&&x>=min&&x<=max}
+function renderTrend(){
+ const metric=$('trendMetric').value||'weight',range=$('trendRange').value||'30',unit={weight:'kg',waist:'cm',hip:'cm',steps:'步',minutes:'分钟'}[metric]||'';
+ const start=new Date(dayKey()+'T00:00:00Z');if(range!=='all')start.setUTCDate(start.getUTCDate()-Number(range)+1);
+ const points=logs.filter(x=>x[metric]!=null&&Number.isFinite(Number(x[metric]))&&validDate(x.date)&&x.date<=dayKey()&&(range==='all'||x.date>=start.toISOString().slice(0,10))).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const first=points[0],last=points[points.length-1];$('trendSummary').textContent=!first?'此时间段还没有记录。':points.length===1?'已有1条记录：'+last[metric]+' '+unit+'（'+last.date+'），继续记录可查看变化。':'共 '+points.length+' 条 · '+first.date+' 至 '+last.date+' · 最近 '+last[metric]+' '+unit+' · 首末变化 '+(last[metric]-first[metric]>0?'+':'')+Number((last[metric]-first[metric]).toFixed(1))+' '+unit;
+ const canvas=$('trendChart'),c=(canvas.getContext?canvas.getContext('2d'):null);if(c){const W=720,H=280;c.clearRect(0,0,W,H);c.fillStyle='#f9faf7';c.fillRect(0,0,W,H);
+ if(first){const values=points.map(p=>Number(p[metric]));let lo=Math.min(...values),hi=Math.max(...values);if(hi===lo){lo-=1;hi+=1}let pad=(hi-lo)*.12;lo-=pad;hi+=pad;let time0=Date.parse(first.date),time1=Date.parse(last.date),dx=p=>time1===time0?W/2:58+(Date.parse(p.date)-time0)/(time1-time0)*(W-88),dy=p=>220-(p[metric]-lo)/(hi-lo)*180;c.font='19px sans-serif';c.strokeStyle='#dbe5da';c.fillStyle='#58685e';
+ for(let i=0;i<4;i++){let y=40+i*60;c.beginPath();c.moveTo(55,y);c.lineTo(690,y);c.stroke();c.fillText((hi-(hi-lo)*i/3).toFixed(metric==='steps'?0:1),4,y+5)}
+ c.strokeStyle='#52765f';c.lineWidth=3;c.beginPath();points.forEach((p,i)=>i?c.lineTo(dx(p),dy(p)):c.moveTo(dx(p),dy(p)));c.stroke();c.fillStyle='#52765f';for(const p of points){c.beginPath();c.arc(dx(p),dy(p),4,0,Math.PI*2);c.fill()}c.fillText(first.date.slice(5),56,258);c.textAlign='right';if(points.length>1)c.fillText(last.date.slice(5),690,258);c.textAlign='left';
+ }else{c.fillStyle='#748078';c.font='22px sans-serif';c.fillText('等待记录',300,145)}}
+ const past=Object.keys(dailyChoices).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10)));$('habitSummary').textContent='此期间记录饮食 '+new Set(foodEntries.filter(x=>x.date<=dayKey()&&(range==='all'||x.date>=start.toISOString().slice(0,10))).map(x=>x.date)).size+' 天 · 跟练完成 '+past.filter(d=>(dailyChoices[d]&&dailyChoices[d].done)).length+' 天（自行标记）';
+}
+$('trendMetric').onchange=$('trendRange').onchange=renderTrend;
+function snapshot(){return {format:'senri-local',version:2.2,savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),backupAt:read('backupAt')}}
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='senri-health-'+dayKey()+'.json';a.click();put('backupAt',dayKey());renderBackupReminder();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('fileStatus').textContent='已请求下载备份，请在下载目录确认文件。'};
+function cleanBackup(raw){
+ if(!raw||typeof raw!=='object'||!['profile','logs','cycle','foodEntries','dailyChoices','profileDraft'].some(k=>Object.hasOwn(raw,k)))throw Error('不是有效的森日档案。');
+ const p=raw.profile,scenes=['canteen','home','takeout','mixed'],focuses=['body','strength','waist','maintain'];let pr=null;
+ if(p&&bounded(p.age,18,75)&&bounded(p.h,120,220)&&bounded(p.w,30,250)){
+ const a=[1.2,1.375,1.55].includes(Number(p.activity))?Number(p.activity):1.2,bmi=p.w/(p.h/100)**2,bmr=Math.round(10*p.w+6.25*p.h-5*p.age-161),tdee=Math.round(bmr*a);
+ pr={age:p.age,h:p.h,w:p.w,g:bounded(p.g,0,350)&&p.g/(p.h/100)**2>=18.5?p.g:0,bmi:bmi.toFixed(1),bmr,tdee,kcal:Math.round(tdee/50)*50,protein:Math.round(p.w*1.3),activity:a,foodScene:scenes.includes(p.foodScene)?p.foodScene:'canteen',fitness:p.fitness==='some'?'some':'beginner',focus:focuses.includes(p.focus)?p.focus:'body'};
+ if(bmi<18.5)pr=null;
+ }
+ let draft=null;if(raw.profileDraft&&typeof raw.profileDraft==='object'){draft={};for(const k of Object.keys(profileForm())){const v=raw.profileDraft[k];if(typeof v==='string'&&v.length<=30&&!/[<>&]/.test(v))draft[k]=v}}
+ const byDate=new Map();for(const r of Array.isArray(raw.logs)?raw.logs:[]){if(!r||!validDate(r.date))continue;let a=byDate.get(r.date)||{date:r.date};for(const [k,min,max] of [['weight',20,350],['waist',30,300],['hip',30,300],['steps',0,200000],['minutes',0,1440]])if(bounded(r[k],min,max))a[k]=r[k];if(Object.keys(a).length>1)byDate.set(r.date,a)}
+ const f=raw.cycle;const cy=f&&validDate(f.start)&&bounded(f.len,21,40)&&bounded(f.dur,2,10)?{start:f.start,len:f.len,dur:f.dur}:null;
+ const entries=(Array.isArray(raw.foodEntries)?raw.foodEntries:[]).filter(x=>x&&validDate(x.date)&&typeof x.name==='string'&&x.name.length<100&&!/[<>&]/.test(x.name)&&bounded(x.kcal,0,30000)&&bounded(x.grams,1,1500)&&['早餐','午餐','晚餐','加餐'].includes(x.meal)).map(x=>({date:x.date,name:x.name,kcal:x.kcal,grams:x.grams,meal:x.meal}));
+ const choices={};for(const [d,x] of Object.entries(raw.dailyChoices||{})){if(!validDate(d)||!x||!Object.hasOwn(menus,x.scene))continue;choices[d]={scene:x.scene,meal:[0,1,2].map(i=>Number.isInteger((x.meal&&x.meal[i]))&&x.meal[i]>=0&&x.meal[i]<6?x.meal[i]:i),snack:Number.isInteger(x.snack)&&snacks[x.snack]?x.snack:0,reason:Object.hasOwn(guidance,x.reason)?x.reason:'hungry',added:x.added===true,video:Number.isInteger(x.video)&&videos[x.video]?x.video:null,done:x.done===true}};
+ const cycles={};for(const [d,c] of Object.entries(raw.cycleHistory||{})){if(validDate(d)&&c&&c.start===d&&bounded(c.len,21,40)&&bounded(c.dur,2,10))cycles[d]={start:d,len:c.len,dur:c.dur}}if(cy)cycles[cy.start]=cy;const checks={};for(const [d,arr] of Object.entries(raw.dailyChecks||{}))if(validDate(d)&&Array.isArray(arr))checks[d]=Array.from({length:5},(_,i)=>arr[i]===true);return {cycleHistory:cycles,dailyChecks:checks,backupAt:validDate(raw.backupAt)?raw.backupAt:null,profile:pr,profileDraft:draft,logs:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),cycle:cy,foodEntries:entries,dailyChoicesV2:choices,savedAt:typeof raw.savedAt==='string'&&Number.isFinite(Date.parse(raw.savedAt))?raw.savedAt:new Date().toISOString()};
+}
+function applyBackup(raw){
+ const clean=cleanBackup(raw);Object.assign(memory,clean);memory.savedAt=new Date().toISOString();profile=clean.profile;logs=clean.logs;cycle=clean.cycle;foodEntries=clean.foodEntries;dailyChoices=clean.dailyChoicesV2;
+ daily=dailyChoices[dayKey()]||{scene:menus[(profile&&profile.foodScene)]?profile.foodScene:'canteen',meal:[0,1,2],snack:0,reason:'hungry',added:false,video:null,done:false};
+ if(profile){fillProfile(profile);updateToday();$('profileStatus').textContent='已恢复个人档案。'}else{for(const k of ['age','height','weight','goal'])$(k).value='';$('profileStatus').textContent='此备份没有已提交档案。';$('dailyMetrics').textContent='尚未生成个人方案';$('todayMsg').textContent='可以在个人档案页补充。'}
+ $('planResult').innerHTML='';fillDraft(clean.profileDraft);if(cycle)showCycle();else{$('periodStart').value='';$('cycleResult').innerHTML='';$('phaseBadge').textContent='先建立习惯'}
+ weekly();showMeals((profile&&profile.foodScene)==='home'?'home':(profile&&profile.foodScene)==='takeout'?'takeout':'canteen');renderHistory();renderFoodEntries();genSmartMenu();renderSnack();renderVideos();updateOverview();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();renderReview();persistMemory();updateSaveStatus()
+}
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('文件过大');const raw=JSON.parse(await f.text());cleanBackup(raw);if(!confirm('导入会用备份内容替换当前档案和记录。建议先导出当前数据。确定导入？'))return;await disconnect(false);applyBackup(raw);$('fileStatus').textContent='档案已恢复，尚未连接自动保存文件。'}catch(err){$('fileStatus').textContent='导入失败：'+err.message}finally{e.target.value=''}};
+function queueFileWrite(){if(!fileHandle)return;const handle=fileHandle,body=JSON.stringify(snapshot(),null,2);writeChain=writeChain.catch(()=>{}).then(async()=>{if(fileHandle!==handle)return;const w=await handle.createWritable();await w.write(body);await w.close();fileError='';$('fileStatus').textContent='已自动写入 '+handle.name+' · '+new Date().toLocaleTimeString('zh-CN')}).catch(()=>{fileError='写入失败，请重新授权或导出备份。';$('fileStatus').textContent=fileError;rememberedHandle=handle;fileHandle=null;$('reconnectFile').hidden=false;updateSaveStatus()})}
+function handleDB(mode,value){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('不支持'));return}const q=indexedDB.open('senri-file-binding',1);q.onupgradeneeded=()=>q.result.createObjectStore('settings');q.onerror=()=>reject(q.error);q.onsuccess=()=>{const db=q.result,tx=db.transaction('settings',mode==='get'?'readonly':'readwrite'),st=tx.objectStore('settings'),r=mode==='get'?st.get('handle'):value?st.put(value,'handle'):st.delete('handle');tx.oncomplete=()=>{db.close();resolve(r.result)};tx.onerror=()=>{db.close();reject(tx.error)}}})}
+async function bindHandle(h,load){await writeChain;if(load){const f=await h.getFile();if(f.size>20*1024*1024)throw Error('档案过大');const raw=JSON.parse(await f.text());cleanBackup(raw);if(!confirm('打开档案文件将替换当前记录。确认以此文件为准？'))return;applyBackup(raw)}
+ fileHandle=h;rememberedHandle=h;try{await handleDB('set',h)}catch(e){}$('disconnectFile').hidden=false;$('reconnectFile').hidden=true;updateSaveStatus();queueFileWrite()}
+async function disconnect(show=true){await writeChain;fileHandle=rememberedHandle=null;try{await handleDB('set',null)}catch(e){}$('disconnectFile').hidden=true;$('reconnectFile').hidden=true;updateSaveStatus();if(show)$('fileStatus').textContent='已断开，原档案文件保留。'}
+$('createFile').onclick=async()=>{try{if(!window.showSaveFilePicker)throw Error('当前浏览器不支持文件自动保存，请使用导出备份。');const h=await window.showSaveFilePicker({suggestedName:'senri-health.json',types:[{description:'森日档案',accept:{'application/json':['.json']}}]});const f=await h.getFile();if(f.size>0&&!confirm('此 JSON 文件已有内容，将被当前档案覆盖。确定继续？'))return;await bindHandle(h,false)}catch(e){if(e.name!=='AbortError')$('fileStatus').textContent=e.message}};
+$('openFile').onclick=async()=>{try{if(!window.showOpenFilePicker)throw Error('当前浏览器不支持，请使用导入备份。');const [h]=await window.showOpenFilePicker({types:[{description:'森日档案',accept:{'application/json':['.json']}}]});if(await h.requestPermission({mode:'readwrite'})!=='granted')throw Error('未授予写入权限');await bindHandle(h,true)}catch(e){if(e.name!=='AbortError')$('fileStatus').textContent=e.message}};
+$('reconnectFile').onclick=async()=>{const h=rememberedHandle;if(!h)return;try{if(await h.requestPermission({mode:'readwrite'})!=='granted')throw Error('未授权');await bindHandle(h,true)}catch(e){$('fileStatus').textContent='恢复失败，可重新打开档案：'+e.message}};
+$('disconnectFile').onclick=()=>disconnect();
+async function initFile(){if(!window.showSaveFilePicker){$('fileStatus').textContent='此浏览器请使用手动导出、导入。';return}try{const h=await handleDB('get');if(!h)return;rememberedHandle=h;$('reconnectFile').hidden=false;$('disconnectFile').hidden=false;const permission=await h.queryPermission({mode:'readwrite'});if(permission==='granted'){
+ const raw=JSON.parse(await (await h.getFile()).text());const clean=cleanBackup(raw);if(!memory.savedAt||Date.parse(clean.savedAt)>=Date.parse(memory.savedAt)){applyBackup(raw);fileHandle=h;$('reconnectFile').hidden=true;$('fileStatus').textContent='已自动恢复并连接 '+h.name;updateSaveStatus()}else $('fileStatus').textContent='本机浏览器记录比文件更新，为避免覆盖，请导出备份或手动选择档案文件。';
+ }else $('fileStatus').textContent='检测到此前的档案文件，请点击恢复文件授权。'}catch(e){$('fileStatus').textContent='无法自动恢复文件，请手动打开已有档案或导入备份。'}}
+$('clear').onclick=async()=>{if(!confirm('确定清空当前浏览器保存的数据？原档案文件会保留。'))return;await disconnect(false);for(const k of storeKeys){delete memory[k];try{localStorage.removeItem('senri_'+k)}catch(e){}}memory.savedAt=new Date().toISOString();persistMemory();await dbWrite;if(dbState==='error'){alert('数据库清除失败，请在浏览器设置中清除此网站数据。');return}location.reload()};
+
+function renderReview(){const d=$('reviewDate').value||dayKey(),r=dailyChoices[d],checks=read('dailyChecks',{})[d]||[];const mealsText=r&&menus[r.scene]?menus[r.scene].map((m,i)=>mealNames[i]+'：'+m[r.meal[i]]).join('；'):'无已保存的食谱选择';const snackText=(r&&r.added)&&snacks[r.snack]?'；加餐安排：'+snacks[r.snack][0]:'';const videoText=(r&&r.video!=null)&&videos[r.video]?'；跟练：'+authorNames[videos[r.video].a]+' '+videos[r.video].title+(r.done?'（自行标记完成）':'（计划）'):'；无跟练记录';$('reviewResult').textContent=mealsText+snackText+videoText+'；小目标 '+checks.filter(Boolean).length+'/5。食谱是安排，不一定代表实际摄入。'}
+function renderCycleHistory(){
+ const rows=Object.values(read('cycleHistory',{}));if(cycle&&!rows.some(x=>x.start===cycle.start))rows.push(cycle);
+ $('cycleHistory').innerHTML='<h3 style="margin-top:15px">月经开始日期记录</h3>'+rows.sort((a,b)=>b.start.localeCompare(a.start)).slice(0,24).map(c=>'<div class="day">'+c.start+' · 周期参考 '+c.len+' 天</div>').join('');
+}
+function renderDailyChecks(){const items=[...document.querySelectorAll('#dailyChecks input')],v=read('dailyChecks',{})[dayKey()]||[];items.forEach((el,i)=>{el.checked=v[i]===true;el.onchange=()=>{const all=read('dailyChecks',{});all[dayKey()]=items.map(x=>x.checked);put('dailyChecks',all);renderDailyChecks()}});$('checkProgress').textContent=items.filter(x=>x.checked).length+'/'+items.length}
+function renderBackupReminder(){const d=read('backupAt');$('backupReminder').textContent=d?'最近请求导出：'+d+(Date.parse(dayKey())-Date.parse(d)>=7*86400000?'。建议再次备份。':'。请确认文件已保存。'):'尚无备份记录。建议现在导出一次。'}
+$('requestPersistent').onclick=async()=>{try{if(!(navigator.storage&&navigator.storage.persist))throw Error();const ok=await navigator.storage.persist();$('persistStatus').textContent=ok?'浏览器已允许持久存储。仍建议定期备份。':'浏览器未批准持久存储。请定期导出备份。'}catch(e){$('persistStatus').textContent='此浏览器不支持请求持久存储。请定期导出备份。'}};
+if(!window.showSaveFilePicker)$('fileTools').hidden=true;
+$('reviewDate').value=dayKey();$('reviewDate').onchange=renderReview;renderReview();
+$('logDate').onchange=()=>{const existing=logs.find(x=>x.date===$('logDate').value)||{};for(const [k,id] of [['weight','logWeight'],['waist','logWaist'],['hip','logHip'],['steps','logSteps'],['minutes','logMinutes']])$(id).value=(existing[k]==null?'':existing[k]);};
+updateSaveStatus();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();initFile();persistMemory();
+const openedDay=dayKey();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayKey()!==openedDay)location.reload()});
+if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorker&&location.hostname==='localhost'){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineStatus').textContent='离线缓存已准备；视频仍需联网。'}).catch(()=>{$('offlineStatus').textContent='离线缓存未成功，请联网使用。'});
+}else $('offlineStatus').textContent='当前打开方式不支持网页离线缓存。';
+
+
+
+}
+boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.2.1 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
+</script></body></html>
