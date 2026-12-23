@@ -4,6 +4,41 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f5ef"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icon-192.png"><title>森日｜女性体态与健康管理</title>
 <style>
+#workoutCoach .workout-form{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:#fcfdfb}
+#workoutCoach .workout-form>summary{font-weight:650;cursor:pointer}
+#workoutCoach .workout-summary{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+#workoutCoach .workout-meta{background:#f4f8f2;border-radius:10px;padding:6px 10px;font-size:14px}
+#workoutCoach .workout-progress{height:8px;background:#e8ede5;border-radius:6px;overflow:hidden;margin:8px 0}
+#workoutCoach .workout-progress>span{display:block;height:100%;background:var(--green);border-radius:6px}
+#workoutCoach .workout-weekbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:12px 0 6px}
+#workoutCoach .workout-weekbar select{max-width:100%}
+#workoutCoach details.plan-day{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:8px 0;background:#fff}
+#workoutCoach details.plan-day[open]{box-shadow:var(--shadow)}
+#workoutCoach details.plan-day>summary{cursor:pointer;line-height:1.55}
+#workoutCoach .plan-date{font-weight:650;color:var(--green)}
+#workoutCoach .plan-day-body{padding-top:8px;border-top:1px solid var(--line);margin-top:8px}
+#workoutCoach .plan-day-body p{margin:8px 0}
+#workoutCoach .plan-video{background:#f4f8f2;border-radius:10px;padding:9px 11px;margin:8px 0}
+#workoutCoach .plan-video small{display:block;color:var(--muted);margin-top:4px}
+#workoutCoach .workout-moves{list-style:none;padding:0;margin:8px 0}
+#workoutCoach .workout-moves li{padding:8px 0;border-bottom:1px solid #edf0ea}
+#workoutCoach .workout-moves li:last-child{border-bottom:0}
+#workoutCoach .workout-moves b{display:block}
+#workoutCoach .workout-moves .dose{font-weight:650;color:var(--green);font-size:14px}
+#workoutCoach .workout-moves small{display:block;color:var(--muted);line-height:1.5;margin-top:2px}
+#workoutCoach .workout-record{background:#faf9f4;border:1px solid #e6e5df;border-radius:10px;padding:8px 10px;margin-top:10px}
+#workoutCoach .workout-record .field{margin:0 0 6px}
+#workoutCoach .workout-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+#workoutCoach .workout-actions .field{flex:1 1 150px;margin:0}
+#workoutCoach .workout-actions input{max-width:150px}
+#workoutCoach details.plan-day.rest-day{border-style:dashed;background:#fcfcf9}
+#workoutCoach .workout-note{font-size:13px;color:var(--muted)}
+#workoutCoach .pill.plan-strength{background:var(--green2);color:var(--green)}
+#workoutCoach .pill.plan-cardio{background:#fdf1e3;color:#9a6327}
+#workoutCoach .pill.plan-mobility{background:#eef2fb;color:#4f6192}
+#workoutCoach .pill.plan-rest{background:#f0f1ee;color:#627067}
+</style>
+<style>
 :root{--bg:#f4f5ef;--paper:#fff;--ink:#26362f;--muted:#748078;--green:#52765f;--green2:#e8f0e8;--pink:#f5e9e8;--rose:#a75f67;--gold:#a8793c;--line:#e5e9e1;--shadow:0 8px 28px #233b2b0b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
 header{padding:24px 18px 20px;background:linear-gradient(135deg,#e6eee5,#f6eeeb)}header .eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}h1{font-size:26px;line-height:1.25;margin:7px 0}header p{margin:0;color:var(--muted);font-size:13px}
@@ -44,7 +79,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <nav class="nav bottom-nav" aria-label="主要导航">
 <button class="active" data-tab="today"><span aria-hidden="true">⌂</span>首页</button>
 <button data-tab="smartMenu"><span aria-hidden="true">♧</span>饮食</button>
-<button data-tab="videoCoach"><span aria-hidden="true">◎</span>运动</button>
+<button data-tab="workoutCoach"><span aria-hidden="true">◎</span>运动</button>
 <button data-tab="record"><span aria-hidden="true">▥</span>记录</button>
 <button data-tab="setup"><span aria-hidden="true">○</span>我的</button></nav>
 <section id="today" class="active">
@@ -158,15 +193,33 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 <div class="card"><h2>一餐如何搭配</h2><div class="plate"><div class="plateVeg">蔬菜</div><div class="plateProtein">蛋白质食物</div><div class="plateGrain">主食</div></div><p>一餐可从约半盘蔬菜、四分之一蛋白质食物和四分之一主食开始，按饥饿、活动量和习惯灵活调整，必要时加水果、奶类或其他食物。</p><div class="day"><b>食堂／外卖</b> · 优先搭配完整正餐，菜油多时可以将酱汁分开，不需要去掉主食。</div><div class="day"><b>在家做饭</b> · 轮换鱼、蛋、豆类、瘦肉及谷薯类，适量用油；饮料可以比较营养标签。</div><div class="day"><b>吃多或外出聚餐</b> · 下一餐仍按正常习惯进食，不跳餐、不安排补偿性运动。</div><button class="soft" id="energyMealGuide">查看可更换食谱</button><button class="soft" id="energyPlanLink">核对全天餐食计划</button></div>
 <div class="card"><h2>已记录的饮食</h2><div class="field"><label for="energyDate">日期</label><input id="energyDate" type="date"></div><p id="energyCount" class="muted"></p><button class="soft" id="energyCompleteBtn">确认这一天饮食已记录完整</button><button class="soft" id="energyLogLink">记录餐食／包装标签</button>
 <div id="energyNumbers" hidden><div class="energyTotal"><span>已记录能量（估算）</span><b id="energyTotal">—</b></div><div id="energyMealRows"></div><p id="energyFeedback" class="green" aria-live="polite"></p><p id="energyWeekly" class="muted"></p></div><p class="muted">该页面不显示剩余热量额度、不奖励低摄入。运动消耗不从食物记录中扣减；实际能量与估算有差异。</p></div>
-</section><section id="videoCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="videoCoach" class="active">跟练视频</button><button data-tab="training" class="">徒手周计划</button></nav>
+</section><section id="workoutCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="workoutCoach" class="active">运动指导</button><button data-tab="videoCoach" class="">跟练视频</button><button data-tab="training" class="">徒手周计划</button></nav>
+<div class="card"><h2>运动指导助手</h2><p class="muted">按减脂或塑形目标，把每周安排到具体哪天、练什么、跟哪位创作者的站立无器械视频。先选你的目标、周期与可用时间；这是一份可调整的日程，不是必须完成的任务。</p>
+<details class="workout-form" id="workoutFormDetails" open><summary>设置我的周期计划</summary>
+<div class="grid">
+<div class="field"><label for="wcGoal">目标</label><select id="wcGoal"><option value="reduce">减脂与体能</option><option value="shape">全身塑形</option></select></div>
+<div class="field"><label for="wcWeeks">计划周期</label><select id="wcWeeks"><option value="2">2周</option><option value="4">4周</option><option value="6">6周</option><option value="8">8周</option><option value="12">12周</option></select></div>
+<div class="field"><label for="wcDays">每周训练天数</label><select id="wcDays"><option value="2">2天</option><option value="3">3天</option><option value="4">4天</option><option value="5">5天</option><option value="6">6天</option></select></div>
+<div class="field"><label for="wcMinutes">每次可用时间</label><select id="wcMinutes"><option value="10">10分钟</option><option value="15">15分钟</option><option value="20">20分钟</option><option value="30">30分钟</option></select></div>
+<div class="field"><label for="wcLevel">基础</label><select id="wcLevel"><option value="beginner">新手／刚恢复运动</option><option value="some">有一些运动基础</option></select></div>
+<div class="field"><label for="wcAuthor">优先跟练博主</label><select id="wcAuthor"><option value="all">不限，按类型与时长匹配</option><option value="pam">帕梅拉 Pamela Reif</option><option value="han">韩小四 AprilHan</option><option value="zoe">周六野 Zoey</option><option value="mizi">MIZI</option></select></div>
+<div class="field"><label for="wcStart">开始日期</label><input id="wcStart" type="date"></div>
+</div>
+<p class="muted">可选今天起30天内开始。计划会把站立无器械动作排到具体日期，并优先匹配已核对的站立／低冲击视频；上肢日等没有合适站立视频时只给动作清单。塑形不能局部减脂，计划以全身力量和习惯为主。</p>
+<div class="option-actions"><button type="button" class="primary" id="wcGenerate">保存并生成计划</button><button type="button" class="soft" id="wcResetPlanBtn" hidden>清除计划配置</button></div>
+</details>
+<p id="workoutPlanStatus" class="muted" role="status"></p></div>
+<div id="workoutPlanView"></div>
+<div class="card"><h2>安全边界与执行说明</h2><p class="muted">这是一般健康成年人身体活动的参考安排，不是医疗或康复运动处方。出现胸痛、晕厥、明显头晕、异常气促或关节／肌肉疼痛时立即停止；孕期、产后恢复期、慢性病、旧伤未恢复、进食障碍史或月经长期紊乱者，先咨询医生或合格专业人员后再调整。</p><p class="muted">按当天精力与月经情况减量、改休息或暂停，不需要通过运动补偿饮食。每个计划日先热身3–5分钟并按体感调整；低冲击动作也可能提高心率，保持能说出完整句子的强度。视频需联网，平台可能有登录、广告或地区限制；视频失效或没有网络时，参考计划中的替代动作或徒手周计划。</p></div>
+</section><section id="videoCoach"><nav class="subnav" aria-label="本页导航"><button data-tab="workoutCoach" class="">运动指导</button><button data-tab="videoCoach" class="active">跟练视频</button><button data-tab="training" class="">徒手周计划</button></nav>
 <div class="card"><h2>我的渐进训练</h2><p class="muted">按能力选择阶段，而不是必须四周达标。今天疲劳时可以减少训练或休息；不建议通过运动补偿饮食。</p>
 <div class="grid"><div class="field"><label for="coachStage">训练阶段</label><select id="coachStage"><option value="1">1 · 熟悉动作</option><option value="2">2 · 舒适重复</option><option value="3">3 · 稳步巩固</option><option value="4">4 · 自主维持</option></select></div><div class="field"><label for="coachMinutes">可用时间</label><select id="coachMinutes"><option value="5">5分钟</option><option value="10">10分钟</option><option value="15">15分钟</option><option value="20">20分钟</option><option value="30">30分钟</option></select></div><div class="field"><label for="coachState">今天的状态</label><select id="coachState"><option value="ready">状态合适</option><option value="tired">疲劳／轻微不适</option><option value="rest">今天休息</option></select></div><div class="field"><label for="coachAuthor">偏好教练</label><select id="coachAuthor"><option value="all">不限</option><option value="pam">帕梅拉</option><option value="han">韩小四</option></select></div></div>
 <p id="coachNote" class="muted"></p><p id="todayCoachPlan" class="green" aria-live="polite"></p><p id="coachVideoSuggestion" class="muted"></p><button id="coachPickVideo" class="soft">设为今日跟练</button>
 <div class="field" style="margin-top:12px"><label for="coachActual">实际完成分钟数（休息填0）</label><input id="coachActual" type="number" min="0" max="180" inputmode="numeric" placeholder="实际时长"></div><div class="option-actions"><button class="soft" id="coachDone">记录今天的活动</button><button class="soft" id="coachUndo" hidden>撤销记录</button></div><p class="muted" id="coachStatus" role="status"></p>
 <details><summary>接下来七日训练安排</summary><div id="coachWeek"></div></details><details><summary id="coachHistory">近期活动记录</summary><div id="coachRecent"></div></details>
 <p class="muted">这是一般健康成年人的起步活动安排，不是医疗运动处方。参考 <a href="https://www.who.int/europe/news-room/fact-sheets/item/physical-activity" target="_blank" rel="noopener noreferrer">WHO 身体活动指南</a>。出现疼痛、胸痛、晕厥、异常气促等应停止；有疾病、孕产期或明显不适请先咨询专业人员。</p></div>
-<div class="card"><h2>居家跟练视频</h2><p class="muted">提供帕梅拉与韩小四AprilHan等创作者原平台视频入口。根据当天状态选择，可暂停、缩短时长或使用本地徒手动作替代。低冲击也可能较累。</p>
-<div class="grid"><div class="field"><label for="videoAuthor">教练</label><select id="videoAuthor"><option value="all">全部</option><option value="pam">帕梅拉 Pamela Reif</option><option value="han">韩小四 AprilHan</option><option value="official">公益健身</option></select></div><div class="field"><label for="videoType">训练类型</label><select id="videoType"><option value="all">全部</option><option value="strength">全身力量/控制</option><option value="cardio">站立活动/有氧</option><option value="mobility">拉伸/恢复</option></select></div></div>
+<div class="card"><h2>居家跟练视频</h2><p class="muted">提供帕梅拉、韩小四AprilHan、周六野Zoey、MIZI等创作者原平台视频入口。根据当天状态选择，可暂停、缩短时长或使用本地徒手动作替代。低冲击也可能较累；部分创作者也有地面或高冲击课程，请先确认标题与说明。</p>
+<div class="grid"><div class="field"><label for="videoAuthor">教练</label><select id="videoAuthor"><option value="all">全部</option><option value="pam">帕梅拉 Pamela Reif</option><option value="han">韩小四 AprilHan</option><option value="zoe">周六野 Zoey</option><option value="mizi">MIZI</option><option value="official">公益健身</option></select></div><div class="field"><label for="videoType">训练类型</label><select id="videoType"><option value="all">全部</option><option value="strength">全身力量/控制</option><option value="cardio">站立活动/有氧</option><option value="mobility">拉伸/恢复</option></select></div></div>
 <div class="field"><label for="videoTime">可用时间</label><select id="videoTime"><option value="all">不限</option><option value="15">15分钟以内</option><option value="30">30分钟以内</option></select></div><div id="todayVideoSelection" class="green" style="margin-top:12px"></div>
 <div id="videoList" class="video-list"></div>
 <div class="notice">视频标题中若含局部瘦身、短期见效等说法，不代表森日认同。先热身，保持能正常说话的强度；不适时休息，胸痛、晕厥感或异常气促时停止并求助。经期和慢性病等情况按个人状态及专业建议调整。视频需联网，可能受到平台登录、广告或地区限制。</div></div>
@@ -178,7 +231,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 
 <button class="primary" id="askCoach">查看建议</button><div id="coachReply" class="resultbox" style="display:none"></div>
 </div></section>
-</main><footer>森日 2.7.0 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
+</main><footer>森日 2.8.0 · 健康教育工具，不替代医疗诊断或个体化营养治疗 · <a href="./diagnose.html" style="color:#52765f">连接诊断</a></footer>
 <script>
 (function(){
  var status=document.getElementById('bootStatus');
@@ -196,7 +249,7 @@ body{padding-top:env(safe-area-inset-top);font-size:15px}header{padding:16px max
 </script>
 <script>// Single private, origin-scoped IndexedDB backup of the current archive.
 const DB_NAME='senri-health-local',STORE='archive',KEY='current';
-const DB_KEYS=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','backupAt','savedAt'];
+const DB_KEYS=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','workoutPlan','backupAt','savedAt'];
 function openArchive(){
  return new Promise((resolve,reject)=>{
   if(!window.indexedDB){reject(Error('unavailable'));return}
@@ -221,7 +274,7 @@ async function boot(){
 function startApp(initialMemory,mirrorOK,db){
 
 const $=id=>document.getElementById(id);
-const storeKeys=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','backupAt','savedAt'];
+const storeKeys=['profile','profileDraft','logs','cycle','foodEntries','dailyChoicesV2','cycleHistory','dailyChecks','mealPrefs','coachPrefs','trainingDays','energyPrefs','energyDays','foodPlans','workoutPlan','backupAt','savedAt'];
 const memory=initialMemory;let browserSave=mirrorOK,fileHandle=null,rememberedHandle=null,writeChain=Promise.resolve(),fileError='';
 let dbState=db?'ready':'unavailable',dbWrite=Promise.resolve();
 const read=(k,d=null)=>(memory[k]==null?d:memory[k]);
@@ -266,7 +319,7 @@ recovery:[
 ['腹式呼吸','2分钟','鼻吸口呼，放松肩颈，不憋气。'],
 ['全身轻柔活动','5分钟','肩绕环、踝泵、髋部活动，动作无痛即可。']]
 };
-function switchTab(id){const primary={smartMenu:'smartMenu',food:'smartMenu',aiFood:'smartMenu',energy:'smartMenu',videoCoach:'videoCoach',training:'videoCoach',record:'record',cycle:'record',setup:'setup',aiCoach:'setup',today:'today'};document.querySelectorAll('.bottom-nav button').forEach(b=>{const active=b.dataset.tab===primary[id];b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id))}
+function switchTab(id){const primary={smartMenu:'smartMenu',food:'smartMenu',aiFood:'smartMenu',energy:'smartMenu',workoutCoach:'workoutCoach',videoCoach:'workoutCoach',training:'workoutCoach',record:'record',cycle:'record',setup:'setup',aiCoach:'setup',today:'today'};document.querySelectorAll('.bottom-nav button').forEach(b=>{const active=b.dataset.tab===primary[id];b.classList.toggle('active',active);b.setAttribute('aria-current',active?'page':'false')});document.querySelectorAll('main section').forEach(s=>s.classList.toggle('active',s.id===id))}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{switchTab(b.dataset.tab);window.scrollTo(0,0)});
 function showMeals(mode='canteen'){$('mealPlan').innerHTML=meals[mode].map(m=>`<div class="item"><div class="row"><h3>${m[0]}</h3><span class="kcal">${m[2]}</span></div><p>${m[1]}</p><p class="muted">灵活替换：${m[3]}</p></div>`).join('')}
 document.querySelectorAll('[data-food]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-food]').forEach(x=>x.classList.toggle('active',x===b));showMeals(b.dataset.food)});
@@ -367,17 +420,22 @@ const videos=[
 {a:'pam',type:'strength',min:12,title:'慢速全身普拉提',url:'https://www.bilibili.com/video/BV1UD4y1B7m8/',desc:'以核心控制为主，有腕部或腰部不适时调整。'},
 {a:'pam',type:'strength',min:15,title:'初级全身无器械',url:'https://www.bilibili.com/video/BV11T4y1c78p/',desc:'如果10分钟课程适应良好，再尝试。'},
 {a:'pam',type:'strength',min:15,title:'低冲击全身普拉提',url:'https://www.bilibili.com/video/BV1Wm4y1U72s/',desc:'地板动作，按能力缩短时长。'},
-{a:'han',type:'cardio',min:12,title:'站立全身活动 · 无跑跳',url:'https://www.bilibili.com/video/BV1PU4y1479Z/',desc:'适合短时间活动，按当天体感降低速度。'},
-{a:'han',type:'cardio',min:30,title:'站立有氧 · 无跑跳',url:'https://www.bilibili.com/video/BV1jF411e7KS/',desc:'时间较长，可先跟练5–10分钟；逐步增加。'},
-{a:'han',type:'mobility',min:null,title:'站立腿部拉伸与放松',url:'https://www.bilibili.com/video/BV1Lh411m7Th/',desc:'泡沫轴部分可跳过，控制在舒适范围。'},
+{a:'han',type:'cardio',min:12,title:'站立全身活动 · 无跑跳',url:'https://www.bilibili.com/video/BV1PU4y1479Z/',desc:'适合短时间活动，按当天体感降低速度。',stand:true,impact:'low'},
+{a:'han',type:'cardio',min:30,title:'站立有氧 · 无跑跳',url:'https://www.bilibili.com/video/BV1jF411e7KS/',desc:'时间较长，可先跟练5–10分钟；逐步增加。',stand:true,impact:'low'},
+{a:'han',type:'mobility',min:null,title:'站立腿部拉伸与放松',url:'https://www.bilibili.com/video/BV1Lh411m7Th/',desc:'泡沫轴部分可跳过，控制在舒适范围。',stand:true,impact:'low'},
 {a:'official',type:'mobility',min:null,title:'国家体育总局科学健身指导',url:'https://www.sport.gov.cn/n4/n24228533/n24228609/c24262078/content.html',desc:'公益训练、热身与放松资源。'}
 ];
 videos.push(
 {a:'pam',type:'mobility',min:10,title:'全身舒缓拉伸',url:'https://www.bilibili.com/video/BV1ga411w7i3/',desc:'按自己的舒适幅度做，不需要强行拉伸。'},
 {a:'pam',type:'mobility',min:10,title:'每日全身放松',url:'https://www.bilibili.com/video/BV14i4y1d7ca/',desc:'按精神与身体状态选择缩短或暂停。'},
-{a:'han',type:'strength',min:13,title:'地面下肢控制 · 无跑跳',url:'https://www.bilibili.com/video/BV1UE411W71S/',desc:'视频标题含局部瘦身宣传，不代表森日认同；动作可减量，膝腰不适时停止。'}
+{a:'han',type:'strength',min:13,title:'地面下肢控制 · 无跑跳',url:'https://www.bilibili.com/video/BV1UE411W71S/',desc:'视频标题含局部瘦身宣传，不代表森日认同；动作可减量，膝腰不适时停止。'},
+{a:'pam',type:'strength',min:10,title:'站立瘦腹＋纤腿 · 新手友好',url:'https://www.bilibili.com/video/BV19WQTB6Exq/',desc:'全程站立、无需瑜伽垫；新手可放慢速度、缩短时长或减少每动作次数。',stand:true,impact:'low'},
+{a:'zoe',type:'cardio',min:30,title:'30分钟站立有氧燃脂操 · 无跳跃无深蹲',url:'https://www.bilibili.com/video/BV1sA411Q7R3/',desc:'全程站立、无跳跃无深蹲，膝友好；可按可用时间分段完成。',stand:true,impact:'low'},
+{a:'zoe',type:'cardio',min:20,title:'20分钟欢乐踏步有氧 · 无跳跃',url:'https://www.bilibili.com/video/BV1AE4ZecEfy/',desc:'全程站立、无深蹲跳跃，小空间无需工具；按体感调整速度。',stand:true,impact:'low'},
+{a:'mizi',type:'mobility',min:10,title:'全身站立拉伸 · 无需瑜伽垫',url:'https://www.bilibili.com/video/BV1pUbQzkEje/',desc:'全程站立、无需瑜伽垫；动作轻柔，不追求幅度，疼痛时停止。',stand:true,impact:'low'},
+{a:'pam',type:'strength',min:10,title:'站立腹部＋HIIT · 进阶备选',url:'https://www.bilibili.com/video/BV1LF411n7jw/',desc:'全程站立、无需瑜伽垫，但含较高强度间歇；新手或膝踝不适时不选，仅作进阶备选。',stand:true,impact:'high'}
 );
-const authorNames={pam:'帕梅拉',han:'韩小四',official:'公益资源'};
+const authorNames={pam:'帕梅拉',han:'韩小四',zoe:'周六野',mizi:'MIZI',official:'公益资源'};
 let dailyChoices=read('dailyChoicesV2',{});
 if(!dailyChoices||typeof dailyChoices!=='object'||Array.isArray(dailyChoices))dailyChoices={};
 let defaultScene=menus[(profile&&profile.foodScene)]?profile.foodScene:'canteen';
@@ -734,6 +792,255 @@ $('openMenu').onclick=$('todayMenu').onclick=()=>openSection('smartMenu');
 $('openVideos').onclick=$('todayVideo').onclick=()=>openSection('videoCoach');
 genSmartMenu();renderSnack();renderVideos();updateOverview();
 
+const workoutWeekOptions=[2,4,6,8,12],workoutDayOptions=[2,3,4,5,6],workoutMinuteOptions=[10,15,20,30],workoutLevels=['beginner','some'],workoutAuthors=['all','pam','han','zoe','mizi'];
+let workoutWeekShown=null;
+const workoutGoalNames={reduce:'减脂与体能',shape:'全身塑形'};
+const workoutLevelNames={beginner:'新手／刚恢复运动',some:'有一些运动基础'};
+const workoutTypeNames={strength:'力量',cardio:'有氧',mobility:'拉伸',rest:'休息'};
+const workoutFocusNames={fullA:'全身力量 A · 站立徒手',fullB:'全身力量 B · 站立徒手',lower:'下肢与臀部 · 站立塑形',upper:'上肢与体态 · 站立徒手',core:'站姿核心与稳定'};
+const workoutPhases=[
+ {name:'阶段 1 · 适应',note:'先把动作站稳、呼吸自然；每组结束还能说完整句子，不追求力竭。'},
+ {name:'阶段 2 · 渐进',note:'动作稳定后小幅增加次数或时间；恢复不足、膝腰不适或经期不适时退回上一阶段。'},
+ {name:'阶段 3 · 提高',note:'有精神时稍多次数或时间；不连续两天练同一部位，不把每次练到力竭。'},
+ {name:'阶段 4 · 减量恢复',note:'每4周安排减量一周：组数回到基础并减小总量；散步和睡眠优先，不追进度。'}
+];
+const workoutTemplates={
+ reduce:{
+  2:['strength','rest','rest','cardio','rest','rest','rest'],
+  3:['strength','rest','cardio','rest','strength','rest','rest'],
+  4:['strength','cardio','rest','strength','rest','cardio','rest'],
+  5:['strength','cardio','rest','strength','mobility','cardio','rest'],
+  6:['strength','cardio','mobility','rest','strength','cardio','mobility']
+ },
+ shape:{
+  2:['strength','rest','rest','strength','rest','rest','rest'],
+  3:['strength','rest','mobility','rest','strength','rest','rest'],
+  4:['strength','cardio','rest','strength','mobility','rest','rest'],
+  5:['strength','cardio','rest','strength','mobility','strength','rest'],
+  6:['strength','cardio','mobility','strength','rest','strength','mobility']
+ }
+};
+const workoutMoveLibrary={
+ fullA:[
+  {name:'椅子深蹲',type:'reps',base:8,unit:'次',cue:'臀部向后找椅子，膝盖朝脚尖，轻触后站起；全程自然呼吸。'},
+  {name:'反向弓步（可扶墙）',type:'reps',base:6,unit:'次/侧',cue:'向后跨一步，前脚全掌踏稳，膝盖不向内扣；扶墙可减少平衡负担。'},
+  {name:'站姿提膝触肘',type:'reps',base:8,unit:'次/侧',cue:'交替抬膝转向对侧手肘，躯干不后仰；速度放慢。'},
+  {name:'墙壁俯卧撑',type:'reps',base:8,unit:'次',cue:'双手与肩同高，身体成直线，手肘约45度外展，不塌腰。'},
+  {name:'站姿提踵',type:'reps',base:12,unit:'次',cue:'慢慢踮脚再落下，可扶墙保持平衡。'}
+ ],
+ fullB:[
+  {name:'徒手深蹲',type:'reps',base:10,unit:'次',cue:'双脚与髋同宽，屈髋向后坐，膝盖不内扣；膝痛时改椅子浅蹲。'},
+  {name:'站姿后抬腿（可扶墙）',type:'reps',base:10,unit:'次/侧',cue:'扶墙，骨盆朝前，腿向后伸，腰部不塌。'},
+  {name:'站姿交替提膝',type:'reps',base:10,unit:'次/侧',cue:'抬膝到舒适高度，站稳再换边，不后仰。'},
+  {name:'靠墙天使',type:'reps',base:8,unit:'次',cue:'背轻靠墙，手臂缓慢上举再下拉，不耸肩、不挺腰。'},
+  {name:'站姿夹肩胛',type:'reps',base:10,unit:'次',cue:'肩胛骨轻轻向后下方收，不耸肩，保持自然呼吸。'}
+ ],
+ lower:[
+  {name:'椅子深蹲',type:'reps',base:8,unit:'次',cue:'臀部向后找椅子，膝盖朝脚尖，轻触后站起；全程自然呼吸。'},
+  {name:'反向弓步（可扶墙）',type:'reps',base:6,unit:'次/侧',cue:'向后跨一步，前脚全掌踏稳，膝盖不向内扣；扶墙可减少平衡负担。'},
+  {name:'站姿侧抬腿（可扶墙）',type:'reps',base:10,unit:'次/侧',cue:'保持骨盆朝前，腿向侧方抬到舒适高度，不甩腿。'},
+  {name:'站姿后抬腿（可扶墙）',type:'reps',base:10,unit:'次/侧',cue:'扶墙，骨盆朝前，腿向后伸，腰部不塌。'},
+  {name:'站姿提踵',type:'reps',base:12,unit:'次',cue:'慢慢踮脚再落下，可扶墙保持平衡。'}
+ ],
+ upper:[
+  {name:'墙壁俯卧撑',type:'reps',base:8,unit:'次',cue:'双手与肩同高，身体成直线，手肘约45度外展，不塌腰。'},
+  {name:'靠墙天使',type:'reps',base:8,unit:'次',cue:'背轻靠墙，手臂缓慢上举再下拉，不耸肩、不挺腰。'},
+  {name:'站姿肩胛后收',type:'reps',base:10,unit:'次',cue:'双臂自然下垂，肩胛骨轻轻向后下方夹，不耸肩。'},
+  {name:'手臂画圈',type:'time',base:20,unit:'秒',cue:'手臂放松画小圈，先向前再向后，各做一半时间；不耸肩。'},
+  {name:'站姿肩外旋（屈肘）',type:'reps',base:10,unit:'次',cue:'上臂贴身体、屈肘90°，前臂缓慢向外打开，不耸肩。'}
+ ],
+ core:[
+  {name:'站姿提膝触肘',type:'reps',base:8,unit:'次/侧',cue:'交替抬膝转向对侧手肘，躯干不后仰，速度放慢。'},
+  {name:'站姿交替提膝',type:'reps',base:10,unit:'次/侧',cue:'抬膝到舒适高度，站稳再换边，不后仰。'},
+  {name:'站姿伐木',type:'reps',base:8,unit:'次/侧',cue:'双手交握，从一侧上方斜向对侧髋部，像劈木头；转身幅度舒适。'},
+  {name:'站姿体侧屈',type:'reps',base:8,unit:'次/侧',cue:'一手叉腰，另一手向头顶延伸侧屈，不向前后歪，缓慢回来。'},
+  {name:'站姿收腹',type:'time',base:15,unit:'秒',cue:'微屈膝站立，呼气同时轻收紧腹部，不要憋气或塌腰。'}
+ ]
+};
+const workoutPad=n=>String(n).padStart(2,'0');
+function workoutParseDate(k){
+ if(typeof k!=='string')return null;
+ const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(k);if(!m)return null;
+ const y=+m[1],mo=+m[2],da=+m[3],d=new Date(Date.UTC(y,mo-1,da));
+ return d.getUTCFullYear()===y&&d.getUTCMonth()===mo-1&&d.getUTCDate()===da?d:null;
+}
+function workoutDateKey(d){return d.getUTCFullYear()+'-'+workoutPad(d.getUTCMonth()+1)+'-'+workoutPad(d.getUTCDate())}
+function workoutAddDays(k,n){const d=workoutParseDate(k);if(!d)return '';d.setUTCDate(d.getUTCDate()+n);return workoutDateKey(d)}
+function workoutDiffDays(a,b){const da=workoutParseDate(a),db=workoutParseDate(b);return da&&db?Math.round((db-da)/86400000):NaN}
+function workoutDateText(k){const d=workoutParseDate(k);return d?(d.getUTCMonth()+1)+'月'+d.getUTCDate()+'日 · 周'+'日一二三四五六'[d.getUTCDay()]:k}
+function cleanWorkoutPlan(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const goal=String(raw.goal||''),level=String(raw.level||''),author=String(raw.author||''),startDate=String(raw.startDate||'');
+ const weeks=Number(raw.weeks),daysPerWeek=Number(raw.daysPerWeek),minutes=Number(raw.minutes);
+ if(!['reduce','shape'].includes(goal)||!workoutLevels.includes(level)||!workoutAuthors.includes(author)||!workoutParseDate(startDate))return null;
+ if(!workoutWeekOptions.includes(weeks)||!workoutDayOptions.includes(daysPerWeek)||!workoutMinuteOptions.includes(minutes))return null;
+ return {goal,weeks,daysPerWeek,minutes,level,author,startDate,version:1};
+}
+function defaultWorkoutConfig(){
+ const p=profile||{},pref=cleanCoach(read('coachPrefs',{}));
+ const goal=p.g>0&&p.w>0&&p.g<p.w?'reduce':'shape';
+ const level=p.fitness==='some'?'some':'beginner';
+ let weeks=4;
+ if(Number(p.goalWeeks)>0)weeks=workoutWeekOptions.reduce((a,b)=>Math.abs(b-Number(p.goalWeeks))<Math.abs(a-Number(p.goalWeeks))?b:a,4);
+ const time=Number(pref.time);
+ return {goal,weeks,daysPerWeek:level==='some'?4:3,minutes:workoutMinuteOptions.includes(time)?time:15,level,author:['pam','han'].includes(pref.author)?pref.author:'all',startDate:dayKey()};
+}
+function workoutFillForm(cfg){
+ $('wcGoal').value=cfg.goal;$('wcWeeks').value=String(cfg.weeks);$('wcDays').value=String(cfg.daysPerWeek);$('wcMinutes').value=String(cfg.minutes);
+ $('wcLevel').value=cfg.level;$('wcAuthor').value=cfg.author;$('wcStart').value=cfg.startDate;
+}
+function workoutReadForm(){
+ return cleanWorkoutPlan({goal:$('wcGoal').value,weeks:Number($('wcWeeks').value),daysPerWeek:Number($('wcDays').value),minutes:Number($('wcMinutes').value),level:$('wcLevel').value,author:$('wcAuthor').value,startDate:$('wcStart').value});
+}
+function workoutPhaseSets(level,phase){
+ const base=level==='some'?[2,3,3,2]:[2,2,3,2];
+ return base[phase];
+}
+function workoutDose(move,phase,sets){
+ const add=[0,2,4,0][phase],timeAdd=[0,5,10,0][phase];
+ if(move.type==='time')return (move.base+timeAdd)+' '+move.unit+' × '+sets+' 组';
+ const lo=move.base+add;
+ return lo+'–'+(lo+2)+' '+move.unit+' × '+sets+' 组';
+}
+function workoutPickVideo(cfg,type,focus,salt){
+ if(type==='strength'&&focus==='upper')return {i:null,fallback:false,reason:'upper'};
+ const all=videos.map((v,i)=>({v,i})).filter(({v})=>v.type===type&&v.stand===true&&typeof v.min==='number'&&v.min>0&&v.impact!=='high');
+ if(!all.length)return {i:null,fallback:false,reason:'none'};
+ const target=Math.max(10,cfg.minutes-4);
+ const choose=list=>{
+  const short=list.filter(({v})=>v.min<=cfg.minutes),pool=short.length?short:list;
+  let best=Infinity;for(const x of pool)best=Math.min(best,Math.abs(x.v.min-target));
+  const tied=pool.filter(x=>Math.abs(x.v.min-target)===best);
+  return tied[((salt%tied.length)+tied.length)%tied.length];
+ };
+ let x=null;
+ if(cfg.author!=='all'){const preferred=all.filter(({v})=>v.a===cfg.author);if(preferred.length)x=choose(preferred)}
+ if(!x)x=choose(all);
+ return {i:x.i,fallback:cfg.author!=='all'&&x.v.a!==cfg.author,reason:''};
+}
+function workoutDays(cfg){
+ const pattern=workoutTemplates[cfg.goal][cfg.daysPerWeek],days=[];
+ const seed=Number(cfg.startDate.replace(/-/g,''))||0;
+ let strengthCount=0;
+ for(let i=0;i<cfg.weeks*7;i++){
+  const date=workoutAddDays(cfg.startDate,i),week=Math.floor(i/7)+1,phase=(week-1)%4,kind=pattern[i%7];
+  const day={i,date,week,phase,kind,title:'',subtitle:'',video:null,videoFallback:false,videoReason:'',moves:[],minutes:cfg.minutes};
+  if(kind==='rest'){
+   day.title='休息与轻松活动';day.subtitle='恢复日：不必做补偿性运动。睡够、补水；状态好时可轻松散步5–15分钟，不安排正式跟练。';day.minutes=0;
+  }else if(kind==='strength'){
+   const focus=cfg.goal==='reduce'?(strengthCount%2===0?'fullA':'fullB'):(['lower','upper','core'][strengthCount%3]);
+   strengthCount++;
+   const sets=workoutPhaseSets(cfg.level,phase),pick=workoutPickVideo(cfg,'strength',focus,seed+i);
+   day.focus=focus;day.title=workoutFocusNames[focus];day.video=pick.i;day.videoFallback=pick.fallback;day.videoReason=pick.reason;
+   day.subtitle='动作清单与跟练视频任选其一，不需要叠加；先做3–5分钟热身，动作稳定比次数多重要。时间不够时优先前半段动作，每组保留2–3次余力。';
+   day.moves=workoutMoveLibrary[focus].map(m=>({name:m.name,dose:workoutDose(m,phase,sets),cue:m.cue}));
+  }else if(kind==='cardio'){
+   const pick=workoutPickVideo(cfg,'cardio',null,seed+i);
+   day.title='站立有氧 · 无跑跳';day.video=pick.i;day.videoFallback=pick.fallback;day.videoReason=pick.reason;
+   day.subtitle='热身3–5分钟后跟练，保持能说完整句子的强度。累了可暂停、减小动作幅度、缩短时间或只做原地踏步；结束后慢走2–3分钟。';
+  }else if(kind==='mobility'){
+   const pick=workoutPickVideo(cfg,'mobility',null,seed+i);
+   day.title='站立拉伸与放松';day.video=pick.i;day.videoFallback=pick.fallback;day.videoReason=pick.reason;
+   day.subtitle='全程站立、无需瑜伽垫。按舒适范围活动，不弹震、不追求幅度；每个动作保持自然呼吸，不适时停止。可只做视频的一部分。';
+  }
+  days.push(day);
+ }
+ return days;
+}
+function renderWorkoutPlanView(){
+ const host=$('workoutPlanView');if(!host)return;
+ const cfg=cleanWorkoutPlan(read('workoutPlan',null));
+ if(!cfg){host.innerHTML='<div class="card"><h2>我的周期计划</h2><p class="muted">还没有生成计划。在上方选择目标、周期、每周天数与可用时间并保存后，这里会列出每天的安排、跟练视频和动作清单。</p></div>';return;}
+ const days=workoutDays(cfg),td=cleanTrainDays(read('trainingDays',{})),today=dayKey(),start=cfg.startDate,end=workoutAddDays(start,cfg.weeks*7-1);
+ const total=days.filter(d=>d.kind!=='rest').length,done=days.filter(d=>d.kind!=='rest'&&td[d.date]&&td[d.date].completed).length,pct=total?Math.round(done/total*100):0;
+ const diff=workoutDiffDays(start,today);
+ const currentWeek=today<start?1:today>end?cfg.weeks:Math.min(cfg.weeks,Math.max(1,Math.floor(diff/7)+1));
+ if(!Number.isInteger(workoutWeekShown)||workoutWeekShown<1||workoutWeekShown>cfg.weeks)workoutWeekShown=currentWeek;
+ const week=workoutWeekShown,weekDays=days.slice((week-1)*7,week*7),phase=workoutPhases[weekDays[0].phase];
+ const weekDone=weekDays.filter(d=>d.kind!=='rest'&&td[d.date]&&td[d.date].completed).length,weekTotal=weekDays.filter(d=>d.kind!=='rest').length;
+ const authorText=cfg.author==='all'?'不限（按类型与可用时间匹配）':(authorNames[cfg.author]||cfg.author);
+ let timing='';
+ if(today<start)timing='计划将于 '+workoutDateText(start)+' 开始。';
+ else if(today>end)timing='本周期已结束（'+start+' 至 '+end+'）。按恢复和精力决定是否重新生成，不必补偿漏掉的训练。';
+ else timing='今天是计划第 '+(diff+1)+' 天，第 '+currentWeek+' 周／共 '+cfg.weeks+' 周。';
+ const backLabel=today<start?'回到第1周':today>end?'回到最后一周':'回到本周';
+ const weekOpts=Array.from({length:cfg.weeks},(_,k)=>'<option value="'+(k+1)+'"'+(k+1===week?' selected':'')+'>第'+(k+1)+'周'+(k+1===currentWeek?'（当前）':'')+'</option>').join('');
+ const dayHtml=weekDays.map(day=>{
+  const rec=td[day.date],v=day.video!==null&&videos[day.video]?videos[day.video]:null,isToday=day.date===today;
+  let vidHtml='',movesHtml='',timeNote='',recordHtml='';
+  const videoBox=v=>'<div class="plan-video"><b>跟练视频（可选）</b><p>'+(authorNames[v.a]||'')+' · '+v.title+' · '+(v.min?v.min+'分钟':'时长见原页')+'</p><p class="muted">'+v.desc+'</p><a class="video-link" href="'+v.url+'" target="_blank" rel="noopener noreferrer">打开原视频 ↗</a><small>动作清单与视频任选其一，不需要叠加；按体感暂停或缩短。</small>'+(day.videoFallback?'<p class="notice">优先博主没有匹配的站立低冲击视频，已改选其他创作者；也可只做动作清单。</p>':'')+'</div>';
+  if(day.kind==='strength'){
+   vidHtml=v?videoBox(v):'<div class="plan-video"><b>本日跟练视频</b><p class="muted">'+(day.videoReason==='upper'?'没有已核实的站立上肢跟练视频，直接按下方动作清单练习。':'当前没有匹配的已核实站立视频，直接按动作清单练习即可。')+'</p></div>';
+   movesHtml='<ul class="workout-moves">'+day.moves.map(m=>'<li><b>'+m.name+'</b><span class="dose">'+m.dose+'</span><small>'+m.cue+'</small></li>').join('')+'</ul><p class="workout-note">动作清单与视频任选其一；若跟着视频练，按视频节奏完成即可，不再额外叠加整份清单。没有网络也可离线按清单练。</p>';
+  }else if(day.kind==='cardio'){
+   vidHtml=v?videoBox(v):'<div class="plan-video"><b>无视频时的替代活动</b><p>室内舒适节奏原地踏步或侧向移步 5–10 分钟（可扶稳），保持能说话；不适时停下休息。</p></div>';
+  }else if(day.kind==='mobility'){
+   vidHtml=v?videoBox(v):'<div class="plan-video"><b>无视频时的替代活动</b><p>扶墙站姿小腿后侧拉伸、站姿大腿前侧拉伸、站姿胸肩打开，各保持约20–30秒或5次，自然呼吸；不适即停。</p></div>';
+  }
+  if(day.kind!=='rest')timeNote='<p class="workout-note">按可用时间约 '+day.minutes+' 分钟安排'+(v&&v.min?'；所选视频约 '+v.min+' 分钟':'')+(v&&v.min&&v.min>day.minutes?'（比可用时间略长，可提前在舒适处结束或只做部分）':'')+'。</p>';
+  if(day.kind!=='rest'&&day.date<=today){
+   const already=!!(rec&&rec.completed),inputId='wcActual_'+day.i;
+   recordHtml='<div class="workout-record"><div class="workout-actions"><div class="field"><label for="'+inputId+'">实际分钟（可留空）</label><input id="'+inputId+'" type="number" min="0" max="180" step="1" inputmode="numeric" placeholder="'+day.minutes+'" value="'+(rec&&rec.completed&&Number.isFinite(rec.minutes)?rec.minutes:'')+'"></div><button type="button" class="soft" id="wcDone_'+day.i+'">'+(already?'更新完成记录':'标记完成')+'</button>'+(already?'<button type="button" class="soft" id="wcUndo_'+day.i+'">撤销完成</button>':'')+'</div><p class="workout-note">'+(already?'已记录为完成；修改实际分钟后可更新。':'只在你确实完成（或已按自身情况调整完成）后标记，漏掉不必补课。')+'</p></div>';
+  }else if(day.kind!=='rest')recordHtml='<p class="workout-note">到当天后可以记录完成情况。</p>';
+  return '<details class="plan-day'+(day.kind==='rest'?' rest-day':'')+'" id="wcDay_'+day.i+'"'+(isToday?' open':'')+'><summary><span class="plan-date">'+workoutDateText(day.date)+'</span> <span class="pill plan-'+day.kind+'">'+workoutTypeNames[day.kind]+'</span> <b>'+day.title+'</b>'+(isToday?' <span class="pill">今天</span>':'')+'</summary><div class="plan-day-body"><p>'+day.subtitle+'</p>'+timeNote+vidHtml+movesHtml+recordHtml+'</div></details>';
+ }).join('');
+ host.innerHTML='<div class="card"><h2>我的'+workoutGoalNames[cfg.goal]+'计划</h2><div class="workout-summary"><span class="workout-meta">'+cfg.weeks+' 周</span><span class="workout-meta">每周 '+cfg.daysPerWeek+' 天</span><span class="workout-meta">每次约 '+cfg.minutes+' 分钟</span><span class="workout-meta">'+workoutLevelNames[cfg.level]+'</span><span class="workout-meta">开始 '+start+'</span></div><p class="muted">优先跟练：'+authorText+'。动作清单与视频任选其一；计划配置保存在本机，可随时在「设置我的周期计划」中调整。</p><div class="workout-progress" role="progressbar" aria-label="计划完成进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct+'"><span style="width:'+pct+'%"></span></div><p class="green">已完成 '+done+' / '+total+' 次计划训练（'+pct+'%）。</p><p class="muted">'+timing+'</p><div class="workout-weekbar"><label for="workoutWeekSelect">查看周次 <select id="workoutWeekSelect">'+weekOpts+'</select></label><button type="button" class="soft" id="wcCurrentWeek"'+(week===currentWeek?' hidden':'')+'>'+backLabel+'</button></div><p class="muted">第 '+week+' 周 · '+phase.name+' · '+workoutDateText(weekDays[0].date)+' 至 '+workoutDateText(weekDays[6].date)+' · 本周完成 '+weekDone+'/'+weekTotal+'</p><p class="workout-note">'+phase.note+'</p>'+dayHtml+'</div>';
+ const weekSel=$('workoutWeekSelect');
+ if(weekSel)weekSel.onchange=e=>{const n=Number(e.target.value);if(Number.isInteger(n)&&n>=1&&n<=cfg.weeks){workoutWeekShown=n;renderWorkoutPlanView()}};
+ const curBtn=$('wcCurrentWeek');
+ if(curBtn)curBtn.onclick=()=>{workoutWeekShown=currentWeek;renderWorkoutPlanView()};
+ for(const day of weekDays){
+  const doneBtn=$('wcDone_'+day.i),undoBtn=$('wcUndo_'+day.i);
+  if(doneBtn)doneBtn.onclick=()=>workoutRecordDay(day,true);
+  if(undoBtn)undoBtn.onclick=()=>workoutRecordDay(day,false);
+ }
+}
+function refreshWorkoutViews(){renderTrainingCoach();renderReview();renderTrend();updateOverview();renderWorkoutPlanView()}
+function workoutRecordDay(day,done){
+ const td=cleanTrainDays(read('trainingDays',{})),old=td[day.date];
+ if(!done){
+  if(!old||!old.completed)return;
+  if(!confirm('撤销 '+workoutDateText(day.date)+' 的完成记录？'))return;
+  td[day.date]={...old,state:'ready',completed:false,minutes:0};
+  put('trainingDays',td);refreshWorkoutViews();
+  $('workoutPlanStatus').textContent='已撤销 '+workoutDateText(day.date)+' 的完成记录。';
+  return;
+ }
+ const raw=$('wcActual_'+day.i)?$('wcActual_'+day.i).value.trim():'';
+ const minutes=raw===''?day.minutes:Number(raw);
+ if(!Number.isFinite(minutes)||minutes<0||minutes>180){$('workoutPlanStatus').textContent='实际分钟请填 0–180 之间的数字，或留空按计划时间记录。';return;}
+ if(old&&old.completed&&old.kind!==day.kind&&!confirm('这一天已有另一种活动的完成记录，替换为本计划的记录？'))return;
+ td[day.date]={state:'ready',kind:day.kind,stage:day.phase+1,minutes:Math.round(minutes),completed:true};
+ put('trainingDays',td);refreshWorkoutViews();
+ $('workoutPlanStatus').textContent='已记录 '+workoutDateText(day.date)+' 的'+workoutTypeNames[day.kind]+'，约 '+Math.round(minutes)+' 分钟。按当天状态完成即可，不必补课或过度运动。';
+}
+function renderWorkoutCoach(){
+ const cfg=cleanWorkoutPlan(read('workoutPlan',null));
+ workoutWeekShown=null;
+ workoutFillForm(cfg||defaultWorkoutConfig());
+ $('workoutFormDetails').open=!cfg;
+ $('wcResetPlanBtn').hidden=!cfg;
+ $('workoutPlanStatus').textContent=cfg?'计划配置已保存在本机。可随时打开上方设置调整，或清除配置（已完成的运动记录会保留）。':'尚未生成计划。先选择目标、周期、每周天数与可用时间，再保存。';
+ renderWorkoutPlanView();
+}
+$('wcGenerate').onclick=()=>{
+ const cfg=workoutReadForm();
+ if(!cfg){$('workoutPlanStatus').textContent='请把表单填写完整，开始日期需为有效日期。';return;}
+ const saved=cleanWorkoutPlan(read('workoutPlan',null)),today=dayKey(),max=workoutAddDays(today,30);
+ const keepStart=!!saved&&cfg.startDate===saved.startDate;
+ if(!keepStart&&(cfg.startDate<today||cfg.startDate>max)){$('workoutPlanStatus').textContent='开始日期请选在今天至 '+workoutDateText(max)+' 之间。';return;}
+ if(saved&&!confirm('更新计划会覆盖现有配置和之后的安排；已完成的运动记录会保留。继续？'))return;
+ put('workoutPlan',cfg);workoutWeekShown=null;renderWorkoutCoach();
+ $('workoutPlanStatus').textContent='已保存计划。按当天状态执行，漏掉不必补课或过度运动。';
+};
+$('wcResetPlanBtn').onclick=()=>{
+ if(!cleanWorkoutPlan(read('workoutPlan',null)))return;
+ if(!confirm('清除运动计划配置？已完成的运动记录会保留。'))return;
+ put('workoutPlan',null);workoutWeekShown=null;renderWorkoutCoach();
+ $('workoutPlanStatus').textContent='已清除计划配置；已完成的运动记录保留。';
+};
+function bindWorkoutCoach(){renderWorkoutCoach()}
+
 function localCoach(q){let s='先保证规律进餐和适量活动，不用通过挨饿或补偿性运动处理一餐吃多。';if(/食堂|午餐|晚餐|吃/.test(q))s='食堂点餐可按“适量主食＋一掌心蛋白质食物＋两份蔬菜”组合。优先鱼、蛋、瘦肉、豆腐；菜品偏油时减少汤汁，按饥饿感调整主食。';if(/运动|训练|锻炼/.test(q))s='新手可先热身5分钟，再做椅子坐站、墙壁俯卧撑、臀桥和鸟狗式，每个动作1–2组，动作稳定且无痛为准。结束后轻松活动。';if(/经期|月经/.test(q))s='按当天疼痛、疲劳和精力调整。轻微不适可散步或做舒缓活动；明显疼痛、头晕或异常出血时停止训练并寻求医疗建议。';return s+' 如有疾病、怀孕/产后、饮食障碍史或月经长期紊乱，请咨询专业人员。'}
 $('askCoach').onclick=()=>{$('coachReply').style.display='block';$('coachReply').textContent=localCoach($('coachQuestion').value)};
 $('foodPhoto').onchange=e=>{const im=$('foodPreview'),file=e.target.files[0];if(im.src)URL.revokeObjectURL(im.src);im.style.display='none';if(file){im.src=URL.createObjectURL(file);im.style.display='block'}};
@@ -764,7 +1071,7 @@ function renderTrend(){
  const past=Object.keys(dailyChoices).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10)));$('habitSummary').textContent='此期间记录饮食 '+new Set(foodEntries.filter(x=>x.date<=dayKey()&&(range==='all'||x.date>=start.toISOString().slice(0,10))).map(x=>x.date)).size+' 天 · 跟练完成 '+new Set(past.filter(d=>(dailyChoices[d]&&dailyChoices[d].done)).concat(Object.keys(cleanTrainDays(read('trainingDays',{}))).filter(d=>validDate(d)&&d<=dayKey()&&(range==='all'||d>=start.toISOString().slice(0,10))&&read('trainingDays',{})[d].completed&&read('trainingDays',{})[d].kind!=='rest'))).size+' 天（视频或活动完成，自行标记，同日合并）';
 }
 $('trendMetric').onchange=$('trendRange').onchange=renderTrend;
-function snapshot(){return {format:'senri-local',version:2.4,release:'2.7.0',savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),foodPlans:cleanFoodPlans(read('foodPlans',{})),backupAt:read('backupAt')}}
+function snapshot(){return {format:'senri-local',version:2.4,release:'2.8.0',savedAt:memory.savedAt||new Date().toISOString(),profile:read('profile'),profileDraft:read('profileDraft'),logs,cycle,foodEntries,dailyChoices,cycleHistory:read('cycleHistory',{}),dailyChecks:read('dailyChecks',{}),mealPrefs:cleanPrefs(read('mealPrefs',{})),coachPrefs:cleanCoach(read('coachPrefs',{})),trainingDays:cleanTrainDays(read('trainingDays',{})),energyPrefs:cleanEnergyPrefs(read('energyPrefs',{})),energyDays:cleanEnergyDays(read('energyDays',{})),foodPlans:cleanFoodPlans(read('foodPlans',{})),workoutPlan:cleanWorkoutPlan(read('workoutPlan',null)),backupAt:read('backupAt')}}
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='senri-health-'+dayKey()+'.json';a.click();put('backupAt',dayKey());renderBackupReminder();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('fileStatus').textContent='已请求下载备份，请在下载目录确认文件。'};
 function cleanBackup(raw){
  if(!raw||typeof raw!=='object'||!['profile','logs','cycle','foodEntries','dailyChoices','profileDraft'].some(k=>Object.hasOwn(raw,k)))throw Error('不是有效的森日档案。');
@@ -779,14 +1086,14 @@ function cleanBackup(raw){
  const f=raw.cycle;const cy=f&&validDate(f.start)&&bounded(f.len,21,40)&&bounded(f.dur,2,10)?{start:f.start,len:f.len,dur:f.dur}:null;
  const entries=(Array.isArray(raw.foodEntries)?raw.foodEntries:[]).filter(x=>x&&validDate(x.date)&&typeof x.name==='string'&&x.name.length<100&&!/[<>&]/.test(x.name)&&bounded(x.kcal,0,30000)&&bounded(x.grams,1,1500)&&['早餐','午餐','晚餐','加餐'].includes(x.meal)).map(x=>({date:x.date,name:x.name,kcal:x.kcal,grams:x.grams,unit:x.unit==='ml'?'ml':'g',meal:x.meal}));
  const choices={};for(const [d,x] of Object.entries(raw.dailyChoices||{})){if(!validDate(d)||!x||!Object.hasOwn(menus,x.scene))continue;choices[d]={scene:x.scene,meal:[0,1,2].map(i=>Number.isInteger((x.meal&&x.meal[i]))&&x.meal[i]>=0&&x.meal[i]<menus[x.scene][i].length?x.meal[i]:i),snack:Number.isInteger(x.snack)&&snacks[x.snack]?x.snack:0,reason:Object.hasOwn(guidance,x.reason)?x.reason:'hungry',added:x.added===true,video:Number.isInteger(x.video)&&videos[x.video]?x.video:null,done:x.done===true}};
- const cycles={};for(const [d,c] of Object.entries(raw.cycleHistory||{})){if(validDate(d)&&c&&c.start===d&&bounded(c.len,21,40)&&bounded(c.dur,2,10))cycles[d]={start:d,len:c.len,dur:c.dur}}if(cy)cycles[cy.start]=cy;const checks={};for(const [d,arr] of Object.entries(raw.dailyChecks||{}))if(validDate(d)&&Array.isArray(arr))checks[d]=Array.from({length:5},(_,i)=>arr[i]===true);return {foodPlans:cleanFoodPlans(raw.foodPlans),energyPrefs:cleanEnergyPrefs(raw.energyPrefs),energyDays:cleanEnergyDays(raw.energyDays),mealPrefs:cleanPrefs(raw.mealPrefs),coachPrefs:cleanCoach(raw.coachPrefs),trainingDays:cleanTrainDays(raw.trainingDays),cycleHistory:cycles,dailyChecks:checks,backupAt:validDate(raw.backupAt)?raw.backupAt:null,profile:pr,profileDraft:draft,logs:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),cycle:cy,foodEntries:entries,dailyChoicesV2:choices,savedAt:typeof raw.savedAt==='string'&&Number.isFinite(Date.parse(raw.savedAt))?raw.savedAt:new Date().toISOString()};
+ const cycles={};for(const [d,c] of Object.entries(raw.cycleHistory||{})){if(validDate(d)&&c&&c.start===d&&bounded(c.len,21,40)&&bounded(c.dur,2,10))cycles[d]={start:d,len:c.len,dur:c.dur}}if(cy)cycles[cy.start]=cy;const checks={};for(const [d,arr] of Object.entries(raw.dailyChecks||{}))if(validDate(d)&&Array.isArray(arr))checks[d]=Array.from({length:5},(_,i)=>arr[i]===true);return {foodPlans:cleanFoodPlans(raw.foodPlans),energyPrefs:cleanEnergyPrefs(raw.energyPrefs),energyDays:cleanEnergyDays(raw.energyDays),mealPrefs:cleanPrefs(raw.mealPrefs),coachPrefs:cleanCoach(raw.coachPrefs),trainingDays:cleanTrainDays(raw.trainingDays),workoutPlan:cleanWorkoutPlan(raw.workoutPlan),cycleHistory:cycles,dailyChecks:checks,backupAt:validDate(raw.backupAt)?raw.backupAt:null,profile:pr,profileDraft:draft,logs:[...byDate.values()].sort((a,b)=>a.date.localeCompare(b.date)),cycle:cy,foodEntries:entries,dailyChoicesV2:choices,savedAt:typeof raw.savedAt==='string'&&Number.isFinite(Date.parse(raw.savedAt))?raw.savedAt:new Date().toISOString()};
 }
 function applyBackup(raw){
  const clean=cleanBackup(raw);Object.assign(memory,clean);memory.savedAt=new Date().toISOString();profile=clean.profile;logs=clean.logs;cycle=clean.cycle;foodEntries=clean.foodEntries;dailyChoices=clean.dailyChoicesV2;
  daily=dailyChoices[dayKey()]||{scene:menus[(profile&&profile.foodScene)]?profile.foodScene:'canteen',meal:[0,1,2],snack:0,reason:'hungry',added:false,video:null,done:false};
  if(profile){fillProfile(profile);updateToday();$('profileStatus').textContent='已恢复个人档案。'}else{for(const k of ['age','height','weight','goal','goalWeeks'])$(k).value='';$('profileStatus').textContent='此备份没有已提交档案。';$('dailyMetrics').textContent='尚未生成个人方案';$('todayMsg').textContent='可以在个人档案页补充。'}
  $('planResult').innerHTML='';fillDraft(clean.profileDraft);if(cycle)showCycle();else{$('periodStart').value='';$('cycleResult').innerHTML='';$('phaseBadge').textContent='先建立习惯'}
- weekly();showMeals((profile&&profile.foodScene)==='home'?'home':(profile&&profile.foodScene)==='takeout'?'takeout':'canteen');renderHistory();renderFoodEntries();genSmartMenu();renderSnack();renderVideos();updateOverview();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();renderReview();renderTrainingCoach();renderEnergy();persistMemory();updateSaveStatus()
+ weekly();showMeals((profile&&profile.foodScene)==='home'?'home':(profile&&profile.foodScene)==='takeout'?'takeout':'canteen');renderHistory();renderFoodEntries();genSmartMenu();renderSnack();renderVideos();updateOverview();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();renderReview();renderTrainingCoach();renderEnergy();renderWorkoutCoach();persistMemory();updateSaveStatus()
 }
 $('importButton').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(f.size>20*1024*1024)throw Error('文件过大');const raw=JSON.parse(await f.text());cleanBackup(raw);if(!confirm('导入会用备份内容替换当前档案和记录。建议先导出当前数据。确定导入？'))return;await disconnect(false);applyBackup(raw);$('fileStatus').textContent='档案已恢复，尚未连接自动保存文件。'}catch(err){$('fileStatus').textContent='导入失败：'+err.message}finally{e.target.value=''}};
@@ -1044,7 +1351,7 @@ $('requestPersistent').onclick=async()=>{try{if(!(navigator.storage&&navigator.s
 if(!window.showSaveFilePicker)$('fileTools').hidden=true;
 $('reviewDate').value=dayKey();$('reviewDate').onchange=renderReview;renderReview();
 $('logDate').onchange=()=>{const existing=logs.find(x=>x.date===$('logDate').value)||{};for(const [k,id] of [['weight','logWeight'],['waist','logWaist'],['hip','logHip'],['steps','logSteps'],['minutes','logMinutes']])$(id).value=(existing[k]==null?'':existing[k]);};
-updateSaveStatus();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();bindCoach();renderTrainingCoach();bindEnergy();bindPlan();bindFood25();$('saveReady').onclick=saveReadyPlan;$('logWholeDay').onclick=logWholeDay;$('logSnackMeal').onclick=logSnackMeal;$('goQuickLog').onclick=()=>openSection('aiFood');$('autoReady').onclick=recommendReadyMenu;$('readyEnergy').onclick=()=>openSection('energy');maybeAutoToday();initFile();persistMemory();
+updateSaveStatus();renderTrend();renderCycleHistory();renderDailyChecks();renderBackupReminder();bindCoach();renderTrainingCoach();bindWorkoutCoach();bindEnergy();bindPlan();bindFood25();$('saveReady').onclick=saveReadyPlan;$('logWholeDay').onclick=logWholeDay;$('logSnackMeal').onclick=logSnackMeal;$('goQuickLog').onclick=()=>openSection('aiFood');$('autoReady').onclick=recommendReadyMenu;$('readyEnergy').onclick=()=>openSection('energy');maybeAutoToday();initFile();persistMemory();
 const openedDay=dayKey();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dayKey()!==openedDay)location.reload()});
 if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorker&&location.hostname==='localhost'){
  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineStatus').textContent='离线缓存已准备；视频仍需联网。'}).catch(()=>{$('offlineStatus').textContent='离线缓存未成功，请联网使用。'});
@@ -1053,5 +1360,5 @@ if(navigator.serviceWorker&&location.protocol==='https:'||navigator.serviceWorke
 
 
 }
- boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.7.0 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
+ boot().then(({data,mirrorOK,db})=>{startApp(data,mirrorOK,db);document.getElementById('bootStatus').textContent='森日 2.8.0 已启动 · 记录保存在本机。'}).catch(()=>{document.getElementById('bootStatus').textContent='网页已加载，但初始化失败。请刷新或打开网页底部的连接诊断 检查。';document.getElementById('homeSaveStatus').textContent='启动失败，请不要清除旧档案。'});
 </script></body></html>

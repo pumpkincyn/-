@@ -1,7 +1,7 @@
 // Cache ONLY the app shell, never health records, user photos, or external videos.
 const BASE=self.registration.scope;
 const PREFIX='senri-github-shell-'+new URL(BASE).pathname+'-';
-const CACHE=PREFIX+'v2.7.0';
+const CACHE=PREFIX+'v2.8.0';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'].map(x=>new URL(x,BASE).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
